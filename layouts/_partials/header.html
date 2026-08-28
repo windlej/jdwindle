@@ -2,12 +2,16 @@
   <h1 class="head-title"><span class="brackets">「</span>{{ .Site.Title }}<span class="brackets">」</span></h1>
   <div class="head-sub">IT → Networking &nbsp;·&nbsp; Labs · Field Notes · Roadmap &nbsp;·&nbsp; Spokane, WA</div>
 
-  {{/* banner — shown on home, or if page has banner param */}}
+  {{/* banner — shown on home, prefers JPG photo, falls back to SVG placeholder */}}
   {{ if .IsHome }}
   <div class="banner-wrap">
-    <img src="{{ "img/spokane-banner.svg" | relURL }}" alt="Bitmap skyline — Spokane, WA" width="560" height="140" loading="eager">
+    {{ if fileExists "static/img/spokane-banner.jpg" }}
+      <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" decoding="async">
+    {{ else }}
+      <img src="{{ "img/spokane-banner.svg" | relURL }}" alt="Bitmap skyline — Spokane, WA" width="560" height="140" loading="eager">
+    {{ end }}
   </div>
-  <div class="banner-cap">Fig. 1 — Spokane skyline, U.S. 2 / I-90 · 47.6588° N, 117.4260° W</div>
+  <div class="banner-cap">Fig. 1 — Monroe Street Bridge, Spokane — historic view · 47.6588° N, 117.4260° W</div>
   {{ end }}
 
   <div class="clock" id="clock">

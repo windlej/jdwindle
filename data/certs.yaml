@@ -5,10 +5,10 @@
   why: "Helpdesk Essentials"
 
 - id: sc-900
-  name: "Microsoft Certified: Security, Compliance, and Identity Funadmentals"
+  name: "Microsoft Certified: Security, Compliance, and Identity Fundamentals"
   status: completed
   date: "2023-04"
-  why: "Into to Security"
+  why: "Intro to security"
 
 - id: comptia-a
   name: "CompTIA A+"
@@ -32,7 +32,7 @@
   name: "Microsoft Certified: Azure Network Engineer Associate"
   status: planned
   date: "2027"
-  why: "Expaning on cloud networking after pervious Azure cert"
+  why: "Expanding on cloud networking after previous Azure cert"
 
 - id: jncis-ent
   name: "Juniper: Enterprise Routing and Switching, Specialist"

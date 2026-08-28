@@ -1,8 +1,9 @@
 {{ define "main" }}
 <p class="lead">
-  Moving from general IT into <em>networking</em>. Documenting the path through labs, diagrams, and
-  field notes — <a href="{{ "lab-guides/" | relURL }}">lab guides</a>, a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a>, and the occasional <a href="{{ "blog/" | relURL }}">writeup</a>.
-  Spokane, WA · <span class="mono" style="font-size:12px">AS ??? · CCNA in progress</span>
+  Moving from general IT into <em>networking</em> — from helpdesk fundamentals (MS-900/SC-900, A+) toward
+  routing/switching and cloud networking. Documenting the path through <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
+  a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> (CCNA in progress → Azure/Juniper → security/OT), and occasional <a href="{{ "blog/" | relURL }}">field notes</a>.
+  Spokane, WA · <span class="mono" style="font-size:12px">CCNA in progress · MS-900/SC-900/A+ completed</span>
 </p>
 
 <div class="panel" style="margin-top:18px">
@@ -17,7 +18,7 @@
     </div>
     <div>
       <div class="label">NOW</div>
-      <p style="margin:6px 0">Learning <strong>OSPF + VLANs</strong> on IOSv. Next cert: <a href="{{ "cert-roadmap/" | relURL }}">CCNA 200-301</a>.</p>
+      <p style="margin:6px 0">Next: <strong>CCNA 200-301</strong> (in progress, 2026-Q3) → AZ-104. Labbing <strong>OSPF + VLANs</strong> on IOSv. See <a href="{{ "cert-roadmap/" | relURL }}">full roadmap</a>.</p>
       <div class="label" style="margin-top:10px">QUICK LINKS</div>
       <ul class="plain small" style="margin:4px 0 0">
         <li>→ <a href="{{ "lab-guides/" | relURL }}">Browse lab guides</a> ({{ len (where .Site.RegularPages "Section" "lab-guides") }} guides)</li>
