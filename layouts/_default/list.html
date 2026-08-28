@@ -1,0 +1,13 @@
+{{ define "main" }}
+<h2 style="font-style:italic;margin:0 0 8px">{{ .Title }}</h2>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+{{ range .Pages }}
+  <div class="panel">
+    <div class="panel-head"><span class="label">{{ .Section }}</span><span class="small">{{ .Date.Format "2006-01-02" }}</span></div>
+    <div class="panel-body">
+      <a href="{{ .RelPermalink }}" style="font-size:16px;font-weight:700">{{ .Title }}</a>
+      {{ with .Summary }}<p class="small">{{ . | plainify | truncate 160 }}</p>{{ end }}
+    </div>
+  </div>
+{{ end }}
+{{ end }}

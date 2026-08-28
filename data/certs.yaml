@@ -1,0 +1,29 @@
+- id: comptia-a
+  name: "CompTIA A+"
+  status: completed
+  date: "2025-06"
+  why: "Breadth baseline before specializing — hardware, OS, troubleshooting."
+
+- id: comptia-net
+  name: "CompTIA Network+"
+  status: completed
+  date: "2025-09"
+  why: "Vendor-neutral networking fundamentals before CCNA depth."
+
+- id: ccna
+  name: "CCNA 200-301"
+  status: in-progress
+  date: "2026-Q3"
+  why: "Core routing/switching + automation primitives. Next in sequence."
+
+- id: ccnp-encor
+  name: "CCNP ENCOR"
+  status: planned
+  date: "2027"
+  why: "After CCNA — enterprise infra, deeper OSPF/BGP, automation."
+
+- id: gicsp
+  name: "GICSP"
+  status: planned
+  date: "2027+"
+  why: "ICS/OT security bridge — only after solid networking base."

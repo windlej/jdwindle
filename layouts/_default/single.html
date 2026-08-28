@@ -1,0 +1,7 @@
+{{ define "main" }}
+<p class="label" style="margin:0 0 6px"><a href="{{ .Section | relURL }}">← {{ .Section }}</a> &nbsp;·&nbsp; {{ .Date.Format "2006-01-02" }}</p>
+<h1 style="font-style:italic;margin:0 0 10px;line-height:1.2">{{ .Title }}</h1>
+{{ with .Params.summary }}<p class="small" style="border-left:3px solid #003366;padding-left:10px">{{ . }}</p>{{ end }}
+{{ if .TableOfContents }}{{ if gt (len .TableOfContents) 80 }}<div class="toc"><strong class="label">Contents</strong>{{ .TableOfContents }}</div>{{ end }}{{ end }}
+<div style="margin-top:14px">{{ .Content }}</div>
+{{ end }}

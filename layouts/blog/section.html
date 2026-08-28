@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Blog</h1>
+<p class="small" style="margin:0 0 12px">Networking, automation scripts, OT security notes, transition reflections. Index of /blog.</p>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+<div class="panel">
+  <div class="panel-head"><span>INDEX — {{ len .Pages }} POSTS</span><span class="label" style="text-transform:none;letter-spacing:0">Index of /blog</span></div>
+  <div class="panel-body" style="padding:0">
+    <table class="data" style="margin:0;border:none">
+      <thead><tr><th style="width:14%">DATE</th><th>TITLE</th><th style="width:22%">TAGS</th></tr></thead>
+      <tbody>
+        {{ range .Pages.ByDate.Reverse }}
+        <tr>
+          <td class="mono" style="font-size:11px">{{ .Date.Format "2006-01-02" }}</td>
+          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.description }}<div class="small">{{ . | truncate 80 }}</div>{{ end }}</td>
+          <td class="mono" style="font-size:11px">{{ with .Params.tags }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{ end }}

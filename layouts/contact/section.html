@@ -1,0 +1,25 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Contact / Now</h1>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+<div class="panel">
+  <div class="panel-head"><span>CONTACT</span><span class="label" style="text-transform:none;letter-spacing:0">reach me</span></div>
+  <div class="panel-body">
+    <table class="data" style="border:none;margin:0">
+      <tbody>
+        <tr><td class="mono" style="font-size:11px;width:90px">EMAIL</td><td><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a> <span class="small">(temp — replace with real)</span></td></tr>
+        <tr><td class="mono" style="font-size:11px">GITHUB</td><td><a href="{{ .Site.Params.github }}">{{ .Site.Params.github }}</a></td></tr>
+        <tr><td class="mono" style="font-size:11px">LINKEDIN</td><td><a href="{{ .Site.Params.linkedin }}">{{ .Site.Params.linkedin }}</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><span>NOW</span><span class="label" style="text-transform:none;letter-spacing:0">what i'm learning</span></div>
+  <div class="panel-body">
+    <p>Learning <strong>OSPF single-area + VLANs</strong> on IOSv in EVE-NG. Building automation scripts with Netmiko. Reading up on OT segmentation (Purdue model) as background — not a specialization claim, just an influence.</p>
+    <p class="small">Last updated: {{ now.Format "2006-01-02" }} · Spokane, WA</p>
+  </div>
+</div>
+{{ end }}

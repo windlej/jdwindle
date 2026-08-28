@@ -1,0 +1,39 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Resume / CV</h1>
+<p class="small" style="margin:0 0 12px">Skims well on page; ATS-friendly text underneath. PDF link below — not hidden behind a generic button.</p>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+<div class="panel">
+  <div class="panel-head"><span>RESUME — ON PAGE</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
+  <div class="panel-body">
+    <h3 style="margin:0 0 6px">Network Operator — Spokane, WA</h3>
+    <p class="small">IT → networking transition · routing/switching · automation (Python) · OT awareness · home lab (EVE-NG, IOSv, pfSense)</p>
+    <hr>
+    <h4 class="label">Experience</h4>
+    <p><strong>IT Support / Generalist</strong> — 2023–Present<br><span class="small">End-user support, imaging, AD, ticketing → pivoted to network fundamentals, VLANs, firewall basics.</span></p>
+    <h4 class="label">Skills — Matrix</h4>
+    <table class="data">
+      <thead><tr><th>DOMAIN</th><th>TOOLS / PROTOCOLS</th><th>LEVEL</th></tr></thead>
+      <tbody>
+        <tr><td>Routing/Switching</td><td class="mono" style="font-size:11px">VLAN, 802.1Q, OSPF, STP, ACL</td><td class="status"><span class="y">◐ learning</span></td></tr>
+        <tr><td>Automation</td><td class="mono" style="font-size:11px">Python, Netmiko, Git</td><td class="status"><span class="y">◐ building</span></td></tr>
+        <tr><td>OT / ICS Awareness</td><td class="mono" style="font-size:11px">Segmentation, Purdue, Modbus basics</td><td class="status"><span class="k">○ exploring</span></td></tr>
+        <tr><td>Security</td><td class="mono" style="font-size:11px">pfSense, Wireshark, ACLs</td><td class="status"><span class="y">◐ learning</span></td></tr>
+      </tbody>
+    </table>
+    <h4 class="label">Certifications</h4>
+    <p class="small">See <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> for full timeline. CCNA in progress.</p>
+  </div>
+</div>
+
+<details style="margin:12px 0;border:1px solid #D6D2CC;padding:10px;background:#F9F7F4">
+  <summary class="label" style="cursor:pointer">ATS-friendly plaintext (expand)</summary>
+  <pre style="background:#FFF;white-space:pre-wrap">Network Operator — Spokane, WA
+IT Support 2023–Present
+Skills: VLAN, OSPF, STP, ACL, Python, Netmiko, Wireshark, pfSense, EVE-NG
+Certs: CCNA (in progress) — see cert roadmap page
+Contact: hello[at]example.com — github — linkedin</pre>
+</details>
+
+<p class="small">PDF: <a href="{{ "downloads/resume.pdf" | relURL }}">downloads/resume.pdf</a> · last updated {{ now.Format "2006-01-02" }}</p>
+{{ end }}

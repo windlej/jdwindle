@@ -1,0 +1,29 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Projects — Proof of Work</h1>
+<p class="small" style="margin:0 0 12px">Home labs, automation scripts, diagrams, repos. What differentiates early-career networking folks — give it real estate.</p>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+<div class="panel">
+  <div class="panel-head"><span>INDEX — {{ len .Pages }} PROJECTS</span><span class="label" style="text-transform:none;letter-spacing:0">rack / repo / demo</span></div>
+  <div class="panel-body" style="padding:0">
+    <table class="data" style="margin:0;border:none">
+      <thead><tr><th>PROJECT</th><th>STACK</th><th>LINKS</th><th>STATUS</th></tr></thead>
+      <tbody>
+        {{ range .Pages.ByDate.Reverse }}
+        <tr>
+          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.summary }}<div class="small">{{ . | truncate 90 }}</div>{{ end }}</td>
+          <td class="mono" style="font-size:11px">{{ with .Params.stack }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+          <td class="small">
+            {{ with .Params.repo }}<a href="{{ . }}">repo</a>{{ end }}
+            {{ if and .Params.repo .Params.demo }} &nbsp;·&nbsp; {{ end }}
+            {{ with .Params.demo }}<a href="{{ . }}">demo</a>{{ end }}
+            {{ if not (or .Params.repo .Params.demo) }}—{{ end }}
+          </td>
+          <td class="status">{{ with .Params.status }}{{ . }}{{ else }}—{{ end }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+{{ end }}

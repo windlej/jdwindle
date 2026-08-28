@@ -1,0 +1,35 @@
+baseURL = "https://personal-website.pages.dev/"
+languageCode = "en-us"
+title = "NET OPERATOR — Spokane, WA"
+locale = "en-us"
+
+[taxonomies]
+  topic = "topics"
+  tool = "tools"
+  difficulty = "difficulties"
+  tag = "tags"
+
+[markup]
+  [markup.highlight]
+    style = "github"
+    lineNos = false
+    noClasses = true
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+    ordered = false
+
+[params]
+  description = "IT → networking. Labs, roadmaps, and field notes from Spokane, WA."
+  timezone = "America/Los_Angeles"
+  city = "SPOKANE"
+  email = "hello[at]example.com"
+  github = "https://github.com/"
+  linkedin = "https://linkedin.com/in/"
+  author = "Network Operator"
+
+[build]
+  [build.buildStats]
+    enable = true

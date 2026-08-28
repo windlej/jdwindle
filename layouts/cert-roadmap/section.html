@@ -1,0 +1,29 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Certification Roadmap</h1>
+<p class="small" style="margin:0 0 12px">Visual, not a bullet list — completed / in-progress / planned, with why each is next in sequence.</p>
+{{ with .Content }}<div>{{ . }}</div>{{ end }}
+
+<div class="panel">
+  <div class="panel-head"><span>TRACK — {{ len site.Data.certs }} CERTS</span><span class="status"><span class="g">●</span> completed &nbsp;<span class="y">◐</span> in-progress &nbsp;<span class="k">○</span> planned</span></div>
+  <div class="panel-body" style="padding:0">
+    <table class="data" style="margin:0;border:none">
+      <thead><tr><th style="width:14%">STATUS</th><th style="width:28%">CERT</th><th>WHY THIS NEXT</th><th style="width:14%">DATE</th></tr></thead>
+      <tbody>
+        {{ range site.Data.certs }}
+        <tr>
+          <td class="status">
+            {{ if eq .status "completed" }}<span class="g">● completed</span>
+            {{ else if eq .status "in-progress" }}<span class="y">◐ in-progress</span>
+            {{ else }}<span class="k">○ planned</span>{{ end }}
+          </td>
+          <td><strong>{{ .name }}</strong><div class="small">{{ .id }}</div></td>
+          <td class="small">{{ .why }}</td>
+          <td class="mono" style="font-size:11px">{{ .date | default "—" }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+</div>
+<p class="small">Data source: <span class="mono">data/certs.yaml</span> — edit to update timeline without touching templates.</p>
+{{ end }}

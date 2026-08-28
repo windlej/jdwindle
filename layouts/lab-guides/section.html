@@ -1,0 +1,55 @@
+{{ define "main" }}
+<h1 style="font-style:italic;margin:0 0 4px">Lab Guides</h1>
+<p class="small" style="margin:0 0 12px">Real writeups — topology, objective, steps, gotchas, takeaways. Filter or browse by taxonomy. Each leaf bundle can carry its own <span class="mono">topology.svg</span>.</p>
+
+<div class="filter-bar">
+  <input id="lab-q" type="search" placeholder="filter title…">
+  <label>topic
+    <select id="lab-topic">
+      <option value="">all</option>
+      {{ range $name, $tax := .Site.Taxonomies.topics }}<option value="{{ $name }}">{{ $name }}</option>{{ end }}
+    </select>
+  </label>
+  <label>difficulty
+    <select id="lab-diff">
+      <option value="">all</option>
+      {{ range $name, $tax := .Site.Taxonomies.difficulties }}<option value="{{ $name }}">{{ $name }}</option>{{ end }}
+    </select>
+  </label>
+  <label>tool
+    <select id="lab-tool">
+      <option value="">all</option>
+      {{ range $name, $tax := .Site.Taxonomies.tools }}<option value="{{ $name }}">{{ $name }}</option>{{ end }}
+    </select>
+  </label>
+  <span class="small" style="margin-left:auto">{{ len .Pages }} guides</span>
+</div>
+
+<div class="panel">
+  <div class="panel-head"><span>INDEX — {{ len .Pages }} GUIDES</span><span class="label" style="text-transform:none;letter-spacing:0">Index of /lab-guides</span></div>
+  <div class="panel-body" style="padding:0">
+    <table class="data" style="margin:0;border:none">
+      <thead><tr><th>TITLE</th><th>TOPIC</th><th>DIFFICULTY</th><th>TOOL</th><th>TIME</th></tr></thead>
+      <tbody>
+        {{ range .Pages.ByDate.Reverse }}
+        <tr data-topics="{{ delimit (.Params.topics | default slice) " " }}" data-tools="{{ delimit (.Params.tools | default slice) " " }}" data-diff="{{ with .Params.difficulties }}{{ index . 0 }}{{ end }}" data-title="{{ .Title | lower }}">
+          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.summary }}<div class="small">{{ . | truncate 80 }}</div>{{ end }}</td>
+          <td class="mono" style="font-size:11px">{{ with .Params.topics }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+          <td class="small">{{ with .Params.difficulties }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+          <td class="mono" style="font-size:11px">{{ with .Params.tools }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
+          <td class="mono" style="font-size:11px">{{ .Params.time | default "—" }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+    <div id="lab-empty" class="small center" style="display:none;padding:12px">No guides match that filter.</div>
+  </div>
+</div>
+
+{{ with .Content }}<div style="margin-top:12px">{{ . }}</div>{{ end }}
+
+<p class="small" style="margin-top:12px">Browse by taxonomy:
+  {{ range $name, $tax := .Site.Taxonomies.topics }}<a href="{{ "topics/" | relURL }}{{ $name | urlize }}">topics/{{ $name }}</a> &nbsp;{{ end }}
+  {{ range $name, $tax := .Site.Taxonomies.tools }}<a href="{{ "tools/" | relURL }}{{ $name | urlize }}">tools/{{ $name }}</a> &nbsp;{{ end }}
+</p>
+{{ end }}

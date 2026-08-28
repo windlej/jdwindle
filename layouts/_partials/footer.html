@@ -1,0 +1,8 @@
+<footer class="site-foot">
+  <div>© {{ now.Format "2006" }} · built with <a href="https://gohugo.io">Hugo</a> · <span class="mono">hugo v{{ hugo.Version }}</span></div>
+  <div class="foot-links">
+    <a href="{{ .Site.Params.github }}" rel="me">github</a>
+    <a href="{{ .Site.Params.linkedin }}" rel="me">linkedin</a>
+    <a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a>
+  </div>
+</footer>

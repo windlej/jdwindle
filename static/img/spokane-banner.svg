@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="140" viewBox="0 0 560 140" role="img" aria-label="Spokane skyline bitmap">
+  <rect width="560" height="140" fill="#0E1419"/>
+  <!-- subtle scanline -->
+  <g opacity="0.08" stroke="#FFF" stroke-width="0.5">
+    <line x1="0" y1="10" x2="560" y2="10"/><line x1="0" y1="22" x2="560" y2="22"/><line x1="0" y1="34" x2="560" y2="34"/><line x1="0" y1="46" x2="560" y2="46"/><line x1="0" y1="58" x2="560" y2="58"/><line x1="0" y1="70" x2="560" y2="70"/><line x1="0" y1="82" x2="560" y2="82"/><line x1="0" y1="94" x2="560" y2="94"/><line x1="0" y1="106" x2="560" y2="106"/><line x1="0" y1="118" x2="560" y2="118"/><line x1="0" y1="130" x2="560" y2="130"/>
+  </g>
+  <!-- skyline silhouettes - bitmap-ish blocks -->
+  <g fill="#C8D6B8" opacity="0.95">
+    <!-- left low -->
+    <rect x="22" y="78" width="46" height="42" />
+    <rect x="28" y="62" width="34" height="16" />
+    <rect x="70" y="92" width="18" height="28" />
+    <!-- mid left tower -->
+    <rect x="92" y="46" width="38" height="74" />
+    <rect x="100" y="34" width="22" height="12" />
+    <rect x="106" y="24" width="10" height="10" />
+    <!-- windows dots -->
+    <g fill="#0E1419" opacity="0.85">
+      <rect x="98" y="54" width="6" height="6"/><rect x="110" y="54" width="6" height="6"/><rect x="98" y="66" width="6" height="6"/><rect x="110" y="66" width="6" height="6"/><rect x="98" y="78" width="6" height="6"/><rect x="110" y="78" width="6" height="6"/>
+    </g>
+    <!-- center blocks -->
+    <rect x="136" y="68" width="52" height="52" />
+    <rect x="148" y="56" width="28" height="12" />
+    <rect x="192" y="82" width="36" height="38" />
+    <rect x="200" y="70" width="20" height="12" />
+    <!-- tall central -->
+    <rect x="234" y="28" width="42" height="92" />
+    <rect x="242" y="14" width="26" height="14" />
+    <rect x="250" y="6" width="10" height="8" />
+    <g fill="#0E1419" opacity="0.85">
+      <rect x="240" y="38" width="6" height="6"/><rect x="252" y="38" width="6" height="6"/><rect x="264" y="38" width="6" height="6"/>
+      <rect x="240" y="50" width="6" height="6"/><rect x="252" y="50" width="6" height="6"/><rect x="264" y="50" width="6" height="6"/>
+      <rect x="240" y="62" width="6" height="6"/><rect x="252" y="62" width="6" height="6"/><rect x="264" y="62" width="6" height="6"/>
+    </g>
+    <!-- right cluster -->
+    <rect x="284" y="62" width="44" height="58" />
+    <rect x="334" y="74" width="38" height="46" />
+    <rect x="342" y="62" width="22" height="12" />
+    <rect x="378" y="84" width="32" height="36" />
+    <rect x="416" y="68" width="48" height="52" />
+    <rect x="426" y="54" width="28" height="14" />
+    <rect x="470" y="88" width="36" height="32" />
+    <rect x="512" y="96" width="24" height="24" />
+  </g>
+  <!-- ground line -->
+  <rect x="0" y="120" width="560" height="2" fill="#3A4A3A"/>
+  <!-- river reflection hint -->
+  <g fill="#C8D6B8" opacity="0.12">
+    <rect x="22" y="122" width="46" height="10"/><rect x="92" y="122" width="38" height="14"/><rect x="234" y="122" width="42" height="16"/><rect x="416" y="122" width="48" height="12"/>
+  </g>
+  <!-- label -->
+  <text x="280" y="135" text-anchor="middle" font-family="Courier New, monospace" font-size="7.5" letter-spacing="1.2" fill="#8A9A8A">SPOKANE — 47.6588° N  117.4260° W  —  1-BIT SKYLINE</text>
+</svg>
