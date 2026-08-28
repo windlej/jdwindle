@@ -1,6 +1,6 @@
-baseURL = "https://personal-website.pages.dev/"
+baseURL = "https://jwindle.pages.dev/"
 languageCode = "en-us"
-title = "NET OPERATOR — Spokane, WA"
+title = "jeremiah windle — spokane, WA"
 locale = "en-us"
 
 [taxonomies]
@@ -28,7 +28,7 @@ locale = "en-us"
   email = "hello[at]example.com"
   github = "https://github.com/"
   linkedin = "https://linkedin.com/in/"
-  author = "Network Operator"
+  author = "jwindle"
 
 [build]
   [build.buildStats]
