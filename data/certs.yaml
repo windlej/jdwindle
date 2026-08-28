@@ -1,29 +1,65 @@
+- id: ms-900
+  name: "Microsoft 365 Certified: Fundamentals"
+  status: completed
+  date: "2023-03"
+  why: "Helpdesk Essentials"
+
+- id: sc-900
+  name: "Microsoft Certified: Security, Compliance, and Identity Funadmentals"
+  status: completed
+  date: "2023-04"
+  why: "Into to Security"
+
 - id: comptia-a
   name: "CompTIA A+"
   status: completed
   date: "2025-06"
-  why: "Breadth baseline before specializing — hardware, OS, troubleshooting."
-
-- id: comptia-net
-  name: "CompTIA Network+"
-  status: completed
-  date: "2025-09"
-  why: "Vendor-neutral networking fundamentals before CCNA depth."
+  why: "Breadth baseline before specializing."
 
 - id: ccna
   name: "CCNA 200-301"
   status: in-progress
   date: "2026-Q3"
-  why: "Core routing/switching + automation primitives. Next in sequence."
+  why: "Routing & Switching + automation primitives"
 
-- id: ccnp-encor
-  name: "CCNP ENCOR"
+- id: az-104
+  name: "Microsoft Certified: Azure Administrator Associate"
+  status: planned
+  date: "2026-Q4"
+  why: "Bridging the gap into cloud"
+
+- id: az-700
+  name: "Microsoft Certified: Azure Network Engineer Associate"
   status: planned
   date: "2027"
-  why: "After CCNA — enterprise infra, deeper OSPF/BGP, automation."
+  why: "Expaning on cloud networking after pervious Azure cert"
 
+- id: jncis-ent
+  name: "Juniper: Enterprise Routing and Switching, Specialist"
+  status: planned
+  date: "2027"
+  why: "Compounds and stacks well with AZ-700"
+
+- id: comptia-sec+
+  name: "CompTIA: Security+"
+  status: planned
+  date: "2027"
+  why: "Fundamentals of security verified."
+
+ - id: az-500
+  name: "Microsoft Certified: Azure Security Engineer Associate"
+  status: planned
+  date: "2027"
+  why: "Useful in supporting customers in security hardening projects." 
+
+ - id: ftn-nse4
+  name: "Fortinet NSE 4: FortiOS Administrator"
+  status: planned
+  date: "2028"
+  why: "Firewall Depth"
+  
 - id: gicsp
   name: "GICSP"
   status: planned
-  date: "2027+"
-  why: "ICS/OT security bridge — only after solid networking base."
+  date: "2028+"
+  why: "I have always been interested in ICS/OT"
