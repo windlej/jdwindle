@@ -5,29 +5,29 @@ description: "Benchmarking ~15 Microsoft 365 tenants against CIS with PowerShell
 tags: ["automation", "powershell", "graph-api", "cis"]
 ---
 
-I was tired of opening the same five compliance screens in 15 different tenants.
+I got tired of opening the same five compliance screens in 15 different tenants.
 
-At Tegria I was supporting a handful of hospital and clinic environments, all on Microsoft 365, all drifting in different directions on security posture. Manager wanted a snapshot: which tenants have MFA enforced, which have legacy auth still allowed, which have Conditional Access actually doing something. Doing that by hand is a morning per tenant.
+At Tegria I supported a handful of hospital and clinic environments on Microsoft 365. Each had drifted to a different security posture. My manager needed a snapshot: which tenants enforce MFA, which still allow legacy auth, which have Conditional Access that does real work. By hand that task takes a morning per tenant.
 
-So I wrote a tool that asks Graph instead.
+You can ask Graph instead. I wrote a small tool to do that.
 
-## What it does
+## The tool
 
-- Authenticates to each tenant via Microsoft Graph.
-- Checks settings that map to CIS: MFA registration, Conditional Access policies, legacy auth blocks, risky sign-in handling, admin consent, and a few others.
-- Compares each tenant against the CIS baseline and flags gaps.
-- Generates a single HTML report — one row per tenant, license-aware so it doesn't flag a missing P2 feature you don't pay for.
+- You authenticate to each tenant through Microsoft Graph.
+- You check settings that map to CIS: MFA registration, Conditional Access policies, legacy auth blocks, risky sign-in handling, and admin consent.
+- You compare each tenant to the CIS baseline and flag gaps.
+- You generate one HTML report, one row per tenant. The report respects licenses, so you do not flag a missing P2 feature on a P1 tenant.
 
-No portal. One file you can send.
+You send one file. You skip the portal.
 
-## Why Graph and not the portal
+## Graph instead of the portal
 
-The portal lies by omission. If a setting doesn't exist, it doesn't show up. Graph tells you what's actually configured, including the stuff the portal hides behind "defaults." And it's scriptable — same check, every tenant, every time.
+The portal hides what does not exist. If a tenant lacks a setting, you see nothing. Graph returns what you configured, including defaults the portal tucks away behind a label. You run the same check in every tenant, each time, with a script.
 
-A snippet is boring, but here's the shape that mattered:
+This snippet shows the shape:
 
 ```powershell
-# pseudo — sanitized
+# pseudo - sanitized
 $tenants | ForEach-Object {
   $policies = Invoke-GraphRequest -Tenant $_ -Endpoint "identity/conditionalAccess/policies"
   $mfa = Invoke-GraphRequest -Tenant $_ -Endpoint "reports/credentialUserRegistrationDetails"
@@ -35,18 +35,18 @@ $tenants | ForEach-Object {
 } | Export-HtmlDashboard -Out report.html
 ```
 
-The interesting part wasn't the Graph call. It was the `Compare-AgainstCIS` function — deciding what counts as a failure when two tenants have different licenses. A P1 tenant without Identity Protection isn't "failing" the same way a P2 tenant without it is.
+The Graph calls took little work. I spent most time in `Compare-AgainstCIS`. You decide what counts as a fail when licenses differ. You treat a P1 tenant without Identity Protection different from a P2 tenant without it.
 
-## What changed
+## Result
 
-- ~15 environments assessed the same way, not 15 different clipboards.
-- Manual review went from hours to minutes. The report is self-generating; you refresh Graph and it refreshes.
-- Teams could see at a glance which tenants needed what, instead of arguing about screenshots.
+- You assess ~15 tenants with one method, not 15 clipboards.
+- You cut review from hours to minutes. You refresh Graph and you refresh the report.
+- You give your team one view of what each tenant needs, not a stack of screenshots.
 
-## What it taught me
+## Takeaway
 
-This is the first time I built a tool instead of using one. It's not large, it's not clever, it's just a loop over tenants that writes HTML. But it's the difference between knowing how to click and knowing how to fix.
+I built a tool this time instead of clicking through portals. The code loops over tenants and writes HTML. That loop taught me to fix the process, not repeat it.
 
-If you run a small MSP or a multi-tenant helpdesk and you're still checking these things by hand, build the loop. Start with one check — MFA registration — and add one per week. The dashboard can wait.
+You run a small MSP or a multi-tenant helpdesk and you still check by hand, start with one check. Pull MFA registration and add one check per week. Build the dashboard later.
 
 *Built and tested at Tegria against a subset of Tegria client environments. ~15 tenants, CIS benchmarks, license-aware HTML.*

@@ -10,21 +10,21 @@ time: "120m"
 
 ## Objective
 
-Bring up OSPF area 0 across R1-R2-R3, advertise loopbacks, and demonstrate `passive-interface` effect on hello suppression.
+You bring up OSPF area 0 on R1, R2, and R3. You advertise loopbacks and you test how `passive-interface` stops hellos.
 
 ## Steps
 
-1. Assign `10.0.x.y` point-to-point links, `1.1.1.x/32` loopbacks.
-2. `router ospf 1` + `network 10.0.0.0 0.0.0.255 area 0` per router.
-3. Verify `show ip ospf neighbor`, `show ip route ospf`.
-4. Set `passive-interface default` + `no passive-interface` on transit links; observe adjacency stability.
+1. Assign `10.0.x.y` to point-to-point links and `1.1.1.x/32` to loopbacks.
+2. On each router, run `router ospf 1` and add `network 10.0.0.0 0.0.0.255 area 0`.
+3. Check `show ip ospf neighbor` and `show ip route ospf`.
+4. Set `passive-interface default`, then add `no passive-interface` on transit links. Watch how adjacency holds.
 
 {{< callout title="Gotcha" >}}
-Loopback must be advertised explicitly or via `network` — OSPF won't auto-include it. Missed 1.1.1.3/32 and thought redistribution was broken.
+You must add the loopback to OSPF with a `network` statement. OSPF does not include it by itself. I missed 1.1.1.3/32 and thought redistribution had broken.
 {{< /callout >}}
 
 ## Takeaways
 
-- OSPF hellos are per-interface, not per-router
-- Loopbacks as stable router-IDs
-- Wireshark filter `ospf` to watch DBD/LSR
+- OSPF sends hellos per interface
+- Loopbacks give you a stable router ID
+- Watch DBD and LSR with Wireshark filter `ospf`

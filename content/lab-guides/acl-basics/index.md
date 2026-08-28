@@ -1,5 +1,5 @@
 ---
-title: "ACL Basics — Standard vs Extended"
+title: "ACL Basics: Standard vs Extended"
 date: 2026-07-28
 summary: "Block OT vlan from LAB, allow MGMT everywhere. Placement matters."
 topics: ["security"]
@@ -10,20 +10,20 @@ time: "60m"
 
 ## Objective
 
-Standard ACL to block `192.168.20.0/24` (OT) from reaching `192.168.10.0/24` (LAB), while MGMT (`192.168.99.0/24`) can reach both. Apply correctly: standard near destination, extended near source.
+You block OT (`192.168.20.0/24`) from reaching LAB (`192.168.10.0/24`). You allow MGMT (`192.168.99.0/24`) to reach both. You place a standard ACL near the destination and an extended ACL near the source.
 
 ## Steps
 
-1. Build extended ACL 100 on R1 ingress.
-2. Apply `ip access-group 100 in` on OT-facing subinterface.
-3. Test with `ping` + `traceroute`, verify `show access-lists`, `show ip interface`.
+1. Build extended ACL 100 on R1 for ingress.
+2. Apply `ip access-group 100 in` on the OT-facing subinterface.
+3. Test with `ping` and `traceroute`. Check `show access-lists` and `show ip interface`.
 
 {{< callout title="Gotcha" type="blue" >}}
-`implicit deny` at end — always add `permit` for management host or you'll lock yourself out. Console in while testing.
+You hit an `implicit deny` at the end of every ACL. Add a `permit` for your management host or you lock yourself out. Keep a console open while you test.
 {{< /callout >}}
 
 ## Takeaways
 
-- ACL order is top-down first-match
-- Inbound vs outbound direction matters
-- `log` keyword is noisy — use sparingly
+- ACLs match top down. First match wins.
+- Check direction. Inbound is not the same as outbound.
+- The `log` keyword floods the console. Turn it on when you need it.

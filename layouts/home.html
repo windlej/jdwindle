@@ -1,27 +1,26 @@
 {{ define "main" }}
 <p class="lead">
-  Spokane-based IT — four years at one org (Philantech3 → CleverPath IT) across 100+ organizations and 3,000+ endpoints.
-  I started on phones and tickets and worked toward the wire: Meraki, FortiGate, UniFi, Windows Server, and now
-  a physical home lab I racked and cabled myself. This site is the lab notebook for that move into <em>networking</em> — <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
-  a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> (CCNA in progress → Azure/Juniper → security/OT), and occasional <a href="{{ "blog/" | relURL }}">field notes</a>.
-  Not a polished brand — just the work.
+  I spent four years at one org in Spokane, Philantech3 which became CleverPath IT, supporting 100+ organizations and 3,000+ endpoints.
+  I started on phones and tickets and moved toward the wire with Meraki and FortiGate, then UniFi and Windows Server.
+  Now I run a physical home lab I racked and cabled myself. I use this site as a lab notebook while I move into <em>networking</em>: <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
+  a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> (CCNA in progress → Azure/Juniper → security/OT) and <a href="{{ "blog/" | relURL }}">field notes</a>.
 </p>
 <p class="small center" style="margin:8px 0 0"><span class="mono">CCNA in progress · MS-900/SC-900/A+ completed · Spokane, WA</span></p>
 
 <div class="panel" style="margin-top:18px">
-  <div class="panel-head"><span>SYSTEM — OVERVIEW</span><span class="dots"><span class="dot dot--green"></span> nominal &nbsp; <span class="dot dot--amber"></span> in-progress</span></div>
+  <div class="panel-head"><span>SYSTEM / OVERVIEW</span><span class="dots"><span class="dot dot--green"></span> nominal &nbsp; <span class="dot dot--amber"></span> in-progress</span></div>
   <div class="panel-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <div>
-      <div class="label">HOME LAB — PHYSICAL (ASCII)</div>
+      <div class="label">HOME LAB / PHYSICAL (ASCII)</div>
 <pre class="ascii" style="margin:8px 0 0">[ ASA 5516-X ]──[ 3750G stack ]─┬─ Proxmox R630
     NAT/ACL/VPN    VLAN/SVI/STP   └─ Proxmox DL380
                                       └─ GNS3 / EVE-NG
-Cabled, racked, CLI from scratch</pre>
-      <p class="small" style="margin:6px 0 0">Two-host Proxmox cluster (ex-vSphere). See <a href="{{ "projects/" | relURL }}">projects</a> for the full inventory.</p>
+I cabled and racked it. Built from CLI.</pre>
+      <p class="small" style="margin:6px 0 0">Two-host Proxmox cluster (ex-vSphere). Full inventory lives under <a href="{{ "projects/" | relURL }}">projects</a>.</p>
     </div>
     <div>
       <div class="label">NOW</div>
-      <p style="margin:6px 0">Next: <strong>CCNA 200-301</strong> (2026-Q3) → AZ-104. At Tegria building RADIUS/Ansible roles for two hospitals and a Graph API CIS tool across ~15 tenants. Labbing <strong>VLANs + OSPF</strong> on the 3750G. See <a href="{{ "cert-roadmap/" | relURL }}">full roadmap</a>.</p>
+      <p style="margin:6px 0">Next: <strong>CCNA 200-301</strong> (2026-Q3) → AZ-104. At Tegria I build RADIUS and Ansible roles for two hospitals and a Graph API CIS tool across about 15 tenants. Right now I lab <strong>VLANs + OSPF</strong> on the 3750G. More on the <a href="{{ "cert-roadmap/" | relURL }}">full roadmap</a>.</p>
       <div class="label" style="margin-top:10px">QUICK LINKS</div>
       <ul class="plain small" style="margin:4px 0 0">
         <li>→ <a href="{{ "lab-guides/" | relURL }}">Browse lab guides</a> ({{ len (where .Site.RegularPages "Section" "lab-guides") }} guides)</li>
@@ -36,7 +35,7 @@ Cabled, racked, CLI from scratch</pre>
 {{ $labs := where .Site.RegularPages "Section" "lab-guides" }}
 {{ if $labs }}
 <div class="panel">
-  <div class="panel-head"><span>LAB GUIDES — RECENT</span><a href="{{ "lab-guides/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">view all →</a></div>
+  <div class="panel-head"><span>LAB GUIDES / RECENT</span><a href="{{ "lab-guides/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">view all →</a></div>
   <div class="panel-body" style="padding:0">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th style="width:46%">TITLE</th><th>TOPIC</th><th>DIFFICULTY</th><th>TIME</th></tr></thead>
@@ -57,7 +56,7 @@ Cabled, racked, CLI from scratch</pre>
 
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
   <div class="panel" style="margin:0">
-    <div class="panel-head"><span>BLOG — LATEST</span><a href="{{ "blog/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">all posts →</a></div>
+    <div class="panel-head"><span>BLOG / LATEST</span><a href="{{ "blog/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">all posts →</a></div>
     <div class="panel-body">
       {{ $posts := where .Site.RegularPages "Section" "blog" }}
       {{ if $posts }}
@@ -71,10 +70,10 @@ Cabled, racked, CLI from scratch</pre>
     <div class="panel-head"><span>TERMINAL</span><span class="label" style="text-transform:none;letter-spacing:0">whoami</span></div>
     <div class="panel-body" style="padding:0">
 <pre style="margin:0;border:none;background:#0F1419;color:#C8D6B8;font-size:11.5px;line-height:1.5">$ whoami
-jeremiah windle · spokane, wa — 4y MSP, 100 orgs, 3000 endpoints
+jeremiah windle, spokane, wa, 4y MSP, 100 orgs, 3000 endpoints
 $ cat ~/experience | head -5
-CleverPath (ex-Philantech3) Feb 2022–Apr 2026 — L1 → L2
-Tegria Senior Desktop Analyst — 2 hospitals, RADIUS + Ansible
+CleverPath (ex-Philantech3) Feb 2022 to Apr 2026, L1 to L2
+Tegria Senior Desktop Analyst, 2 hospitals, RADIUS and Ansible
 $ ls ~/labs | head -4
 8021x-nps-recovery/  vlan-routing/  home-lab/  graph-api-cis-tool/
 </pre>

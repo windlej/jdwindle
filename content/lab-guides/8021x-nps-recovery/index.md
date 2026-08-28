@@ -1,7 +1,7 @@
 ---
 title: "Restoring 802.1X Wireless With No Documentation"
 date: 2026-08-24
-summary: "FortiGate, HP ProCurve, UniFi, and NPS — no docs, no tribal knowledge, and no wireless. Rebuilt it from the wire up."
+summary: "FortiGate, HP ProCurve, UniFi, and NPS: no docs, no tribal knowledge, and no wireless. Rebuilt it from the wire up."
 topics: ["security"]
 tools: ["fortigate", "hp-procurve", "unifi", "nps-radius"]
 difficulties: ["intermediate"]
@@ -10,9 +10,9 @@ time: "1 day"
 
 ## Objective
 
-A new client couldn't get on wireless. New project team had handed it off, discovery docs were thin, and the engineer who knew the wireless was gone. I had to figure out what was actually there and get it working again.
+A client could not get on wireless. The project team had handed off the site, discovery docs were thin, and the engineer who knew wireless had left. I had to map what was there and get it working.
 
-What I found was a multi-vendor 802.1X setup: co-managed FortiGate, HP ProCurve switches, Ubiquiti UniFi APs, all tied to Microsoft NPS and Active Directory with MAC filtering. Nothing was documented.
+The site ran a multi-vendor 802.1X stack: co-managed FortiGate, HP ProCurve switches, Ubiquiti UniFi APs, Microsoft NPS tied to Active Directory, plus MAC filtering. No one had documented it.
 
 ## Topology
 
@@ -21,26 +21,24 @@ What I found was a multi-vendor 802.1X setup: co-managed FortiGate, HP ProCurve 
                          └── 802.1X ───┴──[ NPS on AD ]──[ AD DS ]
                               MAC filter + user cert</pre>
 
-The APs tunneled back through the switches to the FortiGate, which relied on NPS to decide who got on. Break any link in that chain and auth fails silently.
+The APs tunneled through the switches to the FortiGate. The FortiGate sent RADIUS requests to NPS, and NPS checked AD. If any link in that chain breaks, auth fails with no error.
 
 ## Steps
 
-1. **Map what exists.** Walked the UniFi controller, switch MAC tables, FortiGate policy, and the NPS console. No diagram, so I drew one as I went. Checked which SSID was bound to which VLAN and which RADIUS clients were registered in NPS.
-2. **Follow the auth path.** From a failing client: association → 802.1X EAP → switch → FortiGate → RADIUS Access-Request → NPS → AD. Ran `netsh ras diagnostics` on the NPS host and watched for Access-Reject. Found mismatched shared secret and a stale RADIUS client entry pointing at the old gateway.
-3. **Fix the secret and the client list.** Corrected the shared secret on the FortiGate and the UniFi RADIUS profile to match NPS, and added the current AP subnets as RADIUS clients. Restarted NPS.
-4. **Test MAC filtering.** Two test users still failed — MAC filter was enabled but the allow list was on a different AD group than the one NPS was querying. Moved the filter check to the right group policy and retested.
-5. **Document it.** Wrote the first architecture doc for this client: VLANs, SSID → RADIUS mapping, NPS policies, AD groups, and where the secrets live. Left it where the next tech will actually find it.
+1. **Map what exists.** I walked the UniFi controller, the switch MAC tables, the FortiGate policy, and the NPS console. No diagram existed, so I drew one as I went. I checked which SSID tied to which VLAN and which RADIUS clients NPS knew about.
+2. **Follow the auth path.** I traced a failing client: association to 802.1X EAP to switch to FortiGate to RADIUS Access-Request to NPS to AD. I ran `netsh ras diagnostics` on the NPS host and watched for Access-Reject. I found a mismatched shared secret and a stale RADIUS client entry that still pointed at the old gateway.
+3. **Fix the secret and the client list.** I corrected the shared secret on the FortiGate and on the UniFi RADIUS profile so both matched NPS. I added the current AP subnets as RADIUS clients and restarted NPS.
+4. **Test MAC filtering.** Two test users still failed. MAC filtering was on, but the allow list lived in a different AD group than the one NPS queried. I moved the check to the right group policy and retested.
+5. **Document it.** I wrote the first architecture doc for the site: VLANs, SSID to RADIUS mapping, NPS policies, AD groups, and where the secrets live. I left it where the next tech will find it.
 
 ## Gotchas
 
-- **Shared secrets don't tell you they're wrong.** NPS just sends Access-Reject. Check the secret first, not last.
-- **RADIUS clients are IP-based.** New AP subnet was never added to NPS. It won't auth what it doesn't recognize.
-- **MAC filtering hides behind 802.1X.** If the AP says "connected, no internet," check the MAC allow list before you touch the firewall.
+- **Shared secrets fail with no useful error.** NPS sends Access-Reject whether the secret is wrong or the user is wrong. Check the secret first.
+- **NPS answers the RADIUS clients you list.** I added the new AP subnet to NPS and auth started working. If you do not list the IP, NPS drops the request.
+- **MAC filtering hides behind 802.1X.** If the AP shows connected with no internet, check the MAC allow list before you touch the firewall.
 
 ## Takeaways
 
-This was the first time I solved something with no docs and no one to ask. The fix wasn't clever — it was methodical. Map, follow the wire, write it down. That's the whole skill.
-
-For interviews, this is the story I lead with: I didn't know this stack before the ticket, and I left it documented for the next person.
+I solved this with no docs and no one to ask. I mapped the path, followed the wire, and wrote it down. You can do the same the next time you hit an undocumented stack. I did not know this mix of FortiGate, ProCurve, and UniFi before the ticket. I left it documented for the next person on call.
 
 *Environment: co-managed FortiGate, HP ProCurve, UniFi, NPS/AD. One day, no handoff.*

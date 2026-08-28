@@ -1,10 +1,10 @@
 {{ define "main" }}
 <h1 style="font-style:italic;margin:0 0 4px">Resume</h1>
-<p class="small" style="margin:0 0 12px">30-second scan. Networking only. Full cert roadmap on its own page. <a href="{{ "downloads/resume.pdf" | relURL }}">↓ PDF</a></p>
+<p class="small" style="margin:0 0 12px">Quick scan, networking focus. I keep the full cert roadmap on its own page. <a href="{{ "downloads/resume.pdf" | relURL }}">↓ PDF</a></p>
 {{ with .Content }}<div>{{ . }}</div>{{ end }}
 
 <div class="panel">
-  <div class="panel-head"><span>RESUME — JEREMIAH WINDLE — SPOKANE, WA</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
+  <div class="panel-head"><span>RESUME / JEREMIAH WINDLE / SPOKANE, WA</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
   <div class="panel-body" style="font-size:14px;line-height:1.5">
 
     <div style="text-align:center;margin-bottom:10px">
@@ -15,7 +15,7 @@
 
     <hr>
     <div class="label">Summary</div>
-    <p style="margin:6px 0">4 years at one MSP supporting 100+ orgs and 3,000+ endpoints — now pushing into network engineering. I rack and configure my own lab (ASA 5516-X, 3750G, Proxmox) and look for the work no one documented.</p>
+    <p style="margin:6px 0">I spent four years at one MSP supporting 100+ orgs and 3,000+ endpoints and now I move into network engineering. I racked and configured my own lab with an ASA 5516-X, a 3750G and Proxmox. I take the undocumented jobs.</p>
 
     <div class="label" style="margin-top:10px">Networking Focus</div>
     <p class="small" style="margin:4px 0"><strong>Routing/Switching:</strong> VLAN, 802.1Q, SVI, STP, subnetting, OSPF (learning) · <strong>Firewalls:</strong> FortiGate, Meraki MX, ASA 5516-X (NAT/ACL/IKEv2), UniFi, HP ProCurve · <strong>Identity:</strong> NPS/RADIUS, 802.1X, Entra ID, AD/GPO · <strong>Automation:</strong> PowerShell, Ansible (switch configs), Graph API, Python (Netmiko)</p>
@@ -23,59 +23,59 @@
     <hr>
     <div class="label">Experience</div>
 
-    <p style="margin:8px 0 2px"><strong>Tegria — Senior Desktop Analyst</strong> <span style="float:right" class="mono small">Apr 2026–Present</span></p>
+    <p style="margin:8px 0 2px"><strong>Tegria, Senior Desktop Analyst</strong> <span style="float:right" class="mono small">Apr 2026–Present</span></p>
     <ul style="margin:4px 0 6px 18px" class="small">
-      <li><strong>RADIUS/NPS + Ansible on switches</strong> — replaced shared local logins at two hospitals with AD-backed read-only roles; push standardized configs with Ansible.</li>
-      <li><strong>802.1X recovery</strong> and firewall/VPN ops carried from prior MSP role — see <a href="{{ "lab-guides/8021x-nps-recovery/" | relURL }}">lab writeup</a>.</li>
-      <li>Built <strong>Graph API CIS tool</strong> across ~15 tenants — one HTML report instead of manual portal checks.</li>
+      <li><strong>RADIUS/NPS + Ansible on switches:</strong> I replaced shared local logins at two hospitals with AD-backed read-only roles and I push standardized configs with Ansible.</li>
+      <li><strong>802.1X recovery</strong> and firewall and VPN ops I carried from my prior MSP role. Details live in the <a href="{{ "lab-guides/8021x-nps-recovery/" | relURL }}">lab writeup</a>.</li>
+      <li>I built a <strong>Graph API CIS tool</strong> across about 15 tenants. It generates one HTML report. I no longer check each portal by hand.</li>
     </ul>
 
-    <p style="margin:8px 0 2px"><strong>CleverPath IT (formerly Philantech3) — Spokane, WA</strong> <span style="float:right" class="mono small">Feb 2022–Apr 2026 · 4yr tenure</span></p>
-    <p class="small" style="margin:0 0 4px;color:#555">One company, four titles — acquisition Jun 2025. L2 Helpdesk Tech (’23–’26) → Setup Specialist → Helpdesk.</p>
+    <p style="margin:8px 0 2px"><strong>CleverPath IT (formerly Philantech3), Spokane, WA</strong> <span style="float:right" class="mono small">Feb 2022–Apr 2026 · 4yr tenure</span></p>
+    <p class="small" style="margin:0 0 4px;color:#555">One company and four titles. CleverPath acquired Philantech3 in June 2025. I worked as L2 Helpdesk Tech from 2023 to 2026, then Setup Specialist, then Helpdesk.</p>
     <ul style="margin:4px 0 6px 18px" class="small">
-      <li><strong>Restored undocumented 802.1X wireless</strong> — FortiGate + ProCurve + UniFi + NPS/AD, no docs, engineer gone — mapped, fixed, documented.</li>
-      <li>Ran day-to-day network ops for 40+ clients (firewall rules, VPNs, ACLs) under change control with rollback.</li>
-      <li>Built <strong>ImmyBot + PowerShell</strong> staging — 1 hr/device → 25 devices in &lt;30 min, let the MSP grow 0→40 clients in 5 months.</li>
+      <li><strong>Restored undocumented 802.1X wireless</strong> on FortiGate, ProCurve, UniFi and NPS/AD. The engineer had left and no docs remained. I mapped the system, fixed auth and documented it.</li>
+      <li>I ran network ops for 40+ clients. I handled firewall rules, VPNs and ACLs under change control with rollback.</li>
+      <li>I built <strong>ImmyBot + PowerShell</strong> staging. What took one hour per device became 25 devices in under 30 minutes. That helped the MSP grow from zero to 40 clients in five months.</li>
     </ul>
 
     <div class="label" style="margin-top:10px">Lab & Education</div>
-    <p class="small" style="margin:4px 0"><strong>Home lab:</strong> ASA 5516-X, 3750G stack, Dell R630 + HP DL380 (Proxmox VE) — all cabled and CLI’d from scratch. <span style="color:#777">·</span> <strong>Spokane Falls CC</strong> — AAS, Information Technology, 2022</p>
+    <p class="small" style="margin:4px 0"><strong>Home lab:</strong> ASA 5516-X, 3750G stack, Dell R630 and HP DL380 (Proxmox VE). I cabled everything and built it from CLI. <span style="color:#777">·</span> <strong>Spokane Falls CC</strong>, AAS in Information Technology, 2022</p>
 
     <div class="label">Certifications</div>
-    <p class="small" style="margin:4px 0">MS-900 · SC-900 · CompTIA A+ — completed · <strong>CCNA 200-301 — in progress</strong> · Full roadmap → <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a></p>
+    <p class="small" style="margin:4px 0">MS-900 · SC-900 · CompTIA A+ completed · <strong>CCNA 200-301 in progress</strong> · Full roadmap → <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a></p>
 
   </div>
 </div>
 
 <details style="margin:12px 0;border:1px solid #D6D2CC;padding:10px;background:#F9F7F4">
-  <summary class="label" style="cursor:pointer">ATS plaintext — copy/paste (expand)</summary>
-  <pre style="background:#FFF;white-space:pre-wrap;font-size:12px;line-height:1.45">Jeremiah Windle — Spokane, WA
-linkedin.com/in/jeremiah-windle — hello[at]example.com — github.com/windlej
-Network Engineer — CCNA in progress
+  <summary class="label" style="cursor:pointer">ATS plaintext / copy/paste (expand)</summary>
+  <pre style="background:#FFF;white-space:pre-wrap;font-size:12px;line-height:1.45">Jeremiah Windle, Spokane, WA
+linkedin.com/in/jeremiah-windle | hello[at]example.com | github.com/windlej
+Network Engineer, CCNA in progress
 
 SUMMARY
-4 years at one MSP supporting 100+ orgs and 3,000+ endpoints — now moving into network engineering. Racked and configured own lab (ASA 5516-X, 3750G, Proxmox). Looks for the undocumented work.
+Four years at one MSP supporting 100+ orgs and 3,000+ endpoints. Now I move into network engineering. I racked and configured my own lab with ASA 5516-X, 3750G and Proxmox. I take the undocumented jobs.
 
 SKILLS
 VLAN, 802.1Q, SVI, STP, subnetting, OSPF | FortiGate, Meraki MX, ASA 5516-X (NAT/ACL/IKEv2), UniFi, HP ProCurve | NPS/RADIUS, 802.1X, Entra ID, AD/GPO | PowerShell, Ansible, Graph API, Python (Netmiko)
 
 EXPERIENCE
-Tegria — Senior Desktop Analyst | Apr 2026–Present | Spokane, WA
-- RADIUS/NPS + Ansible on switches — replaced shared local logins at two hospitals with AD-backed read-only roles; Ansible for standardized configs.
-- Graph API CIS tool across ~15 tenants — single HTML report vs manual portal checks.
-- 802.1X recovery and firewall/VPN ops (see lab writeup).
+Tegria, Senior Desktop Analyst | Apr 2026 to Present | Spokane, WA
+- RADIUS/NPS and Ansible on switches: I replaced shared local logins at two hospitals with AD-backed read-only roles and push standardized configs with Ansible.
+- Graph API CIS tool across about 15 tenants: one HTML report. I no longer check each portal by hand.
+- 802.1X recovery and firewall and VPN ops (see lab writeup).
 
-CleverPath IT (formerly Philantech3) | Feb 2022–Apr 2026 | 4-year tenure (acquisition Jun 2025)
-- Restored undocumented 802.1X wireless (FortiGate + ProCurve + UniFi + NPS/AD) — mapped, fixed, documented.
-- Day-to-day network ops for 40+ clients — firewall rules, VPNs, ACLs under change control.
-- ImmyBot + PowerShell staging — 1 hr/device to 25 in <30 min; 0->40 clients in 5 months.
+CleverPath IT (formerly Philantech3) | Feb 2022 to Apr 2026 | 4-year tenure (acquired Jun 2025)
+- Restored undocumented 802.1X wireless (FortiGate, ProCurve, UniFi, NPS/AD). The engineer had left and no docs remained. I mapped the system, fixed auth and documented it.
+- Network ops for 40+ clients: firewall rules, VPNs and ACLs under change control.
+- ImmyBot and PowerShell staging: one hour per device became 25 devices in under 30 minutes. The MSP grew from zero to 40 clients in five months.
 
 LAB & EDUCATION
-Lab: ASA 5516-X, 3750G stack, Dell R630 + HP DL380 (Proxmox VE) — CLI from scratch.
-Education: Spokane Falls CC — AAS, IT — 2022
+Lab: ASA 5516-X, 3750G stack, Dell R630 and HP DL380 (Proxmox VE). I cabled and built it from CLI.
+Education: Spokane Falls CC, AAS in IT, 2022
 
 CERTS
-MS-900, SC-900, CompTIA A+ — Completed. CCNA 200-301 — In Progress.
+MS-900, SC-900, CompTIA A+ Completed. CCNA 200-301 In Progress.
 See cert roadmap page for planned sequence.
 </pre>
 </details>

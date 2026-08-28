@@ -1,11 +1,11 @@
 ---
-title: "First Useful Netmiko Script — VLAN Audit"
+title: "First Useful Netmiko Script: VLAN Audit"
 date: 2026-08-05
 description: "A 40-line Python script that saved me an hour of show vlan brief copy-paste."
 tags: ["automation", "python", "netmiko"]
 ---
 
-I got tired of SSHing into two switches to compare `show vlan brief`. So I wrote a tiny Netmiko loop:
+I got tired of SSHing into two switches to compare `show vlan brief`. You can pull both at once with a small Netmiko loop:
 
 ```python
 from netmiko import ConnectHandler
@@ -21,10 +21,10 @@ for d in devices:
     print(conn.send_command("show vlan brief"))
 ```
 
-## What I learned
+## Notes
 
-- `send_command` is blocking — fine for 2 devices, not for 50.
-- Don't hardcode passwords — `getpass` or env vars.
-- Diff the outputs with `difflib` and you have a real audit.
+- `send_command` blocks. You wait for each device in turn. That works for two switches and it drags for fifty.
+- Do not hardcode passwords. Use `getpass` or env vars.
+- Pipe the outputs through `difflib` and you get an audit you can save and share.
 
-Repo: will publish to `/projects` once cleaned up.
+Repo: I will publish the cleaned script to `/projects`.

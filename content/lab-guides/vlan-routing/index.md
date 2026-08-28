@@ -10,21 +10,21 @@ time: "90m"
 
 ## Objective
 
-Segment a two-switch, one-router lab into VLAN 10 (LAB), VLAN 20 (OT), VLAN 99 (MGMT) with inter-VLAN routing via router-on-a-stick. Verify isolation with ACLs.
+You split a two-switch, one-router lab into VLAN 10 (LAB), VLAN 20 (OT), and VLAN 99 (MGMT). You route between VLANs with router-on-a-stick and then check isolation.
 
 ## Steps
 
-1. Create VLANs on SW1/SW2, assign access ports.
-2. Configure trunk `switchport mode trunk` + `switchport trunk allowed vlan 10,20,99` between switches.
-3. Router subinterfaces: `encapsulation dot1Q 10` etc., IP per VLAN.
-4. Test: `ping` across VLANs, `show vlan brief`, `show ip interface brief`.
+1. Create VLANs on SW1 and SW2 and assign access ports.
+2. Trunk the link between switches with `switchport mode trunk` and `switchport trunk allowed vlan 10,20,99`.
+3. On the router, build subinterfaces with `encapsulation dot1Q 10` and assign an IP for each VLAN.
+4. Test with `ping` across VLANs. Verify with `show vlan brief` and `show ip interface brief`.
 
 {{< callout title="Gotcha" type="blue" >}}
-Trunk native VLAN mismatch will silently drop frames. Set `switchport trunk native vlan 99` on *both* sides or leave default 1 consistently. I left one side default and chased it for 20 minutes.
+If you mismatch native VLANs, you drop frames with no error. Set `switchport trunk native vlan 99` on both sides, or keep both sides at default 1. I left one side at default and spent 20 minutes chasing it.
 {{< /callout >}}
 
 ## Takeaways
 
-- SVI vs router-on-a-stick tradeoffs
-- Native VLAN is not just cosmetic
-- `show interfaces trunk` is the truth table
+- Router-on-a-stick versus SVI tradeoffs
+- Native VLAN changes forwarding, it is not cosmetic
+- `show interfaces trunk` tells you the truth

@@ -1,10 +1,10 @@
-# jeremiah windle — spokane, wa
+# jeremiah windle, spokane, wa
 
-Simple Hugo site. Late-90s device UI, not a SaaS template.
+Simple Hugo site with a late-90s device UI.
 
 ```
-hugo server -D         # local — http://localhost:1313
-hugo --gc --minify     # build → public/
+hugo server -D         # local - http://localhost:1313
+hugo --gc --minify     # build to public/
 ```
 
 ## Build yourself
@@ -14,8 +14,8 @@ hugo --gc --minify     # build → public/
 3. Build command: `hugo --gc --minify`
    Output: `public`
 
-That's it. Push to `main` auto-deploys.
+Push to `main` to deploy.
 
 Config lives in `hugo.toml`. Certs in `data/certs.yaml`.
 
-— Spokane, WA. Monroe Street Bridge, 47.6588° N.
+Spokane, WA. Monroe Street Bridge, 47.6588 N.

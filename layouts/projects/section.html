@@ -1,10 +1,10 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Projects — Proof of Work</h1>
-<p class="small" style="margin:0 0 12px">Home labs, automation scripts, diagrams, repos. What differentiates early-career networking folks — give it real estate.</p>
+<h1 style="font-style:italic;margin:0 0 4px">Projects: Proof of Work</h1>
+<p class="small" style="margin:0 0 12px">Home labs and automation scripts, diagrams and repos. Early-career networking comes down to what you built, so I show it here.</p>
 {{ with .Content }}<div>{{ . }}</div>{{ end }}
 
 <div class="panel">
-  <div class="panel-head"><span>INDEX — {{ len .Pages }} PROJECTS</span><span class="label" style="text-transform:none;letter-spacing:0">rack / repo / demo</span></div>
+  <div class="panel-head"><span>INDEX / {{ len .Pages }} PROJECTS</span><span class="label" style="text-transform:none;letter-spacing:0">rack / repo / demo</span></div>
   <div class="panel-body" style="padding:0">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th>PROJECT</th><th>STACK</th><th>LINKS</th><th>STATUS</th></tr></thead>
