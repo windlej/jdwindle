@@ -5,3 +5,4 @@ resources/
 node_modules/
 *.log
 .env
+hugo_stats.json
