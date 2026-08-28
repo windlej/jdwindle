@@ -2,7 +2,7 @@
 <p class="lead">
   I spent four years at one org in Spokane, Philantech3 which became CleverPath IT, supporting 100+ organizations and 3,000+ endpoints.
   I started on phones and tickets and moved toward the wire with Meraki and FortiGate, then UniFi and Windows Server.
-  Now I run a physical home lab I racked and cabled myself. I use this site as a lab notebook while I move into <em>networking</em>: <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
+  I built a physical home lab I racked and cabled myself. I use this site as a lab notebook for the move into <em>networking</em>: <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
   a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> (CCNA in progress → Azure/Juniper → security/OT) and <a href="{{ "blog/" | relURL }}">field notes</a>.
 </p>
 <p class="small center" style="margin:8px 0 0"><span class="mono">CCNA in progress · MS-900/SC-900/A+ completed · Spokane, WA</span></p>
@@ -19,8 +19,8 @@ I cabled and racked it. Built from CLI.</pre>
       <p class="small" style="margin:6px 0 0">Two-host Proxmox cluster (ex-vSphere). Full inventory lives under <a href="{{ "projects/" | relURL }}">projects</a>.</p>
     </div>
     <div>
-      <div class="label">NOW</div>
-      <p style="margin:6px 0">Next: <strong>CCNA 200-301</strong> (2026-Q3) → AZ-104. At Tegria I build RADIUS and Ansible roles for two hospitals and a Graph API CIS tool across about 15 tenants. Right now I lab <strong>VLANs + OSPF</strong> on the 3750G. More on the <a href="{{ "cert-roadmap/" | relURL }}">full roadmap</a>.</p>
+      <div class="label">FOCUS</div>
+      <p style="margin:6px 0">Recent work centered on <strong>CCNA 200-301</strong>, switch auth with RADIUS, and automation for tenant posture checks. Labbed <strong>VLANs + OSPF</strong> on the 3750G stack. Details on the <a href="{{ "cert-roadmap/" | relURL }}">roadmap</a> and <a href="{{ "lab-guides/" | relURL }}">lab guides</a>.</p>
       <div class="label" style="margin-top:10px">QUICK LINKS</div>
       <ul class="plain small" style="margin:4px 0 0">
         <li>→ <a href="{{ "lab-guides/" | relURL }}">Browse lab guides</a> ({{ len (where .Site.RegularPages "Section" "lab-guides") }} guides)</li>
@@ -73,7 +73,7 @@ I cabled and racked it. Built from CLI.</pre>
 jeremiah windle, spokane, wa, 4y MSP, 100 orgs, 3000 endpoints
 $ cat ~/experience | head -5
 CleverPath (ex-Philantech3) Feb 2022 to Apr 2026, L1 to L2
-Tegria Senior Desktop Analyst, 2 hospitals, RADIUS and Ansible
+Tegria, healthcare IT, RADIUS and automation
 $ ls ~/labs | head -4
 8021x-nps-recovery/  vlan-routing/  home-lab/  graph-api-cis-tool/
 </pre>
