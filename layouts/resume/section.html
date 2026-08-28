@@ -1,39 +1,130 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Resume / CV</h1>
-<p class="small" style="margin:0 0 12px">Skims well on page; ATS-friendly text underneath. PDF link below — not hidden behind a generic button.</p>
+<h1 style="font-style:italic;margin:0 0 4px">Resume</h1>
+<p class="small" style="margin:0 0 12px">One page that skims for humans, parses for ATS. Stacked tenure, concrete metrics, no inflated titles. PDF below is the same file for upload.</p>
 {{ with .Content }}<div>{{ . }}</div>{{ end }}
 
 <div class="panel">
-  <div class="panel-head"><span>RESUME — ON PAGE</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
-  <div class="panel-body">
-    <h3 style="margin:0 0 6px">Network Operator — Spokane, WA</h3>
-    <p class="small">IT → networking transition · routing/switching · automation (Python) · OT awareness · home lab (EVE-NG, IOSv, pfSense)</p>
+  <div class="panel-head"><span>RESUME — JEREMIAH WINDLE — SPOKANE, WA</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
+  <div class="panel-body" style="font-size:14px;line-height:1.5">
+
+    <div style="text-align:center;margin-bottom:10px">
+      <div style="font-size:18px;font-weight:700">Jeremiah Windle — Spokane, WA</div>
+      <div class="mono" style="font-size:11px;color:#555">Network Engineer · Infrastructure Engineer · Network Security Engineer</div>
+      <div class="small">linkedin.com/in/jeremiah-windle · hello[at]example.com · github.com/windlej</div>
+    </div>
+
     <hr>
-    <h4 class="label">Experience</h4>
-    <p><strong>IT Support / Generalist</strong> — 2023–Present<br><span class="small">End-user support, imaging, AD, ticketing → pivoted to network fundamentals, VLANs, firewall basics.</span></p>
-    <h4 class="label">Skills — Matrix</h4>
-    <table class="data">
-      <thead><tr><th>DOMAIN</th><th>TOOLS / PROTOCOLS</th><th>LEVEL</th></tr></thead>
-      <tbody>
-        <tr><td>Routing/Switching</td><td class="mono" style="font-size:11px">VLAN, 802.1Q, OSPF, STP, ACL</td><td class="status"><span class="y">◐ learning</span></td></tr>
-        <tr><td>Automation</td><td class="mono" style="font-size:11px">Python, Netmiko, Git</td><td class="status"><span class="y">◐ building</span></td></tr>
-        <tr><td>OT / ICS Awareness</td><td class="mono" style="font-size:11px">Segmentation, Purdue, Modbus basics</td><td class="status"><span class="k">○ exploring</span></td></tr>
-        <tr><td>Security</td><td class="mono" style="font-size:11px">pfSense, Wireshark, ACLs</td><td class="status"><span class="y">◐ learning</span></td></tr>
-      </tbody>
-    </table>
-    <h4 class="label">Certifications</h4>
-    <p class="small">MS-900 (2023-03) · SC-900 (2023-04) · A+ (2025-06) — completed · <strong>CCNA in progress (2026-Q3)</strong> → AZ-104 / AZ-700 / JNCIS-ENT / Security+ / AZ-500 / NSE4 / GICSP (see <a href="{{ "cert-roadmap/" | relURL }}">full roadmap</a>).</p>
+    <div class="label">Summary</div>
+    <p style="margin:6px 0">IT infrastructure and network professional transitioning from MSP helpdesk into network engineering. 4+ years supporting 100+ organizations and 3,000+ endpoints across on-premises, cloud, and hybrid environments. Hands-on with Cisco, Fortinet, Ubiquiti, Windows Server, Azure, and security operations platforms. Physical home lab built from scratch: ASA 5516-X, 3750G stack, Proxmox cluster. AAS Information Technology, Spokane Falls CC. CCNA in progress.</p>
+
+    <div class="label" style="margin-top:12px">Core Skills</div>
+    <p class="small" style="margin:6px 0"><strong>Routing & Switching:</strong> VLAN, 802.1Q trunking, inter-VLAN routing (SVI), STP/RSTP, port security, subnetting, L2/L3 troubleshooting — OSPF (learning), BGP (learning) · <strong>Firewalls / VPN:</strong> Fortinet FortiGate, Cisco Meraki MX, Cisco ASA 5516-X (NAT, ACLs, IKEv2 Site-to-Site), Ubiquiti UniFi, HP ProCurve, SD-WAN, IPsec VPN · <strong>Identity:</strong> Entra ID (Conditional Access, MFA, SSO), AD/GPO, NPS/RADIUS, 802.1X, hybrid join · <strong>Systems:</strong> Windows Server 2012–2022, DNS/DHCP, Hyper-V, Proxmox VE (2-host cluster), VMware ESXi/vSphere (archived), iDRAC/iLO, RDS · <strong>Cloud:</strong> Azure, Microsoft 365, Intune, SharePoint Online, Exchange Online, Teams Phone · <strong>Security Ops:</strong> SentinelOne, Huntress, Blackpoint, Kibana/Perch SIEM, IronPort, incident response, RCA, SPF/DKIM/DMARC · <strong>Automation:</strong> PowerShell, ImmyBot, Rewst, Graph API, Ansible (switch config), Python (Netmiko), Bash</p>
+
+    <hr>
+    <div class="label">Experience</div>
+
+    <p style="margin:8px 0 2px"><strong>Tegria — Senior Desktop Analyst</strong> <em>(Contract)</em> — Healthcare IT <span style="float:right" class="mono small">Apr 2026–Present · Spokane, WA · HIPAA</span></p>
+    <p class="small" style="margin:0 0 4px;color:#555">Multi-site support for a large rural community hospital + nationwide internal IT for Tegria. On-prem, cloud, hybrid.</p>
+    <ul style="margin:4px 0 6px 18px" class="small">
+      <li><strong>Build read-only switch roles via RADIUS/NPS + Ansible</strong> — replacing shared local creds at two hospitals with AD-backed roles; standardized configs pushed via Ansible playbooks instead of per-device CLI — <em>first production network engineering work; lead bullet for Network Engineer roles.</em></li>
+      <li><strong>MXDR SIEM deployment (~200 endpoints)</strong> — onboarding Cisco IronPort, Microsoft 365, and SentinelOne log sources into unified SIEM pipeline for HIPAA-regulated hospital; multi-source ingestion and improved security visibility.</li>
+      <li><strong>Graph API CIS posture tool (~15 tenants)</strong> — PowerShell + Graph API benchmarking against CIS, auto-generating license-aware HTML dashboard; strongest automation artifact — reduces manual review from hours to minutes.</li>
+      <li><strong>ISP cutover, zero-downtime</strong> — physically relocated cabling, coordinated ISP, documented circuit IDs where none existed, validated connectivity end-to-end.</li>
+      <li>Administer ServiceNow (ticketing/inventory, dashboards), SharePoint Online migrations and Teams Phone (Calling Plans, auto attendants), Windows Server DNS/DHCP for multiple hospital environments, Intune secure builds, Imprivata (learning).</li>
+    </ul>
+
+    <p style="margin:10px 0 2px"><strong>CleverPath IT (formerly Philantech3) — Spokane, WA</strong> <span style="float:right" class="mono small">Feb 2022–Apr 2026 · 4-year continuous tenure (acquisition Jun 2025)</span></p>
+    <p class="small" style="margin:0 0 4px;color:#555">Stacked progression under one company header — not four short stints. 100+ orgs / 3,000+ endpoints (MSP). <a href="{{ "lab-guides/8021x-nps-recovery/" | relURL }}">NPS/802.1X recovery</a> is the flagship story from this tenure.</p>
+
+    <p style="margin:4px 0 0"><em>L2 Helpdesk Technician — CleverPath IT</em> <span class="mono small">Jun 2025–Apr 2026</span> · <em>L2 Helpdesk Technician — Philantech3</em> <span class="mono small">Aug 2023–Jun 2025</span></p>
+    <ul style="margin:4px 0 6px 18px" class="small">
+      <li>Handle escalated server, auth, network, and cloud incidents across 100+ client environments; 8+ escalations/day on a 6-person board kept under 50 open tickets.</li>
+      <li><strong>Reverse-engineered undocumented 802.1X wireless</strong> — FortiGate + HP ProCurve + UniFi + NPS/AD with MAC filtering, no docs, engineer gone — researched, restored wireless, produced first architecture doc for client.</li>
+      <li>Day-to-day network ops: FortiGate / Meraki / UniFi firewall rules, NAT, security zones, site-to-site VPNs, ACLs under change control with rollback and post-change validation.</li>
+      <li>Entra ID Conditional Access/MFA, Exchange Online, SPF/DKIM/DMARC, Teams Phone; EDR (SentinelOne, Huntress) and SIEM (Perch) shared SOC; ISP/vendor coordination.</li>
+      <li>Trained new techs, built client documentation standards and templates.</li>
+    </ul>
+
+    <p style="margin:4px 0 0"><em>Setup Specialist</em> <span class="mono small">Nov 2022–Jul 2023</span> · <em>Helpdesk Technician</em> <span class="mono small">Feb 2022–Nov 2022</span></p>
+    <ul style="margin:4px 0 6px 18px" class="small">
+      <li>Built PowerShell + ImmyBot/Rewst provisioning automation — cut staging from ~1 hr/device manually to <strong>25 devices in &lt;30 min</strong>; enabled 0→40 clients in &lt;5 months without headcount growth.</li>
+      <li>Configured network setups for LOB apps (routing rules, firewall policies, IP device integration including HVAC), Intune/M365, Entra ID/AD SSO; Windows/macOS workstation provisioning.</li>
+      <li>Frontline support foundation: Azure AD/M365, Meraki/UniFi monitoring, Hyper-V (DC/DNS/DHCP VMs).</li>
+    </ul>
+
+    <p style="margin:10px 0 2px"><strong>PISCES — SOC Analyst</strong> <em>(College Co-op)</em> <span style="float:right" class="mono small">Jan 2022–Mar 2022</span></p>
+    <ul style="margin:4px 0 6px 18px" class="small">
+      <li>Monitoring for Washington State municipalities via Kibana SIEM among ~25 student analysts; investigated anomalies and escalated unknown vulnerabilities (DDoS patterns, malicious-IP access attempts) into remediation planning.</li>
+    </ul>
+
+    <div class="label" style="margin-top:10px">Home Lab — Built From Scratch</div>
+    <p class="small" style="margin:4px 0">Cisco ASA 5516-X (NAT, ACLs, IKEv2 VPN — CLI from clean start) · Cisco 3750G stack (VLANs, trunking, SVIs, STP, port security) · Dell PowerEdge R630 + HP ProLiant DL380 — two-host Proxmox VE cluster (iDRAC/iLO, shared storage) — previously two-host VMware vSphere cluster (vMotion, HA, archived) · GNS3 / EVE-NG for virtual labs · ASR 1002 planned for OSPF/BGP.</p>
+
+    <div class="label">Education</div>
+    <p class="small" style="margin:4px 0"><strong>Spokane Falls Community College — AAS, Information Technology</strong> — 2022 · Includes PISCES SOC co-op. Satisfies two-year technical requirement for utility programs.</p>
+
+    <div class="label">Certifications</div>
+    <p class="small" style="margin:4px 0">Completed: Microsoft MS-900 (2023-04), SC-900 (2023-04), CompTIA A+ (2024-02) · In progress: CCNA 200-301 (target 2026-06) · Planned: AZ-104, SC-200, AZ-500, AZ-700, CCNP Enterprise, AWS SAA, AZ-305, JNCIS-ENT — see <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> for sequencing. Security+ on roadmap but omitted from resume until passed.</p>
+
+    <div class="label">Additional — Leadership</div>
+    <p class="small" style="margin:4px 0"><strong>Medical Lake HS — Cross Country / Track & Field Coach</strong> — Volunteer (one paid Jumps season), Jun 2021–Dec 2025 · 4.5 years, 6 days/week year-round; grew boys 12→30, coached state champion and state qualifiers · Also <strong>CCSV Ministry Assistant (Tech & Children's)</strong> — part-time paid staff Sep 2022–Apr 2026 — sole Ubiquiti UniFi admin, network lifecycle planning.</p>
+
   </div>
 </div>
 
 <details style="margin:12px 0;border:1px solid #D6D2CC;padding:10px;background:#F9F7F4">
-  <summary class="label" style="cursor:pointer">ATS-friendly plaintext (expand)</summary>
-  <pre style="background:#FFF;white-space:pre-wrap">Network Operator — Spokane, WA
-IT Support 2023–Present
-Skills: VLAN, OSPF, STP, ACL, Python, Netmiko, Wireshark, pfSense, EVE-NG
-Certs: CCNA (in progress) — see cert roadmap page
-Contact: hello[at]example.com — github — linkedin</pre>
+  <summary class="label" style="cursor:pointer">ATS plaintext — copy/paste for parsers (expand)</summary>
+  <pre style="background:#FFF;white-space:pre-wrap;font-size:12px;line-height:1.45">Jeremiah Windle
+Spokane, WA — linkedin.com/in/jeremiah-windle — hello[at]example.com — github.com/windlej
+Target: Network Engineer | Infrastructure Engineer | Network Security Engineer
+
+SUMMARY
+IT infrastructure and network professional transitioning from MSP helpdesk into network engineering. 4+ years supporting 100+ organizations and 3,000+ endpoints across on-premises, cloud, and hybrid environments. Hands-on with Cisco, Fortinet, Ubiquiti, Windows Server, Azure, and security operations platforms. AAS Information Technology, Spokane Falls CC (2022). CCNA in progress.
+
+CORE SKILLS
+Routing & Switching: VLAN, 802.1Q, SVI inter-VLAN routing, STP/RSTP, port security, subnetting, OSPF (learning), BGP (learning)
+Firewalls/VPN: FortiGate, Meraki MX, Cisco ASA 5516-X (NAT, ACLs, IKEv2), HP ProCurve, UniFi, SD-WAN, VPN, wireless, ISP coordination
+Identity: Entra ID (Conditional Access, MFA, SSO), AD/GPO, NPS/RADIUS, 802.1X, MAC filtering, hybrid join
+Systems: Windows Server 2012-2022, DNS/DHCP, Hyper-V, Proxmox VE (2-host cluster), VMware ESXi/vSphere (archived), iDRAC/iLO, RDS
+Cloud: Azure, Microsoft 365, Intune, SharePoint Online, Exchange Online, Teams Phone
+Security Ops: SentinelOne, Huntress, Blackpoint, Kibana/Perch SIEM, IronPort, incident response, RCA, SPF/DKIM/DMARC, CIS
+Automation: PowerShell, ImmyBot, Rewst, Graph API, Ansible (switch config), Python (Netmiko), Bash
+
+EXPERIENCE
+Tegria — Senior Desktop Analyst (Contract) — Healthcare IT | Apr 2026–Present | Spokane, WA (multi-site, HIPAA)
+- Build read-only switch roles via RADIUS/NPS + Ansible at two hospitals — replacing shared local creds with AD-backed roles; standardized configs via Ansible instead of per-device CLI.
+- MXDR SIEM deployment (~200 endpoints) — onboarding IronPort, Microsoft 365, SentinelOne sources into unified SIEM.
+- Graph API CIS posture tool (~15 tenants) — PowerShell + Graph API benchmarking against CIS, auto-generating license-aware HTML dashboard.
+- Zero-downtime ISP cutover — physical cabling, ISP coordination, circuit ID documentation.
+- ServiceNow, SharePoint Online, Teams Phone, Windows Server DNS/DHCP, Intune, Imprivata (learning).
+
+CleverPath IT (formerly Philantech3) — Spokane, WA | Feb 2022–Apr 2026 — 4-year continuous tenure (acquisition Jun 2025)
+L2 Helpdesk Technician (CleverPath) Jun 2025–Apr 2026 | L2 Helpdesk Technician (Philantech3) Aug 2023–Jun 2025
+- Handle escalated server/auth/network/cloud incidents across 100+ orgs; 8+ escalations/day, 6-person board under 50 tickets.
+- Reverse-engineered undocumented 802.1X wireless (FortiGate + HP ProCurve + UniFi + NPS/AD + MAC filtering) with no docs — restored wireless and produced first architecture doc.
+- Network ops: FortiGate/Meraki/UniFi firewall rules, NAT, security zones, VPNs, ACLs under change control with rollback.
+- Entra ID Conditional Access/MFA, Exchange Online, SPF/DKIM/DMARC, Teams Phone; Perch SIEM, Huntress/SentinelOne EDR; ISP coordination.
+Setup Specialist Nov 2022–Jul 2023 | Helpdesk Technician Feb 2022–Nov 2022
+- Built PowerShell + ImmyBot/Rewst automation — 1 hr/device manually to 25 devices in &lt;30 min; enabled 0→40 clients in &lt;5 months.
+- Network setups for LOB apps (routing, firewall, HVAC IP integration), Entra ID/AD SSO; Windows/macOS provisioning.
+- Frontline support, Azure AD/M365, Meraki/UniFi monitoring, Hyper-V DC/DNS/DHCP.
+
+PISCES — SOC Analyst (College Co-op) | Jan 2022–Mar 2022 | WA State municipalities
+- Monitoring via Kibana SIEM (25 analysts); escalated unknown vulns (DDoS, malicious IPs) into remediation.
+
+HOME LAB
+ASA 5516-X (NAT, ACLs, IKEv2), 3750G stack (VLANs, SVIs, STP), Dell R630 + HP DL380 Proxmox VE 2-host cluster (iDRAC/iLO), GNS3/EVE-NG.
+
+EDUCATION
+Spokane Falls Community College — AAS, Information Technology — 2022 — PISCES SOC co-op.
+
+CERTIFICATIONS
+MS-900 (2023-04), SC-900 (2023-04), CompTIA A+ (2024-02) — Completed. CCNA 200-301 — In Progress (target 2026-06). Planned: AZ-104, SC-200, AZ-500, AZ-700, CCNP Enterprise, AWS SAA, AZ-305, JNCIS-ENT.
+
+LEADERSHIP
+Medical Lake HS — Cross Country / Track & Field Coach — Volunteer Jun 2021–Dec 2025 (4.5y, 6 days/week; grew boys 12→30, state champion) — CCSV Ministry Assistant — Part-time paid staff Sep 2022–Apr 2026 — sole UniFi admin.
+</pre>
 </details>
 
-<p class="small">PDF: <a href="{{ "downloads/resume.pdf" | relURL }}">downloads/resume.pdf</a> · last updated {{ now.Format "2006-01-02" }}</p>
+<p class="small">PDF: <a href="{{ "downloads/resume.pdf" | relURL }}">downloads/resume.pdf</a> · Text above is ATS-parseable · last updated {{ now.Format "2006-01-02" }}</p>
 {{ end }}

@@ -26,8 +26,8 @@ locale = "en-us"
   timezone = "America/Los_Angeles"
   city = "SPOKANE"
   email = "hello[at]example.com"
-  github = "https://github.com/"
-  linkedin = "https://linkedin.com/in/"
+  github = "https://github.com/windlej"
+  linkedin = "https://linkedin.com/in/jeremiah-windle"
   author = "jwindle"
 
 [build]
