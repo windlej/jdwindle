@@ -46,13 +46,13 @@
   date: "2027"
   why: "Fundamentals of security verified."
 
- - id: az-500
+- id: az-500
   name: "Microsoft Certified: Azure Security Engineer Associate"
   status: planned
   date: "2027"
   why: "Useful in supporting customers in security hardening projects." 
 
- - id: ftn-nse4
+- id: ftn-nse4
   name: "Fortinet NSE 4: FortiOS Administrator"
   status: planned
   date: "2028"
