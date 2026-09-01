@@ -7,7 +7,7 @@
   <div class="panel-body">
     <table class="data" style="border:none;margin:0">
       <tbody>
-        <tr><td class="mono" style="font-size:11px;width:90px">EMAIL</td><td><a href="mailto:{{ .Site.Params.email }}">{{ .Site.Params.email }}</a></td></tr>
+        <tr><td class="mono" style="font-size:11px;width:90px">EMAIL</td><td><a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a></td></tr>
         <tr><td class="mono" style="font-size:11px">GITHUB</td><td><a href="{{ .Site.Params.github }}">{{ .Site.Params.github }}</a></td></tr>
         <tr><td class="mono" style="font-size:11px">LINKEDIN</td><td><a href="{{ .Site.Params.linkedin }}">{{ .Site.Params.linkedin }}</a></td></tr>
       </tbody>
