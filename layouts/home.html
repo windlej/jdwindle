@@ -11,7 +11,7 @@
 
 <div class="panel" style="margin-top:18px">
   <div class="panel-head"><span>SYSTEM / OVERVIEW</span><span class="dots"><span class="dot dot--green"></span> nominal &nbsp; <span class="dot dot--amber"></span> in-progress</span></div>
-  <div class="panel-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+  <div class="panel-body grid-2" style="gap:14px">
     <div>
       <div class="label">THE PATTERN</div>
       <ul class="plain small" style="margin:6px 0 0">
@@ -44,6 +44,7 @@ I cabled and racked it. Built from CLI.</pre>
 <div class="panel">
   <div class="panel-head"><span>LAB GUIDES / RECENT</span><a href="{{ "lab-guides/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">view all →</a></div>
   <div class="panel-body" style="padding:0">
+    <div class="table-scroll">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th style="width:46%">TITLE</th><th>TOPIC</th><th>DIFFICULTY</th><th>TIME</th></tr></thead>
       <tbody>
@@ -57,11 +58,12 @@ I cabled and racked it. Built from CLI.</pre>
         {{ end }}
       </tbody>
     </table>
+    </div>
   </div>
 </div>
 {{ end }}
 
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+<div class="grid-2" style="gap:16px">
   <div class="panel" style="margin:0">
     <div class="panel-head"><span>BLOG / LATEST</span><a href="{{ "blog/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">all posts →</a></div>
     <div class="panel-body">

@@ -6,6 +6,7 @@
 <div class="panel">
   <div class="panel-head"><span>INDEX / {{ len .Pages }} PROJECTS</span><span class="label" style="text-transform:none;letter-spacing:0">rack / repo / demo</span></div>
   <div class="panel-body" style="padding:0">
+    <div class="table-scroll">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th>PROJECT</th><th>STACK</th><th>LINKS</th><th>STATUS</th></tr></thead>
       <tbody>
@@ -24,6 +25,7 @@
         {{ end }}
       </tbody>
     </table>
+    </div>
   </div>
 </div>
 {{ end }}

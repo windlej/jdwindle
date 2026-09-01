@@ -122,7 +122,27 @@ img{max-width:100%;height:auto;display:block}
 
 /* ——— main content ——— */
 .main{padding:18px 22px 20px}
-@media(max-width:640px){.shell{margin:0;border-left:none;border-right:none}.main{padding:14px 14px}}
+
+/* two-up grid (collapses on mobile) */
+.grid-2{display:grid;grid-template-columns:1fr 1fr}
+.grid-2 > *{min-width:0}
+
+/* horizontal-scroll wrapper for wide tables / ascii on mobile */
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+@media(max-width:640px){
+  .shell{margin:0;border-left:none;border-right:none}
+  .main{padding:14px 14px}
+  /* stack the home overview + blog/terminal grids */
+  .grid-2{grid-template-columns:1fr}
+  /* resume: date ranges drop below the title instead of overlapping */
+  .role-date{float:none!important;display:block;margin:2px 0 0}
+  /* long unbroken tokens (URLs, cert names) wrap instead of overflowing */
+  .panel-body, table.data td, .toc, .callout, .contact a{overflow-wrap:break-word;word-wrap:break-word}
+  .filter-bar input[type="search"]{min-width:0;width:100%}
+  /* let ascii / terminal pre blocks scroll rather than break alignment */
+  .ascii, pre{white-space:pre;overflow-x:auto}
+}
 .lead{
   font-size:16.5px;
   line-height:1.55;

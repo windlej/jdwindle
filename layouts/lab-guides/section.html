@@ -28,6 +28,7 @@
 <div class="panel">
   <div class="panel-head"><span>INDEX — {{ len .Pages }} GUIDES</span><span class="label" style="text-transform:none;letter-spacing:0">Index of /lab-guides</span></div>
   <div class="panel-body" style="padding:0">
+    <div class="table-scroll">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th>TITLE</th><th>TOPIC</th><th>DIFFICULTY</th><th>TOOL</th><th>TIME</th></tr></thead>
       <tbody>
@@ -42,6 +43,7 @@
         {{ end }}
       </tbody>
     </table>
+    </div>
     <div id="lab-empty" class="small center" style="display:none;padding:12px">No guides match that filter.</div>
   </div>
 </div>

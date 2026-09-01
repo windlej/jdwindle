@@ -6,6 +6,7 @@
 <div class="panel">
   <div class="panel-head"><span>INDEX — {{ len .Pages }} POSTS</span><span class="label" style="text-transform:none;letter-spacing:0">Index of /blog</span></div>
   <div class="panel-body" style="padding:0">
+    <div class="table-scroll">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th style="width:14%">DATE</th><th>TITLE</th><th style="width:22%">TAGS</th></tr></thead>
       <tbody>
@@ -18,6 +19,7 @@
         {{ end }}
       </tbody>
     </table>
+    </div>
   </div>
 </div>
 {{ end }}
