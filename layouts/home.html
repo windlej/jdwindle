@@ -1,10 +1,11 @@
 {{ define "main" }}
 <p class="lead">
-  Most networks run on tribal knowledge and shared passwords. I document mine, version it,
-  and automate the parts that repeat. Four years at one MSP turned into a home lab, a RADIUS
-  rollout at two hospitals, and a Graph API tool that assessed fifteen tenants in the time one
-  portal takes. This site is the notebook for the move into <em>networking</em>: <a href="{{ "lab-guides/" | relURL }}">lab guides</a>,
-  a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a> (CCNA in progress → security/OT) and <a href="{{ "blog/" | relURL }}">field notes</a>.
+  Networks run on tribal knowledge, shared passwords, and the engineer who left.
+  I build the ones that survive that: documented, versioned, and automated so the
+  "just ask so-and-so" problem never comes back. Four years at one MSP taught me
+  every network is undocumented until someone decides otherwise. This site is the
+  notebook: <a href="{{ "lab-guides/" | relURL }}">lab guides</a>, a <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a>
+  (CCNA in progress → security/OT) and <a href="{{ "blog/" | relURL }}">field notes</a>.
 </p>
 <p class="small center" style="margin:8px 0 0"><span class="mono">CCNA in progress · MS-900/SC-900/A+ completed · Spokane, WA</span></p>
 
@@ -12,13 +13,13 @@
   <div class="panel-head"><span>SYSTEM / OVERVIEW</span><span class="dots"><span class="dot dot--green"></span> nominal &nbsp; <span class="dot dot--amber"></span> in-progress</span></div>
   <div class="panel-body" style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
     <div>
-      <div class="label">WHAT I DO</div>
-      <p style="margin:6px 0">
-        Restored an undocumented 802.1X stack with no handoff and wrote the first
-        architecture doc for the site. Replaced shared local passwords with RADIUS/NPS
-        at two hospitals. Built a license-aware Graph API tool that flags CIS gaps across
-        a fleet of tenants. Racked and cabled a two-host Proxmox lab from the CLI.
-      </p>
+      <div class="label">THE PATTERN</div>
+      <ul class="plain small" style="margin:6px 0 0">
+        <li><strong>Find what nobody wrote down.</strong> An 802.1X stack with no docs and a departed engineer. Restored it from the wire up and wrote the first architecture doc for the site.</li>
+        <li><strong>Remove the shared secret.</strong> Replaced one local admin password on every switch with RADIUS/NPS roles, then pushed it consistently with Ansible.</li>
+        <li><strong>Automate the legwork.</strong> Built a license-aware Graph API tool that flags CIS gaps across fifteen tenants in the time one portal takes.</li>
+        <li><strong>Leave it repeatable.</strong> A racked-and-cabled Proxmox home lab whose configs version to git, so every guide here reproduces from a baseline.</li>
+      </ul>
       <div class="label" style="margin-top:10px">QUICK LINKS</div>
       <ul class="plain small" style="margin:4px 0 0">
         <li>→ <a href="{{ "lab-guides/" | relURL }}">Browse lab guides</a> ({{ len (where .Site.RegularPages "Section" "lab-guides") }} guides)</li>
