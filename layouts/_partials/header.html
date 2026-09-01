@@ -2,11 +2,16 @@
   <h1 class="head-title"><span class="brackets">「</span>{{ .Site.Title }}<span class="brackets">」</span></h1>
   <div class="head-sub">IT → Networking &nbsp;·&nbsp; Labs · Field Notes · Roadmap &nbsp;·&nbsp; Spokane, WA</div>
 
-  {{/* banner — shown on home, prefers JPG photo, falls back to SVG placeholder */}}
+  {{/* banner — LCP image, WebP first, JPG fallback, fetchpriority high */}}
   {{ if .IsHome }}
   <div class="banner-wrap">
-    {{ if fileExists "static/img/spokane-banner.jpg" }}
-      <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" decoding="async">
+    {{ if fileExists "static/img/spokane-banner.webp" }}
+      <picture>
+        <source srcset="{{ "img/spokane-banner.webp" | relURL }}" type="image/webp">
+        <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" fetchpriority="high" decoding="async">
+      </picture>
+    {{ else if fileExists "static/img/spokane-banner.jpg" }}
+      <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" fetchpriority="high" decoding="async">
     {{ else }}
       <img src="{{ "img/spokane-banner.svg" | relURL }}" alt="Bitmap skyline — Spokane, WA" width="560" height="140" loading="eager">
     {{ end }}

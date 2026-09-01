@@ -30,6 +30,8 @@ locale = "en-us"
   linkedin = "https://linkedin.com/in/jeremiah-windle"
   author = "jwindle"
 
+ignoreFiles = ["\\.DS_Store$", "\\.gitkeep$"]
+
 [build]
   [build.buildStats]
     enable = true
