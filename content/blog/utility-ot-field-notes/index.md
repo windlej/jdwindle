@@ -1,6 +1,7 @@
 ---
 title: "Field Notes: What MSP Sensor Work Taught Me About Utility OT"
 date: 2026-08-28
+draft: true
 description: "HVAC IP devices and building sensors on an isolated VLAN taught the same lessons a substation RTU needs."
 tags: ["ics-ot", "field", "vlan"]
 ---
