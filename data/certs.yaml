@@ -46,20 +46,8 @@
   date: "2027"
   why: "Azure networking — VNets, gateways, NSGs"
 
-- id: az-500
-  name: "Microsoft Certified: Azure Security Engineer Associate"
-  status: planned
-  date: "2028"
-  why: "Azure security hardening"
-
 - id: ftn-nse4
   name: "Fortinet NSE 4: FortiOS Administrator"
   status: planned
   date: "2028"
   why: "Firewall depth on FortiOS"
-
-- id: gicsp
-  name: "GICSP"
-  status: planned
-  date: "2028+"
-  why: "Long-term ICS/OT interest"
