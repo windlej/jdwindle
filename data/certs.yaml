@@ -25,29 +25,29 @@
 - id: comptia-sec+
   name: "CompTIA: Security+"
   status: planned
-  date: "2026-Q4"
-  why: "Security fundamentals — fast next after CCNA"
-
-- id: az-104
-  name: "Microsoft Certified: Azure Administrator Associate"
-  status: planned
-  date: "2027"
-  why: "Azure administration"
-
-- id: jncis-ent
-  name: "Juniper: Enterprise Routing and Switching, Specialist"
-  status: planned
-  date: "2027"
-  why: "Multi-vendor routing and switching depth"
-
-- id: az-700
-  name: "Microsoft Certified: Azure Network Engineer Associate"
-  status: planned
-  date: "2027"
-  why: "Azure networking — VNets, gateways, NSGs"
+  date: "Oct 2026"
+  why: "Security fundamentals — on track as planned"
 
 - id: ftn-nse4
   name: "Fortinet NSE 4: FortiOS Administrator"
   status: planned
-  date: "2028"
-  why: "Firewall depth on FortiOS"
+  date: "Nov–Dec 2026"
+  why: "Leverages existing production FortiGate experience"
+
+- id: az-104
+  name: "Microsoft Certified: Azure Administrator Associate"
+  status: planned
+  date: "Q1–Q2 2027"
+  why: "Cloud/Azure administrator foundation"
+
+- id: jncis-ent
+  name: "Juniper: Enterprise Routing and Switching, Specialist"
+  status: planned
+  date: "Q2–Q3 2027"
+  why: "Second network vendor — can start once AZ-104 is done or overlap toward the end of it"
+
+- id: az-700
+  name: "Microsoft Certified: Azure Network Engineer Associate"
+  status: planned
+  date: "Q4 2027–Q1 2028"
+  why: "Azure networking depth — caps the cloud+network combo"
