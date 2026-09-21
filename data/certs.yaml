@@ -26,7 +26,7 @@
   name: "CompTIA: Security+"
   status: planned
   date: "Oct 2026"
-  why: "Security fundamentals — on track as planned"
+  why: "Security fundamentals baseline"
 
 - id: ftn-nse4
   name: "Fortinet NSE 4: FortiOS Administrator"
@@ -38,16 +38,34 @@
   name: "Microsoft Certified: Azure Administrator Associate"
   status: planned
   date: "Q1–Q2 2027"
-  why: "Cloud/Azure administrator foundation"
+  why: "Cloud/Azure admin foundation; required for AZ-305"
 
-- id: jncis-ent
-  name: "Juniper: Enterprise Routing and Switching, Specialist"
+- id: ftn-nse5-q6
+  name: "Fortinet NSE 5/6: Secure Networking track"
   status: planned
   date: "Q2–Q3 2027"
-  why: "Second network vendor — can start once AZ-104 is done or overlap toward the end of it"
+  why: "Required to reach NSE 7 under the 2026 program (NSE 4 + NSE 5/6)"
 
 - id: az-700
   name: "Microsoft Certified: Azure Network Engineer Associate"
   status: planned
   date: "Q4 2027–Q1 2028"
-  why: "Azure networking depth — caps the cloud+network combo"
+  why: "Azure networking depth — the network+cloud crossover"
+
+- id: ftn-nse7
+  name: "Fortinet NSE 7: Secure Networking Architect"
+  status: planned
+  date: "Q1–Q2 2028"
+  why: "Flagship design cert for VAR/vendor SE and network architect roles"
+
+- id: az-305
+  name: "Microsoft Certified: Azure Solutions Architect Expert"
+  status: planned
+  date: "Q2–Q3 2028"
+  why: "Cloud architect capstone; requires AZ-104 first"
+
+- id: jncis-ent
+  name: "Juniper: Enterprise Routing and Switching, Specialist"
+  status: planned
+  date: "2028 (optional)"
+  why: "Second network vendor — optional, cut first if time is tight; swap to CCNP Enterprise only for a Cisco-heavy VAR"
