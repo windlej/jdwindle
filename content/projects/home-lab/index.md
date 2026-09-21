@@ -1,6 +1,7 @@
 ---
 title: "Home Lab: EVE-NG on Proxmox"
 date: 2026-08-01
+draft: true
 summary: "IOSv, pfSense, and a span port. Where the lab guides come from."
 stack: ["eve-ng", "proxmox", "cisco-ios", "pfsense"]
 repo: "https://github.com/"

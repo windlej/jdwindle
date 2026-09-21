@@ -1,6 +1,7 @@
 ---
 title: "Spokane Topology: Diagram as Code"
 date: 2026-06-15
+draft: true
 summary: "A simple SVG/PNG topology of the home lab, drawn for print clarity."
 stack: ["svg", "graphviz"]
 repo: "https://github.com/"

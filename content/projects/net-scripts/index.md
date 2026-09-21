@@ -1,6 +1,7 @@
 ---
 title: "net-scripts: Python for Network Tasks"
 date: 2026-07-20
+draft: true
 summary: "Netmiko + TextFSM helpers: VLAN audit, config backup, interface report."
 stack: ["python", "netmiko", "textfsm"]
 repo: "https://github.com/"
