@@ -1,6 +1,7 @@
 ---
 title: "Substation Field Network: Copper, Fiber, VLANs and VPN"
 date: 2026-08-28
+draft: true
 summary: "Built like a utility field closet: fiber and copper to the patch panel, VLANs for SCADA vs corporate, static routing and a VPN back to the office."
 topics: ["ics-ot", "routing-switching"]
 tools: ["cisco-ios", "fortigate", "hp-procurve"]

@@ -1,6 +1,7 @@
 ---
 title: "ACL Basics: Standard vs Extended"
 date: 2026-07-28
+draft: true
 summary: "Block OT vlan from LAB, allow MGMT everywhere. Placement matters."
 topics: ["security"]
 tools: ["cisco-ios"]

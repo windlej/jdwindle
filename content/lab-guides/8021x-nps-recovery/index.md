@@ -1,6 +1,7 @@
 ---
 title: "Restoring 802.1X Wireless With No Documentation"
 date: 2026-08-24
+draft: true
 summary: "FortiGate, HP ProCurve, UniFi, and NPS: no docs, no tribal knowledge, and no wireless. Rebuilt it from the wire up."
 topics: ["security", "troubleshooting"]
 tools: ["fortigate", "hp-procurve", "unifi", "nps-radius"]

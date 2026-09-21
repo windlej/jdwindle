@@ -1,6 +1,7 @@
 ---
 title: "VLANs + Inter-VLAN Routing on IOS"
 date: 2026-08-20
+draft: true
 summary: "Trunk, SVI, and the native VLAN gotcha that breaks pings. Why the network is broken the day you separate it."
 topics: ["routing-switching", "troubleshooting"]
 tools: ["cisco-ios", "eve-ng"]

@@ -1,6 +1,7 @@
 ---
 title: "OT Segmentation: Purdue Levels on a Budget"
 date: 2026-07-15
+draft: true
 summary: "VLAN + firewall rules to isolate a fake PLC/HMI from corp LAB."
 topics: ["ics-ot", "security", "troubleshooting"]
 tools: ["pfsense", "eve-ng"]

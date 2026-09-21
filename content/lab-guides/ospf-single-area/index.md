@@ -1,6 +1,7 @@
 ---
 title: "OSPF Single-Area Lab"
 date: 2026-08-10
+draft: true
 summary: "Three-router OSPF, loopbacks, and passive-interface hygiene."
 topics: ["routing-switching"]
 tools: ["cisco-ios", "eve-ng"]
