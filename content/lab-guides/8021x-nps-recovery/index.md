@@ -10,7 +10,7 @@ time: "1 day"
 
 ## Objective
 
-A client could not get on wireless. The project team had handed off the site, discovery docs were thin, and the engineer who knew wireless had left. I had to map what was there and get it working.
+Wireless was down and nobody knew why. The project team had handed off the site, discovery docs were thin, and the engineer who knew wireless had left. I had to map what was there and get it working.
 
 The site ran a multi-vendor 802.1X stack: co-managed FortiGate, HP ProCurve switches, Ubiquiti UniFi APs, Microsoft NPS tied to Active Directory, plus MAC filtering. No one had documented it.
 

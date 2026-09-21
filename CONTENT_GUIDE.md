@@ -126,15 +126,17 @@ Run the publish gate against everything already live.
 |---|---|---|---|---|
 | `blog/graph-api-cis-tool` | **High** | Built at employer; mentions client tenant count; IP ownership | in-progress | [x] |
 | `blog/ansible-radius-roles` | **High** | Healthcare environment; hospital/network detail | in-progress | [x] |
-| `lab-guides/8021x-nps-recovery` | **Medium** | Based on a real client environment; check identifiers | not-started | [ ] |
-| `blog/automation-netmiko` | Low | Confirm sample data only | not-started | [ ] |
-| `lab-guides/substation-field-vlan-vpn` | Low | Confirm lab-only | not-started | [ ] |
-| `lab-guides/vlan-routing` | Low | Lab-only | not-started | [ ] |
-| `lab-guides/ospf-single-area` | Low | Lab-only | not-started | [ ] |
-| Remaining lab guides (2 of 6 not listed on home) | ? | Review | not-started | [ ] |
+| `lab-guides/8021x-nps-recovery` | **Medium** | Based on a real client environment; check identifiers | published | [x] |
+| `blog/automation-netmiko` | Low | Confirm sample data only | published | [x] |
+| `lab-guides/substation-field-vlan-vpn` | Low | Confirm lab-only | published | [x] |
+| `lab-guides/vlan-routing` | Low | Lab-only | published | [x] |
+| `lab-guides/ospf-single-area` | Low | Lab-only | published | [x] |
+| Remaining lab guides (2 of 6 not listed on home) | ? | Review | published | [x] |
 
 
 **Fix pattern for High-risk items:** rebuild the project in the personal lab or dev tenant with sample data, then republish the sanitized version. Unpublish (`draft: true`) anything that can't be cleaned quickly.
+
+**Week 1 audit notes (2026-09-21):** high-risk posts drafted and sanitized (still `draft: true` until lab rebuild); home page leaks fixed (tenant count, employer name in `layouts/home.html`); `8021x-nps-recovery` client framing genericized — an optional lab recreation would strengthen it before any `draft: true → false` change; the 2 lab guides not featured on home are `acl-basics` and `ot-segmentation` (older dates, lab-only, no risk).
 
 
 ---
@@ -299,7 +301,7 @@ Run the publish gate against everything already live.
 
 | Weeks | Dates | Focus | Done |
 |---|---|---|---|
-| 1 | Sep 21-27 | Phase 0 audit, decisions (section 4b), templates set up | [ ] |
+| 1 | Sep 21-27 | Phase 0 audit, decisions (section 4b), templates set up | [x] |
 | 2-3 | Sep 28 - Oct 11 | **P1** SE design post | [ ] |
 | 4-5 | Oct 12 - Oct 25 | **P2** Conditional Access as code | [ ] |
 | 6-7 | Oct 26 - Nov 8 | **P3** Sentinel detection engineering | [ ] |
@@ -362,7 +364,7 @@ A project counts as `published` only when:
 
 | Week | Dates | Planned | Shipped | Blockers / notes |
 |---|---|---|---|---|
-| 1 | Sep 21-27 | | | |
+| 1 | Sep 21-27 | Phase 0 audit, 4b decisions, templates | Audit done: high-risk posts drafted+sanitized, home page leaks fixed, 8021x genericized, low items gated. 4b decided (2026-09-21). | High-risk posts wait on personal-lab rebuilds |
 | 2 | Sep 28 - Oct 4 | | | |
 | 3 | Oct 5-11 | | | |
 | 4 | Oct 12-18 | | | |
