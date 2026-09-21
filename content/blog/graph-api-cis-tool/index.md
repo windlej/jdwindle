@@ -2,13 +2,13 @@
 title: "A Small Graph API Tool That Beat Manual Review"
 date: 2026-08-22
 draft: true
-description: "Benchmarking ~15 Microsoft 365 tenants against CIS with PowerShell and an auto-generated HTML dashboard."
+description: "Benchmarking Microsoft 365 tenants against CIS with PowerShell and an auto-generated HTML dashboard."
 tags: ["automation", "powershell", "graph-api", "cis"]
 ---
 
-I got tired of opening the same five compliance screens in 15 different tenants.
+I got tired of opening the same five compliance screens, one tenant at a time.
 
-At Tegria I supported a handful of hospital and clinic environments on Microsoft 365. Each had drifted to a different security posture. My manager needed a snapshot: which tenants enforce MFA, which still allow legacy auth, which have Conditional Access that does real work. By hand that task takes a morning per tenant.
+Multi-tenant Microsoft 365 estates drift one tenant at a time. Management needs a snapshot: which tenants enforce MFA, which still allow legacy auth, which have Conditional Access that does real work. By hand that task takes a morning per tenant.
 
 You can ask Graph instead. I wrote a small tool to do that.
 
@@ -40,7 +40,7 @@ The Graph calls took little work. I spent most time in `Compare-AgainstCIS`. You
 
 ## Result
 
-- You assess ~15 tenants with one method, not 15 clipboards.
+- You assess a whole tenant set with one method, not one clipboard per tenant.
 - You cut review from hours to minutes. You refresh Graph and you refresh the report.
 - You give your team one view of what each tenant needs, not a stack of screenshots.
 
@@ -50,4 +50,4 @@ I built a tool this time instead of clicking through portals. The code loops ove
 
 You run a small MSP or a multi-tenant helpdesk and you still check by hand, start with one check. Pull MFA registration and add one check per week. Build the dashboard later.
 
-*Built and tested at Tegria against a subset of Tegria client environments. ~15 tenants, CIS benchmarks, license-aware HTML.*
+*Reusable against a personal developer tenant with sample data. CIS benchmarks, license-aware HTML.*
