@@ -124,8 +124,8 @@ Run the publish gate against everything already live.
 
 | Item | Risk | Concern | Status | Gate passed |
 |---|---|---|---|---|
-| `blog/graph-api-cis-tool` | **High** | Built at employer; mentions client tenant count; IP ownership | not-started | [ ] |
-| `blog/ansible-radius-roles` | **High** | Healthcare environment; hospital/network detail | not-started | [ ] |
+| `blog/graph-api-cis-tool` | **High** | Built at employer; mentions client tenant count; IP ownership | in-progress | [x] |
+| `blog/ansible-radius-roles` | **High** | Healthcare environment; hospital/network detail | in-progress | [x] |
 | `lab-guides/8021x-nps-recovery` | **Medium** | Based on a real client environment; check identifiers | not-started | [ ] |
 | `blog/automation-netmiko` | Low | Confirm sample data only | not-started | [ ] |
 | `lab-guides/substation-field-vlan-vpn` | Low | Confirm lab-only | not-started | [ ] |

@@ -1,6 +1,7 @@
 ---
 title: "Read-Only Switch Roles With RADIUS and Ansible"
 date: 2026-08-20
+draft: true
 description: "Replacing shared local passwords with RADIUS/NPS and pushing configs with Ansible: at two hospitals."
 tags: ["networking", "ansible", "radius", "nps"]
 ---

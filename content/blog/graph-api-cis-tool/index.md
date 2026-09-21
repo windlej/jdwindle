@@ -1,6 +1,7 @@
 ---
 title: "A Small Graph API Tool That Beat Manual Review"
 date: 2026-08-22
+draft: true
 description: "Benchmarking ~15 Microsoft 365 tenants against CIS with PowerShell and an auto-generated HTML dashboard."
 tags: ["automation", "powershell", "graph-api", "cis"]
 ---
