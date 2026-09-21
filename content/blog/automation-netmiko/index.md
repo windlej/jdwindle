@@ -1,6 +1,7 @@
 ---
 title: "First Useful Netmiko Script: VLAN Audit"
 date: 2026-08-05
+draft: true
 description: "A 40-line Python script that saved me an hour of show vlan brief copy-paste."
 tags: ["automation", "python", "netmiko"]
 ---
