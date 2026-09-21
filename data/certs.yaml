@@ -50,22 +50,22 @@
   name: "Microsoft Certified: Azure Network Engineer Associate"
   status: planned
   date: "Q4 2027–Q1 2028"
-  why: "Azure networking depth — the network+cloud crossover"
+  why: "Azure networking depth — VNets, gateways, NSGs"
 
 - id: ftn-nse7
   name: "Fortinet NSE 7: Secure Networking Architect"
   status: planned
   date: "Q1–Q2 2028"
-  why: "Flagship design cert for VAR/vendor SE and network architect roles"
+  why: "Deep FortiGate enterprise firewall design and deployment"
 
 - id: az-305
   name: "Microsoft Certified: Azure Solutions Architect Expert"
   status: planned
   date: "Q2–Q3 2028"
-  why: "Cloud architect capstone; requires AZ-104 first"
+  why: "Azure infrastructure design depth — completes the Azure track; requires AZ-104"
 
 - id: jncis-ent
   name: "Juniper: Enterprise Routing and Switching, Specialist"
   status: planned
   date: "2028 (optional)"
-  why: "Second network vendor — optional, cut first if time is tight; swap to CCNP Enterprise only for a Cisco-heavy VAR"
+  why: "Second routing/switching platform for vendor breadth"
