@@ -1,21 +1,23 @@
 ---
-title: "Home Lab: EVE-NG on Proxmox"
+title: "Home Lab: Proxmox Cluster on Lenovo ThinkCentres"
 date: 2026-08-01
 draft: true
-summary: "IOSv, pfSense, and a span port. Where the lab guides come from."
-stack: ["eve-ng", "proxmox", "cisco-ios", "pfsense"]
+summary: "Three-node Proxmox cluster. EVE-NG, Ceph and HA in the living room. Where the lab guides come from."
+stack: ["proxmox", "eve-ng", "ceph", "ha", "lenovo-thinkcentre"]
 repo: "https://github.com/"
 demo: ""
 status: "active"
 ---
 
-One Proxmox host runs EVE-NG Community with two IOSv switches, three IOSv routers, one pfSense VM and a Linux jump box. VLANs 10, 20, 30 and 99 map to LAB, OT, HIST and MGMT.
+Three Lenovo ThinkCentres form a three-node Proxmox VE cluster. EVE-NG Community runs on it with two IOSv switches, three IOSv routers, one pfSense VM and a Linux jump box — everything virtual, the physical networking gear is gone. VLANs 10, 20, 30 and 99 map to LAB, SEC, DATA and MGMT.
 
 ## What it proves
 
+- A real network lab needs no dedicated switching or routing hardware
 - You version topology diagrams and they match the running config
 - You can reproduce every guide from the baseline
 
 ## Next
 
-- Add a Raspberry Pi as a real PLC stand-in (OpenPLC)
+- Stand up Ceph with HA across all three nodes
+- Run pfSense in HA via CARP

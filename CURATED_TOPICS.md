@@ -5,7 +5,7 @@
 ## How to use
 
 - Pick one or two per month. Write 400 to 700 words and include one diagram or code block. Each guide needs topology, objective, steps, the gotcha you hit and the takeaway. See `content/lab-guides/*/index.md` for the template.
-- Keep `draft: true` until you attach a config snippet or screenshot from your own gear. That means Proxmox or EVE-NG, your ASA 5516-X and 3750G stack, or a redacted Tegria/CleverPath example.
+- Keep `draft: true` until you attach a config snippet or screenshot from your own gear. That means Proxmox or EVE-NG on the Lenovo ThinkCentre cluster, or a redacted Tegria/CleverPath example.
 
 ---
 
@@ -15,11 +15,11 @@
 
 2. **RADIUS/NPS read-only roles for switches and Ansible push** for AAA at two hospitals. You used RADIUS/NPS and then standardized the configs with Ansible. Source: `tegria-sda-2026` Switch RADIUS/NPS. *This belongs at the top of a network resume.*
 
-3. **VLANs and inter-VLAN routing on your 3750G stack** with trunk 10/20/99, SVIs and the native VLAN gotcha. Use your ASA 5516-X and 3750G. Source: `home_lab` and `skills/routing-and-switching`.
+3. **VLANs and inter-VLAN routing** with trunk 10/20/99, SVIs and the native VLAN gotcha. Use EVE-NG on your Proxmox cluster. Source: `home_lab` and `skills/routing-and-switching`.
 
-4. **Firewall zones and VPN on ASA 5516-X** with NAT, extended ACLs, site-to-site IKEv2 and post-change checks. Source: `home_lab` ASA and `philantech3-l2-2023` firewall work.
+4. **Firewall zones and VPN** with NAT, extended ACLs, site-to-site IKEv2 and post-change checks. Run on EVE-NG / pfSense in the cluster. Source: `home_lab` and `philantech3-l2-2023` firewall work.
 
-5. **OT segmentation on a budget** with VLAN 20 for PLC/HMI, VLAN 30 for historian and pfSense DMZ, allow 502 only. You integrated HVAC IP devices on client LANs. Frame it as Purdue 1 to 3.5 based on that work.
+5. **Security segmentation on a budget** with VLAN 20 for a restricted segment, VLAN 30 for a shared services/DMZ behind pfSense, allow-list only. You integrated HVAC IP devices and building sensors on client LANs and enforced the same isolation. Frame it as least-privilege zoning with zero-trust overtones based on that work.
 
 ## Blog / field notes (shorter, reflection and code)
 

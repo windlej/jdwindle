@@ -1,4 +1,4 @@
 ---
 title: "Home"
-description: "IT → networking. Labs, roadmaps, and field notes from Spokane, WA."
+description: "Networking, cloud, and security. Design, labs, and field notes from Spokane, WA."
 ---

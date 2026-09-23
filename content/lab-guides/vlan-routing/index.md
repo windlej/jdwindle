@@ -13,7 +13,7 @@ time: "90m"
 
 Every client network I touched at the MSP ran on a few flat VLANs, and the moment an org grew past the first switch, that stopped working. Broadcasts saturated, guest traffic mixed with the domain, and "just put it on the network" meant "put it everywhere."
 
-This lab is the opposite of that. You split a two-switch, one-router lab into VLAN 10 (LAB), VLAN 20 (OT), and VLAN 99 (MGMT), route between them with router-on-a-stick, and then prove you can still reach what you need while keeping what you should not reach apart.
+This lab is the opposite of that. You split a two-switch, one-router lab into VLAN 10 (LAB), VLAN 20 (SEC), and VLAN 99 (MGMT), route between them with router-on-a-stick, and then prove you can still reach what you need while keeping what you should not reach apart.
 
 ## Why this matters
 
@@ -23,7 +23,7 @@ Separating the network is easy. Keeping it working afterward is where most of th
 
 <pre class="ascii">[PC-10]──[ SW1 ]────[trunk]────[ SW2 ]──[PC-20]
               │                     │
-           VLAN 10 (LAB)      VLAN 20 (OT)
+           VLAN 10 (LAB)      VLAN 20 (SEC)
               └────[ R1 ]────┘   (router-on-a-stick)
                   dot1Q 10 / 20 / 99
 </pre>

@@ -1,4 +1,4 @@
 ---
 title: "Blog"
-description: "Writing on networking, automation, OT notes, and transition reflections."
+description: "Writing on networking, automation, security, cloud, and transition reflections."
 ---

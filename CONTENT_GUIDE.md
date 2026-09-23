@@ -128,7 +128,6 @@ Run the publish gate against everything already live.
 | `blog/ansible-radius-roles` | **High** | Healthcare environment; hospital/network detail | in-progress | [x] |
 | `lab-guides/8021x-nps-recovery` | **Medium** | Based on a real client environment; check identifiers | review | [x] |
 | `blog/automation-netmiko` | Low | Confirm sample data only | review | [x] |
-| `lab-guides/substation-field-vlan-vpn` | Low | Confirm lab-only | review | [x] |
 | `lab-guides/vlan-routing` | Low | Lab-only | review | [x] |
 | `lab-guides/ospf-single-area` | Low | Lab-only | review | [x] |
 | Remaining lab guides (2 of 6 not listed on home) | ? | Review | review | [x] |
@@ -136,7 +135,7 @@ Run the publish gate against everything already live.
 
 **Fix pattern for High-risk items:** rebuild the project in the personal lab or dev tenant with sample data, then republish the sanitized version. Unpublish (`draft: true`) anything that can't be cleaned quickly.
 
-**Week 1 audit notes (2026-09-21):** high-risk posts drafted and sanitized (still `draft: true` until lab rebuild); home page leaks fixed (tenant count, employer name in `layouts/home.html`); `8021x-nps-recovery` client framing genericized — an optional lab recreation would strengthen it before any `draft: true → false` change; the 2 lab guides not featured on home are `acl-basics` and `ot-segmentation` (older dates, lab-only, no risk).
+**Week 1 audit notes (2026-09-21):** high-risk posts drafted and sanitized (still `draft: true` until lab rebuild); home page leaks fixed (tenant count, employer name in `layouts/home.html`); `8021x-nps-recovery` client framing genericized — an optional lab recreation would strengthen it before any `draft: true → false` change; the lab guides not featured on home are `acl-basics` (older dates, lab-only, no risk).
 
 **Build-out pass (2026-09-21):** ALL blog posts and lab guides are `draft: true` pending a rebuild pass, one by one, before anything ships again. Nothing is live until it passes the publish gate per section 9.
 
