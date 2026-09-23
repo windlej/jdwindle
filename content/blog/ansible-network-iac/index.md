@@ -8,17 +8,11 @@ tags: ["automation", "ansible", "networking", "iac"]
 
 ## The problem: everyone's source of truth is a `show run`
 
-I've been using Ansible at work to get a handle on a handful of campus networks with branch offices attached to them. We've had Ansible in the datacenter for a while — nobody there blinks at "configuration as code" anymore. Campus, though, got left behind, and it shows.
-
-Here's what that looks like in practice: the "source of truth" for any given switch is whatever's currently running on it. If you want to know what changed last month, you ask around. If you're lucky, someone remembers. There's one shared local admin account that's been passed down like a family recipe, changes get pushed over SSH by whoever's on call, and there's no record connecting a change to a person, a ticket, or a reason. Drift isn't an edge case, it's the default state. Two switches that are supposed to be identical branch closets slowly grow apart, one config line at a time, until nobody's sure which one is "correct" anymore — assuming either still is.
-
-None of this is a skills problem. It's an ownership problem, and ownership problems get fixed by making the state explicit somewhere other than the device itself.
+I've been exploring Ansible at work to better audit a handful of campus networks with branch offices. We've had Ansible in our datacenter environment for a while, campus, though, got left behind, and it shows.
 
 ## Why Ansible for networking (and why "IaC" actually matters here)
 
-It's tempting to think of Ansible-for-network as "a way to run CLI commands from a script instead of typing them." That's not wrong, but it undersells what you get, and it's the wrong mental model to build habits around.
-
-The real shift is this: instead of describing a *sequence of commands to run*, you describe the *state you want the device to end up in*, and you let the module figure out the diff. That's the actual meaning of "infrastructure as code" for a switch — not that the config lives in Git (though it should), but that you've stopped thinking in verbs and started thinking in nouns.
+It's tempting to think of Ansible for networking as "a way to run CLI commands from a script instead of typing them." and while that's half true, its underselling what you get. Simply put; instead of describing a *sequence of commands to run*, describe the *state you want the device to end up in*. That framing has helped me so much with the purpose and value of IaC and how it is a catalyst for automation. Now none of this works without having a source of truth but that is a topic for a future post.
 
 Compare these two mental models:
 
@@ -31,7 +25,7 @@ description Branch-Printer
 exit
 ```
 
-Run this twice and you might get an error on the second run, or a harmless no-op, or — if the interface config has since diverged — something you didn't expect. The script doesn't know what's already there. It just knows what to type.
+Run this twice and you *MIGHT* get an error on the second run or if the interface config changed between the first and second time you ran the script then you could be reverting another change that may have not been documented. The commands don't check anything before and unless you are keeping copies of configs that are timestamped you dont know if something changed between run one and run two.
 
 **Declared state (Ansible, `ios_config`):**
 ```yaml
@@ -42,9 +36,7 @@ Run this twice and you might get an error on the second run, or a harmless no-op
       - description Branch-Printer
     parents: interface GigabitEthernet1/0/12
 ```
-Run this once, run it a hundred times — the outcome is the same, because the module checks current state before it decides whether to push anything. That's idempotence, and it's the whole point. You're not scripting a change, you're declaring a target and letting the tool close the gap. If the gap is already closed, nothing happens, and you find out nothing happened.
-
-That distinction is the difference between "automation that saves typing" and automation you can actually trust to run unattended.
+This can be run hundreds of times, because the module checks current state before it decides whether to push anything. You're set a state and ansible tries to meet that state, if its already there nothing happens (and you know nothing happened via logs).
 
 ## Design: inventory, a baseline, and a shape you can reuse
 
@@ -69,9 +61,9 @@ ansible_network_os=cisco.ios.ios
 ansible_connection=network_cli
 ```
 
-Then a baseline — the boring stuff every access switch in the fleet should agree on: NTP servers, logging hosts, AAA/RADIUS config, banner, SNMP location string, maybe a default VLAN policy. This is the part that used to drift silently, and it's the highest-leverage thing to templatize first, precisely because it's boring and nobody wants to hand-verify it across forty closets.
+Now a baseline is good to have, think stuff every access switch in the environment should agree on: NTP servers, logging hosts, AAA/RADIUS config, banner, SNMP location string, maybe a default VLAN policy. This is where config drift has happened in my case so its the highest value standardization (because who wants to manually check and entire campus switch topology).
 
-A minimal playbook shape:
+Baseline example:
 
 ```yaml
 - name: Enforce campus access baseline
@@ -92,7 +84,7 @@ A minimal playbook shape:
           - key {{ radius_key }}
 ```
 
-Variables (like `radius_key`) live in `group_vars/campus.yml`, vaulted. Nothing device-specific is hardcoded into the task — the task describes policy, the inventory + vars supply the specifics.
+Variables (like `radius_key`) live in `group_vars/campus.yml`, vaulted. In the same way you dont hardcode passwords or secrets into simple bash/powershell scripts.
 
 ## Build: the baseline role, and diffing before you commit
 
@@ -104,32 +96,26 @@ The loop that makes this trustworthy is: **template → check_mode → diff → 
 ansible-playbook baseline.yml --check --diff --limit sw-branch01-ac1
 ```
 
-`--check` tells you what *would* change without touching the device. `--diff` shows you the actual config lines that would be added or removed. This is the step that turns "I hope this playbook does what I think" into "I can see exactly what it's about to do before it does it" — which, if you're pushing to production closet switches during business hours, matters more than almost anything else in the workflow.
+`--check` tells you what *would* change without touching the device. `--diff` shows you the actual config lines that would be added or removed. Both of these have been super helpful in verifying what I'm doing and helps me trust the automation a little more than just hitting enter and hoping for the best. Also once the diff looks right, drop `--check` and your done, no need to retool the script or worry about a different edge case.
 
-Once the diff looks right, drop `--check` and run it for real. Same playbook, same inventory, no rewriting.
-
-**Gotcha worth knowing up front:** on IOS, `ios_config` sometimes reports `changed: true` even when the resulting config is functionally identical — line ordering, whitespace, or a re-sent `key` line that the device can't tell you it already has (because it's encrypted on the device and Ansible has no way to compare it) will trip a false positive. Don't take `changed` at face value on your first few runs; read the actual diff. You can tighten this up with `match: line` vs `match: none` settings and by being deliberate about which lines you send, but expect some noise before you dial it in.
+**Gotcha worth knowing up front:** on IOS, `ios_config` sometimes reports `changed: true` even when the resulting config is basically identical— line ordering, whitespace, or a re-sent `key` line that the device can't tell you it already has (because it's encrypted on the device and Ansible has no way to compare it) will trip a false positive. Don't take `changed` at face value on your first few runs; read the actual diff. You can tighten this up with `match: line` vs `match: none` settings and by being deliberate about which lines you send, but expect some noise before you dial it in.
 
 ## Tradeoffs: Ansible converges, it doesn't react
 
-It's worth being honest about what this doesn't do. Ansible is not a control loop. It doesn't watch the network and correct drift the moment it happens — it converges state at the moment you run it, and then it's done thinking about that device until you run it again. If someone hand-jams a change five minutes after your playbook runs, Ansible has no idea until the next run.
+It's worth being honest about what this doesn't do. Ansible is not a control loop. It doesn't watch the network and correct drift the moment it happens, it converges state at the moment you run it, and then it's done thinking about that device until you run it again. If someone makes a CLI change five minutes after your playbook runs, Ansible has no idea until the next run.
 
-It's also overkill for a lot of day-to-day work. If you need to check one switch's interface counters right now, SSH-ing in and typing `show interface` is faster than writing a task, running a playbook, and parsing the output. Ansible earns its keep on repeatable, declared, fleet-wide state — not on "quick, what's the status of this one port."
+It's also overkill for a day to day admin work. If you need to check one switch's interface counters right now, just SSH and `show interface` is faster than writing a task, running a playbook, and parsing the output. Ansible is better on repeatable, declared, fleet-wide state think like upgrading the firmware on a bunch of devices or setting up a new branch office.
 
-Those two limitations point at the same thing: Ansible answers "what should this be," on your schedule. It's not the tool for "what is this, right now."
+Ansible answers "What should this be?"
 
 ## Results
 
 The visible output of all this is unglamorous but real: a Git repo where the campus baseline lives as YAML, with commit history showing who changed the RADIUS key and when, instead of a Slack message nobody can find six months later. Onboarding a new branch switch stopped being "SSH in and copy-paste from the switch next to it" and became "add it to inventory, run the playbook." One push, one diff review, and forty access switches agree with each other again.
 
-That's the actual win — not "we automated typing," but "we made the intended state a thing that exists outside of any single switch's running-config."
-
 ## Reproducing this
 
-I built and broke all of this against an EVE-NG lab running on a Proxmox cluster before touching anything real — cheap way to find out that your `ios_config` line ordering assumptions are wrong before you find out on a live switch. If you want to follow along, standing up a small IOS/IOS-XE topology in EVE-NG and pointing an Ansible control node at it will get you 90% of the way to the real thing, minus the part where a bad diff takes down a building.
+I built and broke all of this against an EVE-NG lab running on a Proxmox cluster before touching anything real, a safe way to find out that your `ios_config` line ordering assumptions are wrong before you find out on a live switch. In the future I will be posting lab guides on these sorts of topics.
 
 ## Takeaway, and what's next
 
-Ansible answers one question well: **what should the network be?** It's a declared-state tool, and once you stop treating it as "CLI-in-a-loop" and start treating it as config-as-data, the diffing and idempotence stop feeling like bonus features and start feeling like the entire point.
-
-What it doesn't answer is: **what *is* the network, right now?** That's a different problem — live state, not declared state — and it's what I'm covering next, using Netmiko to pull real-time facts instead of enforcing a target config.
+Ansible answers one question well: **what should the network be?** It's a declared state tool, and once you stop treating it as "CLI-in-a-loop" and start treating it as rules devices follow. What it doesn't answer is: **what *is* the network, right now?** That's a different problem, the live state, not the declared state. Conveniently that's what I'm covering next, using Netmiko to pull real time info instead of enforcing a target config.
