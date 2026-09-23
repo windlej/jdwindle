@@ -88,7 +88,7 @@ Variables (like `radius_key`) live in `group_vars/campus.yml`, vaulted. In the s
 
 ## Build: the baseline role, and diffing before you commit
 
-The actual unit of work I built out first was a `campus_baseline` role — NTP, logging, AAA/RADIUS, banner, SNMP. Nothing exciting, which is exactly why it was the right starting point: low risk, high drift-potential, easy to verify.
+The actual unit of work I built out first was a `campus_baseline` role — NTP, logging, AAA/RADIUS, banner, SNMP. Nothing exciting, which is exactly why it was the right starting point: low risk, high drift potential, easy to verify.
 
 The loop that makes this trustworthy is: **template → check_mode → diff → apply.**
 
@@ -104,13 +104,13 @@ ansible-playbook baseline.yml --check --diff --limit sw-branch01-ac1
 
 It's worth being honest about what this doesn't do. Ansible is not a control loop. It doesn't watch the network and correct drift the moment it happens, it converges state at the moment you run it, and then it's done thinking about that device until you run it again. If someone makes a CLI change five minutes after your playbook runs, Ansible has no idea until the next run.
 
-It's also overkill for a day to day admin work. If you need to check one switch's interface counters right now, just SSH and `show interface` is faster than writing a task, running a playbook, and parsing the output. Ansible is better on repeatable, declared, fleet-wide state think like upgrading the firmware on a bunch of devices or setting up a new branch office.
+It's also overkill for a day to day admin work. If you need to check one switch's interface counters right now, just SSH and `show interface` is faster than writing a task, running a playbook, and parsing the output. Ansible is better on repeatable, declared, fleet wide state think like upgrading the firmware on a bunch of devices or setting up a new branch office.
 
 Ansible answers "What should this be?"
 
 ## Results
 
-The visible output of all this is unglamorous but real: a Git repo where the campus baseline lives as YAML, with commit history showing who changed the RADIUS key and when, instead of a Slack message nobody can find six months later. Onboarding a new branch switch stopped being "SSH in and copy-paste from the switch next to it" and became "add it to inventory, run the playbook." One push, one diff review, and forty access switches agree with each other again.
+The visible output of all this is unglamorous but real: a Git repo where the campus baseline lives as YAML, with commit history showing who changed the RADIUS key and when, instead of a Slack message nobody can find six months later. Onboarding a new branch switch stopped being "SSH in and copy paste from the switch next to it" and became "add it to inventory, run the playbook." One push, one diff review, and forty access switches agree with each other again.
 
 ## Reproducing this
 
