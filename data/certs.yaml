@@ -24,7 +24,7 @@
 
 - id: comptia-sec+
   name: "CompTIA: Security+"
-  status: planned
+  status: in-progress
   date: "Oct 2026"
   why: "Security fundamentals baseline"
 
