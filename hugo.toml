@@ -22,7 +22,7 @@ locale = "en-us"
     ordered = false
 
 [params]
-  description = "IT → networking. Labs, roadmaps, and field notes from Spokane, WA."
+  description = "IT → networking. Labs, roadmaps, and notes from Spokane, WA."
   timezone = "America/Los_Angeles"
   city = "SPOKANE"
   email = "mail@jwindle.com"
