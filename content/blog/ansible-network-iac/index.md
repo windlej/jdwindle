@@ -2,7 +2,7 @@
 title: "Ansible for Networks: Config State You Can Diff"
 date: 2026-09-23
 draft: false
-description: "Why Ansible for networking is IaC, not scripted CLI — config as declared state, and a baseline you can diff instead of chase."
+description: "Why Ansible for networking is IaC, not scripted CLI but config as declared state, and a baseline you can diff!"
 tags: ["automation", "ansible", "networking", "iac"]
 ---
 
