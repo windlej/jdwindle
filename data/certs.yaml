@@ -64,6 +64,18 @@
   date: "Q2–Q3 2028"
   why: "Azure infrastructure design depth — completes the Azure track; requires AZ-104"
 
+- id: aws-saa
+  name: "AWS Certified: Solutions Architect Associate"
+  status: planned
+  date: "Q3-Q4 2028 (optional)"
+  why: "Core AWS breadth — low-effort add on Cloud Practitioner coursework; foundation for EHR work and Security Specialty"
+
+- id: aws-sce
+  name: "AWS Certified: Security - Specialty"
+  status: planned
+  date: "Q4 2028-Q1 2029 (optional)"
+  why: "AWS security depth for HIPAA/EHR workloads — complements Security+ and AZ-305"
+
 - id: jncis-ent
   name: "Juniper: Enterprise Routing and Switching, Specialist"
   status: planned
