@@ -1,6 +1,6 @@
 ---
 title: "Netmiko: Be Everywhere Doing Everything All At Once"
-date: 2026-09-30
+date: 2026-09-28
 draft: true
 description: When you need facts, not declarations — a small Netmiko loop that audits the network as it actually is.
 tags:
