@@ -24,14 +24,14 @@
 
 - id: comptia-sec+
   name: "CompTIA: Security+"
-  status: in-progress
-  date: "Oct 2026"
+  status: completed
+  date: "2026-10"
   why: "Security fundamentals baseline"
 
 - id: ftn-nse4
   name: "Fortinet NSE 4: FortiOS Administrator"
-  status: planned
-  date: "Nov–Dec 2026"
+  status: in-progress
+  date: "Nov 2026"
   why: "Leverages existing production FortiGate experience"
 
 - id: az-104

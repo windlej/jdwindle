@@ -109,7 +109,7 @@ time: ""         # e.g. 90m, 1 day
 ## 4b. Decisions to make
 
 
-- [x] **Security+ consistency.** Decided 2026-09-21: keep "Security+ next" on the site (it is labeled `planned`, so it reads as a roadmap, not a held cert); keep it off resumes until passed. That split already matches how the site and resume are used.
+- [x] **Security+ consistency.** Decided 2026-09-21: keep "Security+ next" on the site (it is labeled `planned`, so it reads as a roadmap, not a held cert); keep it off resumes until passed. That split already matches how the site and resume are used. **Resolved 2026-10-01:** Security+ passed — now `completed` on site and resume, NSE 4 moved to `in-progress`.
 - [x] **Cert order.** Decided 2026-09-21, target = VAR/vendor SE, network design architect, cloud architect. Do NOT pull SC-200/AZ-500 ahead of CCNP — those are SOC/security-ops certs that presales hiring does not weight. Build toward the two certs that literally match the target titles instead: **Fortinet NSE 7 Secure Networking Architect** and **Microsoft AZ-305 Solutions Architect Expert** (AZ-104 still required). Commit order: AZ-104 → NSE 5/6 → AZ-700 → NSE 7 → AZ-305 (see `data/certs.yaml`). SC-200 is deferred to a 2028 backup; JNCIS-ENT is optional and the first cut if time is tight (swap to CCNP Enterprise only if targeting a Cisco-heavy VAR).
 
 
