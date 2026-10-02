@@ -1,7 +1,7 @@
 ---
 title: "Netmiko: Be Everywhere Doing Everything All At Once"
 date: 2026-10-02
-draft: true
+draft: false
 description: A wonderful compliment to the stateful nature of Ansible.  
 tags:
   - automation
