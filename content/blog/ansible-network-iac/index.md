@@ -17,7 +17,7 @@ It's tempting to think of Ansible for networking as "a way to run CLI commands f
 Compare these two mental models:
 
 **Scripted CLI (imperative):**
-```
+```ios
 configure terminal
 interface GigabitEthernet1/0/12
 switchport access vlan 20

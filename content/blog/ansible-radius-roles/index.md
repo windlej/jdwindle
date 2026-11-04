@@ -52,3 +52,14 @@ You see production change control here. Networks need correct AAA and repeatable
 Shared locals do not scale. Manual CLI does not scale. You replace the first with RADIUS and the second with Ansible, and you can run a small network without living in its CLI.
 
 *Stack: Ansible, RADIUS, NPS, switch AAA/RBAC. Reproduced in a lab with sample data.*
+
+
+## Recap
+
+- **Problem:** Every switch shared one local admin password with full privilege; no per-user accountability; manual per-device CLI.
+- **Design:** RADIUS/NPS backed by AD for read-only vs. privileged roles, with a local fallback; Ansible inventory + templates to push the baseline.
+- **Build:** Configured IOS AAA, mapped AD groups to NPS policies, pushed the same config to both sites with `--check --diff` before applying.
+- **Tradeoffs:** RADIUS becomes a dependency (mitigated by local fallback); Ansible converges on demand, it does not react to drift.
+- **Results:** Lab-verified read-only role with no write capability; repeatable, diffable pushes; one playbook covers both sites.
+- **Reproduce:** Lab with sample AD/RADIUS data; sanitized hostnames and IPs.
+- **Takeaway:** Per-user AAA plus Ansible repeatability is the bridge from helpdesk to network engineering.

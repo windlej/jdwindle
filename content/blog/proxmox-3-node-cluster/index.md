@@ -36,7 +36,7 @@ reboot
 
 That leaves a clean line per node in /etc/hosts:
 
-```
+```text
 192.168.4.35 pve1.home.arpa pve1
 ```
 
@@ -97,3 +97,14 @@ The RAM upgrade, whenever budget allows, and whether one 1GbE link stays comfort
 [TODO before publish: fill in from the build here: what surprised me, anything that broke, what I'd do differently. Notes still empty.]
 
 For now it's three little boxes and a quorum, and Quorate Yes is a nice thing to see after all that.
+
+
+## Recap
+
+- **Problem:** Stand up a 3-node Proxmox VE cluster on identical mini PCs without breaking management networking.
+- **Design:** Update first, rename hostnames second, cluster third; no HA, Ceph, or shared storage yet.
+- **Build:** Renamed nodes cleanly, joined them with `pvecm`, verified 3 nodes quorate.
+- **Tradeoffs:** Single 1GbE NIC and 16 GB RAM per node; cluster name is hard to change later.
+- **Results:** Three-node quorum, management reachable, nested virt enabled.
+- **Reproduce:** Three mini PCs, Proxmox VE 9.2; build notes.
+- **Takeaway:** The order of operations mattered more than the commands.

@@ -4,7 +4,7 @@ date: 2026-08-01
 draft: true
 summary: "Three-node Proxmox cluster. EVE-NG, Ceph and HA in the living room. Where the lab guides come from."
 stack: ["proxmox", "eve-ng", "ceph", "ha", "lenovo-thinkcentre"]
-repo: "https://github.com/"
+repo: "https://github.com/windlej"
 demo: ""
 status: "active"
 ---

@@ -29,3 +29,14 @@ for d in devices:
 - Pipe the outputs through `difflib` and you get an audit you can save and share.
 
 Repo: I will publish the cleaned script; it currently lives under the <a href="{{ "projects/net-scripts/" | relURL }}">net-scripts</a> project.
+
+
+## Recap
+
+- **Problem:** Comparing `show vlan brief` across switches by hand is slow and the output is hard to save or diff.
+- **Design:** A short Netmiko loop pulls the command from each device; credentials from env vars; output saved and diffed with `difflib`.
+- **Build:** Under 20 lines of Python; optional TextFSM parsing for structured rows.
+- **Tradeoffs:** `send_command` is sequential and slow at scale; Netmiko enforces nothing.
+- **Results:** ~1 hour of manual auditing reduced to a few minutes; output is git-diffable.
+- **Reproduce:** Lab switches with sample VLANs; secrets via environment variables.
+- **Takeaway:** Netmiko is the right tool for "what is the network right now?"

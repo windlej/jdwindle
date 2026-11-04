@@ -51,3 +51,14 @@ I built a tool this time instead of clicking through portals. The code loops ove
 You run a small MSP or a multi-tenant helpdesk and you still check by hand, start with one check. Pull MFA registration and add one check per week. Build the dashboard later.
 
 *Reusable against a personal developer tenant with sample data. CIS benchmarks, license-aware HTML.*
+
+
+## Recap
+
+- **Problem:** Multi-tenant M365 CIS review by hand takes a morning per tenant and misses what the portal hides.
+- **Design:** Microsoft Graph checks mapped to CIS, license-aware, exported as one HTML row per tenant.
+- **Build:** PowerShell loop over tenants, `Compare-AgainstCIS`, HTML dashboard export.
+- **Tradeoffs:** License-aware logic is the hard part; Graph calls are the easy part.
+- **Results:** Whole tenant set assessed in minutes; one shared view of gaps.
+- **Reproduce:** Personal/dev tenant with sample data; sanitized.
+- **Takeaway:** Automate the check, then add one more per week.

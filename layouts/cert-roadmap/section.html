@@ -4,13 +4,13 @@
 {{ with .Content }}<div>{{ . }}</div>{{ end }}
 
 <div class="panel">
-  <div class="panel-head"><span>TRACK — {{ len site.Data.certs }} CERTS</span><span class="status"><span class="g">●</span> completed &nbsp;<span class="y">◐</span> in-progress &nbsp;<span class="k">○</span> planned</span></div>
+  <div class="panel-head"><span>TRACK — {{ len hugo.Data.certs }} CERTS</span><span class="status"><span class="g">●</span> completed &nbsp;<span class="y">◐</span> in-progress &nbsp;<span class="k">○</span> planned</span></div>
   <div class="panel-body" style="padding:0">
     <div class="table-scroll">
     <table class="data" style="margin:0;border:none">
       <thead><tr><th style="width:14%">STATUS</th><th style="width:28%">CERT</th><th>WHY THIS NEXT</th><th style="width:14%">DATE</th></tr></thead>
       <tbody>
-        {{ range site.Data.certs }}
+        {{ range hugo.Data.certs }}
         <tr>
           <td class="status">
             {{ if eq .status "completed" }}<span class="g">● completed</span>

@@ -65,7 +65,7 @@ ip -br addr show vmbr1 vmbr2
 
 And the answer was:
 
-```
+```text
 Error: either "dev" is duplicate, or "vmbr2" is garbage.
 ```
 
@@ -106,3 +106,14 @@ Planned test, once a VM is on vmbr1 with IP 10.10.N.x/24, gateway 10.10.N.1, and
 If that works, the next fun part is building labs on vmbr2 where I have to be the network's brain, i.e. a router VM inside the lab itself.
 
 [MY NOTES: why two bridges made sense to me, what I'll use each for, NAT test result]
+
+
+## Recap
+
+- **Problem:** Need lab VM networking I can break without touching the production `vmbr0` bridge.
+- **Design:** `vmbr1` NATs lab VMs out through the home LAN; `vmbr2` is isolated with no IP and no ports.
+- **Build:** Created both bridges with the same config on all three nodes; NAT rule on vmbr1; verified with `NO-CARRIER` understood as expected.
+- **Tradeoffs:** Single NIC carries everything; vmbr2 stays unproven until a VM lands on it.
+- **Results:** Config in place on every node; NAT proven later by the subnet-router LXCs.
+- **Reproduce:** Proxmox node; bridge config only.
+- **Takeaway:** Put experiments on bridges built for breaking.

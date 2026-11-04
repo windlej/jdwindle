@@ -2,11 +2,8 @@
 title: "Netmiko: Be Everywhere Doing Everything All At Once"
 date: 2026-10-02
 draft: false
-description: A wonderful compliment to the stateful nature of Ansible.
-tags:
-  - automation
-  - python
-  - netmiko
+description: "A wonderful compliment to the stateful nature of Ansible."
+tags: ["automation", "python", "netmiko"]
 ---
 
 Ansible answers "what should this be?" Netmiko answers "what is the current config right now?"
@@ -80,4 +77,4 @@ I will be posting the labs soon but im in the middle of rebuilding my homelab.
 
 ## Takeaway
 
-Ansible and Netmiko sound like competitors, they're not really answering the same question at all. In fact they work much better when used in tandem and can scale networks quickly while maintaining the same visibility. 
+Ansible and Netmiko sound like competitors, they're not really answering the same question at all. In fact they work much better when used in tandem and can scale networks quickly while maintaining the same visibility.
