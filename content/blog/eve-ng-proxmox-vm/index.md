@@ -1,7 +1,7 @@
 ---
 title: "EVE-NG Community on Proxmox, and every way it fought me"
-date: 2026-11-02
-draft: true
+date: 2026-11-10
+draft: false
 description: "EVE-NG Community 6.2.0-4 as a VM on a Proxmox 9.2 node: no OVA, pnet0 instead of eth0, a half-deleted bridge, and an apt upgrade to respect. Build notes, not a guide."
 tags: ["eve-ng", "proxmox", "networking", "homelab"]
 ---

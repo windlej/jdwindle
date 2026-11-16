@@ -1,7 +1,7 @@
 ---
 title: "Building a 3-node Proxmox VE cluster on mini PCs"
-date: 2026-11-01
-draft: true
+date: 2026-10-16
+draft: false
 description: "Three ThinkCentre mini PCs, one 1GbE link each, and a quorum of 3. The order that mattered: update, rename, cluster."
 tags: ["proxmox", "homelab", "virtualization"]
 ---

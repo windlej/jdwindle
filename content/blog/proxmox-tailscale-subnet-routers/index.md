@@ -1,7 +1,7 @@
 ---
 title: "Reaching the Proxmox lab from anywhere with no forwarded ports"
-date: 2026-11-02
-draft: true
+date: 2026-11-04
+draft: false
 description: "One Debian 13 LXC per node on vmbr1, each a Tailscale subnet router for its own 10.10.N.0/24. Proxmox UI and lab subnets over the tunnel, verified from a phone hotspot, zero inbound ports."
 tags: ["proxmox", "tailscale", "homelab", "networking"]
 ---

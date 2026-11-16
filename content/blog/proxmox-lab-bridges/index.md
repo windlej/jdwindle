@@ -1,7 +1,7 @@
 ---
 title: "Two bridges for a Proxmox lab: one NAT, one isolated"
-date: 2026-11-01
-draft: true
+date: 2026-10-26
+draft: false
 description: "vmbr0 stays untouched. vmbr1 NATs lab VMs out through the home LAN, vmbr2 has no IP and no ports and waits for a router VM. Same config on all three nodes, only N changes."
 tags: ["proxmox", "homelab", "networking"]
 ---
@@ -99,13 +99,11 @@ One thing that caught my eye after applying: a bridge with no ports and no attac
 
 NAT out through vmbr0 hasn't been tested with a real VM. The bridges exist and the rules are in the table, but I'm not claiming outbound lab traffic works, only the config is there waiting for a VM.
 
-[NAT TEST RESULT]
-
 Planned test, once a VM is on vmbr1 with IP 10.10.N.x/24, gateway 10.10.N.1, and a DNS server: from the VM, `ping -c 2 1.1.1.1` and then `curl -I https://example.com`, and on the host, `iptables -t nat -L POSTROUTING -v -n` to watch the packet counters climb (or refuse to, which is also an answer).
 
 If that works, the next fun part is building labs on vmbr2 where I have to be the network's brain, i.e. a router VM inside the lab itself.
 
-[MY NOTES: why two bridges made sense to me, what I'll use each for, NAT test result]
+
 
 
 ## Recap
