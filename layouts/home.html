@@ -26,11 +26,12 @@
     </div>
     <div>
       <div class="label">HOME LAB / VIRTUAL (ASCII)</div>
-<pre class="ascii" style="margin:8px 0 0">[ TC-01 ]────┐
-[ TC-02 ]────┼──[ Proxmox VE cluster ]──[ EVE-NG ]
-[ TC-03 ]────┘        Ceph / HA          IOSv · pfSense
-3x Lenovo ThinkCentre, fully virtual — nothing physical left.</pre>
-      <p class="small" style="margin:6px 0 0">Three-node Proxmox cluster (Lenovo ThinkCentre). Full inventory lives under <a href="{{ "projects/" | relURL }}">projects</a>.</p>
+<pre class="ascii" style="margin:8px 0 0">[ pve1 ]──┐
+[ pve2 ]──┼──[ Proxmox VE cluster: lab ]
+[ pve3 ]──┘        │
+                   ├──[ EVE-NG 110 ]        on pve1
+                   └──[ containerlab 210 ]  on pve2</pre>
+      <p class="small" style="margin:6px 0 0">Three-node Proxmox cluster. Full inventory lives under <a href="{{ "projects/" | relURL }}">projects</a>.</p>
     </div>
   </div>
 </div>
