@@ -1,94 +1,46 @@
 {{ define "main" }}
-<p class="lead">
-  Networking is only complicated if you don't take the time to understand what
-  you're looking at. Simple design is always better than complexity for the sake
-  of complexity.
-</p>
-<p class="small center" style="margin:8px 0 0"><span class="mono"><a href="{{ "lab-guides/" | relURL }}" style="color:#777">networking</a> · <a href="{{ "cert-roadmap/" | relURL }}" style="color:#777">cloud</a> · <a href="{{ "blog/" | relURL }}" style="color:#777">security</a> · Spokane, WA</span></p>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+  <main id="main" class="main home-panels col" tabindex="-1">
+    <h1 class="vh">jeremiah windle</h1>
 
-<div class="panel" style="margin-top:18px">
-  <div class="panel-head"><span>SYSTEM / OVERVIEW</span><span class="dots"><span class="dot dot--green"></span> nominal &nbsp; <span class="dot dot--amber"></span> in-progress</span></div>
-  <div class="panel-body grid-2" style="gap:14px">
-    <div>
-      <div class="label">THE PATTERN</div>
-      <ul class="plain small" style="margin:6px 0 0">
-        <li><strong>Find what nobody wrote down.</strong> An 802.1X stack with no docs and a departed engineer. Restored it from the wire up and wrote the first architecture doc for the site.</li>
-        <li><strong>Remove the shared secret.</strong> Replaced one local admin password on every switch with RADIUS/NPS roles, then pushed it consistently with Ansible.</li>
-        <li><strong>Automate the legwork.</strong> Built a license-aware Graph API tool that flags CIS gaps across a tenant set in the time one portal takes.</li>
-        <li><strong>Leave it repeatable.</strong> A fully virtual three-node Proxmox cluster whose configs version to git, so every guide here reproduces from a baseline.</li>
-      </ul>
-      <div class="label" style="margin-top:10px">QUICK LINKS</div>
-      <ul class="plain small" style="margin:4px 0 0">
-        <li>→ <a href="{{ "lab-guides/" | relURL }}">Browse lab guides</a> ({{ len (where .Site.RegularPages "Section" "lab-guides") }} guides)</li>
-        <li>→ <a href="{{ "projects/" | relURL }}">Projects / proof of work</a></li>
-        <li>→ <a href="{{ "resume/" | relURL }}">Resume</a> · <a href="{{ "downloads/resume.pdf" | relURL }}">PDF</a></li>
-      </ul>
-    </div>
-    <div>
-      <div class="label">HOME LAB / VIRTUAL (ASCII)</div>
-<pre class="ascii" style="margin:8px 0 0">[ TC-01 ]────┐
-[ TC-02 ]────┼──[ Proxmox VE cluster ]──[ EVE-NG ]
-[ TC-03 ]────┘        Ceph / HA          IOSv · pfSense
-3x Lenovo ThinkCentre, fully virtual — nothing physical left.</pre>
-      <p class="small" style="margin:6px 0 0">Three-node Proxmox cluster (Lenovo ThinkCentre). Full inventory lives under <a href="{{ "projects/" | relURL }}">projects</a>.</p>
-    </div>
-  </div>
-</div>
-
-{{/* featured labs */}}
-{{ $labs := where .Site.RegularPages "Section" "lab-guides" }}
-{{ if $labs }}
-<div class="panel">
-  <div class="panel-head"><span>LAB GUIDES / RECENT</span><a href="{{ "lab-guides/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">view all →</a></div>
-  <div class="panel-body" style="padding:0">
-    <div class="table-scroll">
-    <table class="data" style="margin:0;border:none">
-      <thead><tr><th style="width:46%">TITLE</th><th>TOPIC</th><th>DIFFICULTY</th><th>TIME</th></tr></thead>
-      <tbody>
-        {{ range first 4 ($labs.ByDate.Reverse) }}
-        <tr>
-          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a><div class="small">{{ .Params.summary | plainify | truncate 70 }}</div></td>
-          <td class="mono" style="font-size:11px">{{ with .Params.topics }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
-          <td class="small">{{ with .Params.difficulties }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
-          <td class="mono" style="font-size:11px">{{ .Params.time | default "—" }}</td>
-        </tr>
+    <section class="panel">
+      <h2 class="panel-title">Writing</h2>
+      <div class="panel-body">
+        {{ $posts := where site.RegularPages "Section" "blog" }}
+        {{ if $posts }}
+          <div class="feed">
+            {{ range first 3 ($posts.ByDate.Reverse) }}
+              {{ partial "feed-row.html" (dict
+                "date" (.Date.Format "2006-01-02")
+                "label" .Params.label
+                "validateLabel" true
+                "title" .Title
+                "href" .RelPermalink
+              ) }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <p class="empty">No posts yet.</p>
         {{ end }}
-      </tbody>
-    </table>
-    </div>
-  </div>
-</div>
-{{ end }}
+      </div>
+    </section>
 
-<div class="grid-2" style="gap:16px">
-  <div class="panel" style="margin:0">
-    <div class="panel-head"><span>BLOG / LATEST</span><a href="{{ "blog/" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">all posts →</a></div>
-    <div class="panel-body">
-      {{ $posts := where .Site.RegularPages "Section" "blog" }}
-      {{ if $posts }}
-        {{ range first 3 ($posts.ByDate.Reverse) }}
-          <div style="padding:6px 0;border-bottom:1px solid #EEE"><span class="small">{{ .Date.Format "2006-01-02" }}</span> — <a href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+    <section class="panel">
+      <h2 class="panel-title">Projects</h2>
+      <div class="panel-body">
+        {{ $projects := where site.RegularPages "Section" "projects" }}
+        {{ if $projects }}
+          <div class="sleds">
+            {{ range first 3 ($projects.ByDate.Reverse) }}
+              <a class="sled" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a>
+            {{ end }}
+          </div>
+        {{ else }}
+          <p class="empty">No projects yet.</p>
         {{ end }}
-      {{ else }}<p class="small">No posts yet.</p>{{ end }}
-    </div>
-  </div>
-  <div class="panel" style="margin:0">
-    <div class="panel-head"><span>TERMINAL</span><span class="label" style="text-transform:none;letter-spacing:0">whoami</span></div>
-    <div class="panel-body" style="padding:0">
-<pre style="margin:0;border:none;background:#0F1419;color:#C8D6B8;font-size:11.5px;line-height:1.5">$ whoami
-jeremiah windle — spokane, wa
-$ echo $FOCUS
-networking / cloud / security
-$ cat ~/now | head -4
-building the lab in public — learn it, document it, ship it
-virtual Proxmox on 3x ThinkCentre, every config in git
-$ ls ~/labs | head -4
-proxmox-cluster/  eve-ng/
-8021x-nps-recovery/  graph-api-cis-tool/
-</pre>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 </div>
-
-<p class="small center" style="margin:16px 0 0">Static site · Hugo · no trackers · <a href="{{ "contact/" | relURL }}">contact</a> · last built {{ now.Format "2006-01-02 15:04 MST" }}</p>
 {{ end }}

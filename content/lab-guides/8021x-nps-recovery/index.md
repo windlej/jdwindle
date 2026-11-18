@@ -17,7 +17,7 @@ The site ran a multi-vendor 802.1X stack: co-managed FortiGate, HP ProCurve swit
 
 ## Topology
 
-<pre class="ascii">[ Users ]──[ UniFi AP ]──[ HP ProCurve ]──[ FortiGate ]── LAN/Internet
+<pre class="ascii" role="region" tabindex="0" aria-label="Lab topology: users connect through a UniFi AP and an HP ProCurve switch to a FortiGate, with 802.1X and NPS on AD">[ Users ]──[ UniFi AP ]──[ HP ProCurve ]──[ FortiGate ]── LAN/Internet
                          │              │
                          └── 802.1X ───┴──[ NPS on AD ]──[ AD DS ]
                               MAC filter + user cert</pre>

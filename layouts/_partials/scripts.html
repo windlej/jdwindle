@@ -1,6 +1,0 @@
-{{ $clock := resources.Get "js/clock.js" | minify | fingerprint }}
-<script src="{{ $clock.RelPermalink }}" integrity="{{ $clock.Data.Integrity }}" defer></script>
-{{ if eq .Section "lab-guides" }}
-  {{ $f := resources.Get "js/filter.js" | minify | fingerprint }}
-  <script src="{{ $f.RelPermalink }}" integrity="{{ $f.Data.Integrity }}" defer></script>
-{{ end }}

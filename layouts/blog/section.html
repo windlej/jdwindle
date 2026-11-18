@@ -1,25 +1,27 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Blog</h1>
-<p class="small" style="margin:0 0 12px">Networking, automation scripts, security and cloud notes, transition reflections. Index of /blog.</p>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
-
-<div class="panel">
-  <div class="panel-head"><span>INDEX — {{ len .Pages }} POSTS</span><span class="label" style="text-transform:none;letter-spacing:0">Index of /blog</span></div>
-  <div class="panel-body" style="padding:0">
-    <div class="table-scroll">
-    <table class="data" style="margin:0;border:none">
-      <thead><tr><th style="width:14%">DATE</th><th>TITLE</th><th style="width:22%">TAGS</th></tr></thead>
-      <tbody>
-        {{ range .Pages.ByDate.Reverse }}
-        <tr>
-          <td class="mono" style="font-size:11px">{{ .Date.Format "2006-01-02" }}</td>
-          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.description }}<div class="small">{{ . | truncate 80 }}</div>{{ end }}</td>
-          <td class="mono" style="font-size:11px">{{ with .Params.tags }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
-        </tr>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+  <main id="main" class="main" tabindex="-1">
+    <section class="panel">
+      <h1 class="panel-title">Blog</h1>
+      <div class="panel-body">
+        {{ if .Pages }}
+          <div class="feed">
+            {{ range .Pages.ByDate.Reverse }}
+              {{ partial "feed-row.html" (dict
+                "date" (.Date.Format "2006-01-02")
+                "label" .Params.label
+                "validateLabel" true
+                "title" .Title
+                "href" .RelPermalink
+              ) }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <p class="empty">No posts yet.</p>
         {{ end }}
-      </tbody>
-    </table>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 </div>
 {{ end }}

@@ -1,14 +1,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} — {{ .Site.Title }}{{ end }}</title>
-<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 155 }}{{ else }}{{ .Site.Params.description }}{{ end }}{{ end }}">
+{{- $title := .Title -}}
+{{- if eq .Kind "term" -}}{{- with .Data.Term -}}{{- $title = . -}}{{- end -}}{{- end -}}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} — {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 155 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ hugo.Generator }}
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
+<meta name="theme-color" content="#0a0e14">
+<meta name="color-scheme" content="dark">
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
+<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }}{{ end }}">
+<meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+<meta property="og:url" content="{{ .Permalink }}">
+{{ $tokens := resources.Get "css/tokens.css" }}
+{{ $components := resources.Get "css/components.css" }}
+{{ $chroma := resources.Get "css/chroma.css" }}
+{{ $css := slice $tokens $components $chroma | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
-{{ if .IsHome }}<link rel="preload" href="{{ "img/spokane-banner.webp" | relURL }}" as="image" type="image/webp" fetchpriority="high">{{ end }}
-<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
-<meta name="theme-color" content="#FFFEFD">
-<meta name="color-scheme" content="light">

@@ -1,0 +1,17 @@
+{{- if .validateLabel -}}
+  {{- $allowed := slice "FIELD NOTE" "BUILD LOG" "DEEP DIVE" "RECOVERY" "KNOWN ISSUE" -}}
+  {{- with .label -}}
+    {{- if not (in $allowed .) -}}
+      {{- errorf "invalid post label %q; allowed: %s" . (delimit $allowed ", ") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<div class="feed-row{{ if not .label }} feed-row--nolabel{{ end }}{{ with .rowClass }} {{ . }}{{ end }}">
+  <span class="feed-date">{{ .date }}</span>
+  {{- with .label }}<span class="feed-label"><span class="tag {{ $.labelClass }}">{{ . }}</span></span>{{ end -}}
+  {{- if .href -}}
+    <a class="feed-title" href="{{ .href }}">{{ .title }}</a>
+  {{- else -}}
+    <span class="feed-title">{{ .title }}</span>
+  {{- end -}}
+</div>

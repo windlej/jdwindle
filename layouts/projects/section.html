@@ -1,31 +1,25 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Projects: Proof of Work</h1>
-<p class="small" style="margin:0 0 12px">Home labs and automation scripts, diagrams and repos. Early-career networking comes down to what you built, so I show it here.</p>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
-
-<div class="panel">
-  <div class="panel-head"><span>INDEX / {{ len .Pages }} PROJECTS</span><span class="label" style="text-transform:none;letter-spacing:0">lab / repo / demo</span></div>
-  <div class="panel-body" style="padding:0">
-    <div class="table-scroll">
-    <table class="data" style="margin:0;border:none">
-      <thead><tr><th>PROJECT</th><th>STACK</th><th>LINKS</th><th>STATUS</th></tr></thead>
-      <tbody>
-        {{ range .Pages.ByDate.Reverse }}
-        <tr>
-          <td><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.summary }}<div class="small">{{ . | truncate 90 }}</div>{{ end }}</td>
-          <td class="mono" style="font-size:11px">{{ with .Params.stack }}{{ delimit . ", " }}{{ else }}—{{ end }}</td>
-          <td class="small">
-            {{ with .Params.repo }}<a href="{{ . }}">repo</a>{{ end }}
-            {{ if and .Params.repo .Params.demo }} &nbsp;·&nbsp; {{ end }}
-            {{ with .Params.demo }}<a href="{{ . }}">demo</a>{{ end }}
-            {{ if not (or .Params.repo .Params.demo) }}—{{ end }}
-          </td>
-          <td class="status">{{ with .Params.status }}{{ . }}{{ else }}—{{ end }}</td>
-        </tr>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+  <main id="main" class="main" tabindex="-1">
+    <section class="panel">
+      <h1 class="panel-title">Projects</h1>
+      <div class="panel-body">
+        {{ if .Pages }}
+          <div class="feed">
+            {{ range .Pages.ByDate.Reverse }}
+              {{ partial "feed-row.html" (dict
+                "date" (.Date.Format "2006-01-02")
+                "title" .Title
+                "href" .RelPermalink
+              ) }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <p class="empty">No projects yet.</p>
         {{ end }}
-      </tbody>
-    </table>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 </div>
 {{ end }}

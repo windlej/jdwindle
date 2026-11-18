@@ -1,31 +1,30 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Certification Roadmap</h1>
-<p class="small" style="margin:0 0 12px">Shows completed, in-progress and planned certs with why each comes next.</p>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
-
-<div class="panel">
-  <div class="panel-head"><span>TRACK — {{ len site.Data.certs }} CERTS</span><span class="status"><span class="g">●</span> completed &nbsp;<span class="y">◐</span> in-progress &nbsp;<span class="k">○</span> planned</span></div>
-  <div class="panel-body" style="padding:0">
-    <div class="table-scroll">
-    <table class="data" style="margin:0;border:none">
-      <thead><tr><th style="width:14%">STATUS</th><th style="width:28%">CERT</th><th>WHY THIS NEXT</th><th style="width:14%">DATE</th></tr></thead>
-      <tbody>
-        {{ range site.Data.certs }}
-        <tr>
-          <td class="status">
-            {{ if eq .status "completed" }}<span class="g">● completed</span>
-            {{ else if eq .status "in-progress" }}<span class="y">◐ in-progress</span>
-            {{ else }}<span class="k">○ planned</span>{{ end }}
-          </td>
-          <td><strong>{{ .name }}</strong><div class="small">{{ .id }}</div></td>
-          <td class="small">{{ .why }}</td>
-          <td class="mono" style="font-size:11px">{{ .date | default "—" }}</td>
-        </tr>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+  <main id="main" class="main" tabindex="-1">
+    <section class="panel">
+      <h1 class="panel-title">Cert roadmap</h1>
+      <div class="panel-body">
+        {{ if site.Data.certs }}
+          <div class="feed">
+            {{ range site.Data.certs }}
+              {{ $class := "tag--planned" }}
+              {{ $label := replace .status "-" " " }}
+              {{ if eq .status "completed" }}{{ $class = "" }}{{ else if eq .status "in-progress" }}{{ $class = "tag--in-progress" }}{{ end }}
+              {{ partial "feed-row.html" (dict
+                "date" .date
+                "label" $label
+                "labelClass" $class
+                "rowClass" "feed-row--cert"
+                "title" .name
+              ) }}
+            {{ end }}
+          </div>
+        {{ else }}
+          <p class="empty">No certs yet.</p>
         {{ end }}
-      </tbody>
-    </table>
-    </div>
-  </div>
+      </div>
+    </section>
+  </main>
 </div>
-<p class="small">Data source: <span class="mono">data/certs.yaml</span> — edit to update timeline without touching templates.</p>
 {{ end }}

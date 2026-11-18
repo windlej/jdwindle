@@ -1,0 +1,20 @@
+{{- $navTotal := .navTotal -}}
+{{- $totalH := .totalH -}}
+{{- $nodes := .lab.nodes -}}
+{{- $xs := slice 6 13 20 -}}
+<svg class="cables" viewBox="0 0 340 {{ $totalH }}" width="340" height="{{ $totalH }}" aria-hidden="true" focusable="false">
+  {{- $y := add $navTotal 72 -}}
+  {{- range $i, $node := $nodes -}}
+    {{- $x := index $xs (mod $i 3) -}}
+    {{- $d := printf "M28 24 C%d 24 %d %d 28 %d" $x $x $y $y -}}
+    <path class="cable" d="{{ $d }}"></path>
+  {{- $y = add $y 48 -}}
+  {{- end -}}
+  {{- $y = add $navTotal 72 -}}
+  {{- range $i, $node := $nodes -}}
+    {{- $x := index $xs (mod $i 3) -}}
+    {{- $d := printf "M28 24 C%d 24 %d %d 28 %d" $x $x $y $y -}}
+    <path class="cable-packet cable-packet--{{ add $i 1 }}" d="{{ $d }}" pathLength="100"></path>
+  {{- $y = add $y 48 -}}
+  {{- end -}}
+</svg>

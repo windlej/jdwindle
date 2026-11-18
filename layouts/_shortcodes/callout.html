@@ -1,4 +1,4 @@
-<div class="callout {{ with .Get "type" }}callout--{{ . }}{{ end }}">
+<div class="callout{{ with .Get "type" }} callout--{{ . }}{{ end }}">
   <strong class="label">{{ .Get "title" | default "Note" }}</strong>
   <div>{{ .Inner | markdownify }}</div>
 </div>
