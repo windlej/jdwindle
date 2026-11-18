@@ -1,36 +1,6 @@
 <header class="site-head">
-  <h1 class="head-title"><span class="brackets">「</span>{{ .Site.Title }}<span class="brackets">」</span></h1>
-  <div class="head-sub">IT → Networking &nbsp;·&nbsp; Labs · Roadmap &nbsp;·&nbsp; Spokane, WA</div>
-
-  {{/* banner — LCP image, WebP first, JPG fallback, fetchpriority high */}}
-  {{ if .IsHome }}
-  <div class="banner-wrap">
-    {{ if fileExists "static/img/spokane-banner.webp" }}
-      <picture>
-        <source srcset="{{ "img/spokane-banner.webp" | relURL }}" type="image/webp">
-        <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" fetchpriority="high" decoding="async">
-      </picture>
-    {{ else if fileExists "static/img/spokane-banner.jpg" }}
-      <img src="{{ "img/spokane-banner.jpg" | relURL }}" alt="Monroe Street Bridge — Spokane, WA (historic)" width="840" height="210" loading="eager" fetchpriority="high" decoding="async">
-    {{ else }}
-      <img src="{{ "img/spokane-banner.svg" | relURL }}" alt="Bitmap skyline — Spokane, WA" width="560" height="140" loading="eager">
-    {{ end }}
-  </div>
-  <div class="banner-cap">Fig. 1 — Monroe Street Bridge, Spokane — historic view · 47.6588° N, 117.4260° W</div>
-  {{ end }}
-
-  <div class="clock" id="clock">
-    TIME IN SPOKANE — <span id="time">--:--:--</span> <span id="tz">PST</span>
-  </div>
-
-  <nav class="site-nav" aria-label="Primary">
-    {{ $cur := .RelPermalink }}
-    <a href="{{ "/" | relURL }}" class="{{ if .IsHome }}active{{ end }}">home</a><span class="sep">//</span>
-    <a href="{{ "lab-guides/" | relURL }}" class="{{ if eq .Section "lab-guides" }}active{{ end }}">lab guides</a><span class="sep">//</span>
-    <a href="{{ "cert-roadmap/" | relURL }}" class="{{ if eq .Section "cert-roadmap" }}active{{ end }}">cert roadmap</a><span class="sep">//</span>
-    <a href="{{ "blog/" | relURL }}" class="{{ if eq .Section "blog" }}active{{ end }}">blog</a><span class="sep">//</span>
-    <a href="{{ "projects/" | relURL }}" class="{{ if eq .Section "projects" }}active{{ end }}">projects</a><span class="sep">//</span>
-    <a href="{{ "resume/" | relURL }}" class="{{ if eq .Section "resume" }}active{{ end }}">resume</a><span class="sep">//</span>
-    <a href="{{ "contact/" | relURL }}" class="{{ if eq .Section "contact" }}active{{ end }}">contact</a>
-  </nav>
+  <a class="brand" href="{{ "/" | relURL }}">
+    <img src="{{ "orb.svg" | relURL }}" alt="" width="52" height="52">
+    <span class="brand-name">jeremiah windle</span>
+  </a>
 </header>

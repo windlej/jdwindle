@@ -1,0 +1,54 @@
+/* Design tokens. Text/background pairs are checked against WCAG 2.2 AA. */
+:root {
+  color-scheme: dark;
+
+  /* ground and structure */
+  --ground: #0a0e14;
+  --dot: #161e2c;
+  --panel-top: #1e2736;
+  --panel-mid: #131923;
+  --panel-bot: #10151e;
+  --edge: #2c3a4f;
+  --edge-top: #4a5d7c;
+  --plate-top: #2a313d;
+  --plate-mid: #161b24;
+  --plate-bot: #10141b;
+  --ear-a: #56627a;
+  --ear-b: #2a3240;
+
+  /* type and state */
+  --ink: #e8eef9;
+  --muted: #9fb0cc;
+  --link: #38d6ff;
+  --accent: #ff6b1a;
+  --ok: #b8ff3b;
+  --screen: #05080d;
+  --screen-ink: #9cff9c;
+
+  /* label-maker tape */
+  --tape: #f3f1ec;
+  --tape-ink: #14181f;
+
+  /* reading sheet */
+  --paper: #f3f1ec;
+  --paper-ink: #14181f;
+  --paper-link: #0b5cad;
+  --paper-muted: #5b5f66;
+  --paper-rule: #d8d3c8;
+  --paper-code: #eae6dd;
+
+  /* rack LCD */
+  --lcd: #0c1a0c;
+  --lcd-ink: #9cff9c;
+
+  /* type */
+  --font-ui: Tahoma, Verdana, Arial, sans-serif;
+  --font-read: Charter, "Bitstream Charter", Georgia, serif;
+  --font-data: "Courier New", Courier, monospace;
+
+  /* geometry */
+  --u: 48px;
+  --rack-width: 340px;
+  --cable-gutter: 28px;
+  --measure: 70ch;
+}

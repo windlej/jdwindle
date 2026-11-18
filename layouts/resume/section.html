@@ -1,57 +1,68 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Resume</h1>
-<p class="small" style="margin:0 0 12px">Quick scan, networking focus. I keep the full cert roadmap on its own page. <a href="{{ "downloads/resume.pdf" | relURL }}">↓ PDF</a></p>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
+  <main id="main" class="main" tabindex="-1">
+    <article class="paper">
+      <div class="paper-prose">
+        <h1 class="vh">Resume</h1>
 
-<div class="panel">
-  <div class="panel-head"><span>RESUME / JEREMIAH WINDLE / SPOKANE, WA</span><a href="{{ "downloads/resume.pdf" | relURL }}" class="small" style="text-transform:none;letter-spacing:0">↓ Download PDF</a></div>
-  <div class="panel-body" style="font-size:14px;line-height:1.5">
+        <div class="resume-head">
+          <p class="resume-name">Jeremiah Windle</p>
+          <p class="resume-title">Network Engineer · CCNA</p>
+          <p class="resume-contact">Spokane, WA · <a href="https://linkedin.com/in/jeremiah-windle" rel="me noopener">linkedin.com/in/jeremiah-windle</a> · <a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a> · <a href="{{ .Site.Params.github }}" rel="me noopener">github.com/windlej</a></p>
+          <p class="resume-pdf"><a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a></p>
+        </div>
 
-    <div style="text-align:center;margin-bottom:10px">
-      <div style="font-size:18px;font-weight:700">Jeremiah Windle</div>
-      <div class="small">Spokane, WA · linkedin.com/in/jeremiah-windle · mail [at] jdwindle.com · github.com/windlej</div>
-      <div class="mono" style="font-size:11px;color:#555;margin-top:2px">Network Engineer · CCNA</div>
-    </div>
+        <section class="resume-section">
+          <h2 class="resume-label">Summary</h2>
+          <p>I spent four years at one MSP supporting 100+ orgs and 3,000+ endpoints, then moved into healthcare IT. I built my own lab as a fully virtual three-node Proxmox cluster on Lenovo ThinkCentres. I took the undocumented jobs and left them documented.</p>
+        </section>
 
-    <hr>
-    <div class="label">Summary</div>
-    <p style="margin:6px 0">I spent four years at one MSP supporting 100+ orgs and 3,000+ endpoints, then moved into healthcare IT. I built my own lab as a fully virtual three-node Proxmox cluster on Lenovo ThinkCentres. I took the undocumented jobs and left them documented.</p>
+        <section class="resume-section">
+          <h2 class="resume-label">Networking Focus</h2>
+          <p><strong>Routing/Switching:</strong> VLAN, 802.1Q, SVI, STP, subnetting, OSPF (learning) · <strong>Firewalls:</strong> FortiGate, Meraki MX, ASA 5516-X (NAT/ACL/IKEv2), UniFi, HP ProCurve · <strong>Identity:</strong> NPS/RADIUS, 802.1X, Entra ID, AD/GPO · <strong>Automation:</strong> PowerShell, Ansible (switch configs), Graph API, Python (Netmiko)</p>
+        </section>
 
-    <div class="label" style="margin-top:10px">Networking Focus</div>
-    <p class="small" style="margin:4px 0"><strong>Routing/Switching:</strong> VLAN, 802.1Q, SVI, STP, subnetting, OSPF (learning) · <strong>Firewalls:</strong> FortiGate, Meraki MX, ASA 5516-X (NAT/ACL/IKEv2), UniFi, HP ProCurve · <strong>Identity:</strong> NPS/RADIUS, 802.1X, Entra ID, AD/GPO · <strong>Automation:</strong> PowerShell, Ansible (switch configs), Graph API, Python (Netmiko)</p>
+        <section class="resume-section">
+          <h2 class="resume-label">Experience</h2>
 
-    <hr>
-    <div class="label">Experience</div>
+          <div class="resume-role">
+            <strong>Tegria, Senior Desktop Analyst</strong>
+            <span class="role-date">Apr 2026–Present</span>
+          </div>
+          <ul class="resume-list">
+            <li><strong>RADIUS/NPS + Ansible on switches:</strong> I replaced shared local logins with AD-backed read-only roles and pushed standardized configs with Ansible.</li>
+            <li>I built a <strong>Graph API CIS tool</strong> across about 15 tenants. It generated one HTML report instead of manual portal checks.</li>
+            <li>I supported an <strong>MXDR SIEM rollout</strong> across about 200 endpoints and handled an ISP cutover with full circuit documentation where none existed.</li>
+            <li>I handled broader healthcare IT: Entra ID, Exchange, SharePoint, Teams, ServiceNow and HIPAA work, plus Windows Server DNS/DHCP and Intune builds.</li>
+          </ul>
 
-    <p style="margin:8px 0 2px"><strong>Tegria, Senior Desktop Analyst</strong> <span style="float:right" class="mono small role-date">Apr 2026–Present</span></p>
-    <ul style="margin:4px 0 6px 18px" class="small">
-      <li><strong>RADIUS/NPS + Ansible on switches:</strong> I replaced shared local logins with AD-backed read-only roles and pushed standardized configs with Ansible.</li>
-      <li>I built a <strong>Graph API CIS tool</strong> across about 15 tenants. It generated one HTML report instead of manual portal checks.</li>
-      <li>I supported an <strong>MXDR SIEM rollout</strong> across about 200 endpoints and handled an ISP cutover with full circuit documentation where none existed.</li>
-      <li>I handled broader healthcare IT: Entra ID, Exchange, SharePoint, Teams, ServiceNow and HIPAA work, plus Windows Server DNS/DHCP and Intune builds.</li>
-    </ul>
+          <div class="resume-role">
+            <strong>CleverPath IT (formerly Philantech3), Spokane, WA</strong>
+            <span class="role-date">Feb 2022–Apr 2026 · 4yr tenure</span>
+          </div>
+          <p>One company and four titles. CleverPath acquired Philantech3 in June 2025. I worked as L2 Helpdesk Tech from 2023 to 2026, then Setup Specialist, then Helpdesk.</p>
+          <ul class="resume-list">
+            <li><strong>Restored undocumented 802.1X wireless</strong> on FortiGate, ProCurve, UniFi and NPS/AD. The engineer had left and no docs remained. I mapped the system, fixed auth and documented it.</li>
+            <li>I ran network ops for 40+ clients. I handled firewall rules, VPNs and ACLs under change control with rollback and post-change checks.</li>
+            <li>I managed Entra ID, Exchange and endpoint security across client tenants, coordinated ISP and vendor escalations and trained new techs.</li>
+            <li>I built <strong>ImmyBot + PowerShell</strong> staging. What took one hour per device became 25 devices in under 30 minutes. That helped the MSP grow from zero to 40 clients in five months.</li>
+          </ul>
+        </section>
 
-    <p style="margin:8px 0 2px"><strong>CleverPath IT (formerly Philantech3), Spokane, WA</strong> <span style="float:right" class="mono small role-date">Feb 2022–Apr 2026 · 4yr tenure</span></p>
-    <p class="small" style="margin:0 0 4px;color:#555">One company and four titles. CleverPath acquired Philantech3 in June 2025. I worked as L2 Helpdesk Tech from 2023 to 2026, then Setup Specialist, then Helpdesk.</p>
-    <ul style="margin:4px 0 6px 18px" class="small">
-      <li><strong>Restored undocumented 802.1X wireless</strong> on FortiGate, ProCurve, UniFi and NPS/AD. The engineer had left and no docs remained. I mapped the system, fixed auth and documented it.</li>
-      <li>I ran network ops for 40+ clients. I handled firewall rules, VPNs and ACLs under change control with rollback and post-change checks.</li>
-      <li>I managed Entra ID, Exchange and endpoint security across client tenants, coordinated ISP and vendor escalations and trained new techs.</li>
-      <li>I built <strong>ImmyBot + PowerShell</strong> staging. What took one hour per device became 25 devices in under 30 minutes. That helped the MSP grow from zero to 40 clients in five months.</li>
-    </ul>
+        <section class="resume-section">
+          <h2 class="resume-label">Lab &amp; Education</h2>
+          <p><strong>Home lab:</strong> Three-node Proxmox VE cluster on Lenovo ThinkCentres (EVE-NG, containerlab). I built it from CLI. · <strong>Spokane Falls CC</strong>, AAS in Information Technology, 2022</p>
+        </section>
 
-    <div class="label" style="margin-top:10px">Lab & Education</div>
-    <p class="small" style="margin:4px 0"><strong>Home lab:</strong> Three-node Proxmox VE cluster on Lenovo ThinkCentres (EVE-NG, Ceph, HA). Fully virtual — no physical networking gear left. I built it from CLI. <span style="color:#777">·</span> <strong>Spokane Falls CC</strong>, AAS in Information Technology, 2022</p>
+        <section class="resume-section">
+          <h2 class="resume-label">Certifications</h2>
+          <p>MS-900 · SC-900 · CompTIA A+ · CCNA 200-301 · CompTIA Security+ · Full roadmap → <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a></p>
+        </section>
 
-    <div class="label">Certifications</div>
-    <p class="small" style="margin:4px 0">MS-900 · SC-900 · CompTIA A+ · CCNA 200-301 · CompTIA Security+ · Full roadmap → <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a></p>
-
-  </div>
-</div>
-
-<details style="margin:12px 0;border:1px solid #D6D2CC;padding:10px;background:#F9F7F4">
-  <summary class="label" style="cursor:pointer">ATS plaintext / copy/paste (expand)</summary>
-  <pre style="background:#FFF;white-space:pre-wrap;font-size:12px;line-height:1.45">Jeremiah Windle, Spokane, WA
+        <details class="ats">
+          <summary>ATS plaintext / copy/paste (expand)</summary>
+          <pre>Jeremiah Windle, Spokane, WA
 linkedin.com/in/jeremiah-windle | mail [at] jdwindle.com | github.com/windlej
 Network Engineer, CCNA
 
@@ -74,15 +85,16 @@ CleverPath IT (formerly Philantech3) | Feb 2022 to Apr 2026 | 4-year tenure (acq
 - Entra ID, Exchange and endpoint security across client tenants, ISP and vendor escalations and training new techs.
 - ImmyBot and PowerShell staging: one hour per device became 25 devices in under 30 minutes. The MSP grew from zero to 40 clients in five months.
 
-LAB & EDUCATION
-Lab: Three-node Proxmox VE cluster on Lenovo ThinkCentres (EVE-NG, Ceph, HA). Fully virtual — no physical networking gear left. I built it from CLI.
+LAB &amp; EDUCATION
+Lab: Three-node Proxmox VE cluster on Lenovo ThinkCentres (EVE-NG, containerlab). I built it from CLI.
 Education: Spokane Falls CC, AAS in IT, 2022
 
 CERTS
 MS-900, SC-900, CompTIA A+, CCNA 200-301, CompTIA Security+
-See cert roadmap page for planned sequence.
-</pre>
-</details>
-
-<p class="small">PDF: <a href="{{ "downloads/resume.pdf" | relURL }}">downloads/resume.pdf</a> · last updated {{ now.Format "2006-01-02" }}</p>
+See cert roadmap page for planned sequence.</pre>
+        </details>
+      </div>
+    </article>
+  </main>
+</div>
 {{ end }}

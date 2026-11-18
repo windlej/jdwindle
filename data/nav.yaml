@@ -1,0 +1,35 @@
+# Rack navigation units, in site order.
+# u: rack units (1 or 2). deco: decoration rendered by rack-deco.html.
+- label: home
+  url: /
+  u: 1
+  deco: switch24
+- label: lab guides
+  url: /lab-guides/
+  u: 2
+  deco: bays4
+- label: cert roadmap
+  url: /cert-roadmap/
+  u: 1
+  deco: patch12
+- label: blog
+  url: /blog/
+  u: 1
+  deco: leds6
+- label: projects
+  url: /projects/
+  u: 2
+  deco: bays8
+- label: resume
+  url: /resume/
+  u: 1
+  deco: tray
+- label: contact
+  url: /contact/
+  u: 1
+  deco: sfp
+- label: github
+  url: https://github.com/windlej
+  u: 1
+  deco: jacks2
+  external: true

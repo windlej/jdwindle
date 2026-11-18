@@ -1,0 +1,15 @@
+# Lab status shown in the rack. Update this file, not the templates.
+# Node status values are confirmed by Jeremiah. "unknown" is deliberate:
+# it is not a guess about which nodes are online.
+as_of: "2026-11-17"
+quorate: true
+ha: false
+ceph: false
+shared_storage: false
+nodes:
+  - name: pve1
+    status: unknown
+  - name: pve2
+    status: unknown
+  - name: pve3
+    status: unknown

@@ -1,0 +1,41 @@
+/* Restrained syntax colors on the dark screen surface. */
+.chroma { color: var(--screen-ink); background: transparent; }
+.chroma .c,
+.chroma .c1,
+.chroma .cm,
+.chroma .cs { color: var(--muted); font-style: italic; }
+.chroma .k,
+.chroma .kc,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr,
+.chroma .kt { color: var(--link); }
+.chroma .s,
+.chroma .s1,
+.chroma .s2,
+.chroma .sb,
+.chroma .sc,
+.chroma .sd,
+.chroma .se,
+.chroma .sh,
+.chroma .si,
+.chroma .sx { color: var(--ok); }
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il { color: var(--tape); }
+.chroma .nf,
+.chroma .fm,
+.chroma .nc,
+.chroma .nn { color: var(--ink); font-weight: 700; }
+.chroma .nb,
+.chroma .bp { color: var(--tape); }
+.chroma .o,
+.chroma .ow,
+.chroma .p { color: var(--screen-ink); }
+.chroma .err { color: var(--link); text-decoration: underline; }
+.chroma .gd { color: var(--tape); }
+.chroma .gi { color: var(--ok); }

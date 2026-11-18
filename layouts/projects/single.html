@@ -1,13 +1,18 @@
 {{ define "main" }}
-<p class="label" style="margin:0 0 6px"><a href="{{ "projects/" | relURL }}">← projects</a> &nbsp;·&nbsp; {{ .Date.Format "2006-01-02" }}</p>
-<h1 style="font-style:italic;margin:0 0 6px;line-height:1.2">{{ .Title }}</h1>
-{{ with .Params.summary }}<p class="small" style="border-left:3px solid #003366;padding-left:10px">{{ . }}</p>{{ end }}
-<p class="small">
-  {{ with .Params.stack }}stack: {{ delimit . ", " }} &nbsp;·&nbsp;{{ end }}
-  {{ with .Params.repo }}<a href="{{ . }}">repo →</a> &nbsp;·&nbsp;{{ end }}
-  {{ with .Params.demo }}<a href="{{ . }}">demo →</a>{{ end }}
-</p>
-<div style="margin-top:14px">{{ .Content }}</div>
-<hr>
-<p class="small"><a href="{{ "projects/" | relURL }}">← Back to projects</a></p>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
+  <main id="main" class="main" tabindex="-1">
+    <article class="paper">
+      <div class="paper-prose">
+        <div class="post-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{ with .Params.repo }}<a href="{{ . }}" rel="noopener">repo</a>{{ end }}
+          {{ with .Params.demo }}<a href="{{ . }}" rel="noopener">demo</a>{{ end }}
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{ .Content }}
+      </div>
+    </article>
+  </main>
+</div>
 {{ end }}

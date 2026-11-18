@@ -1,6 +1,6 @@
 baseURL = "https://jdwindle.com/"
 languageCode = "en-us"
-title = "jeremiah windle — spokane, WA"
+title = "jeremiah windle"
 locale = "en-us"
 
 [taxonomies]
@@ -11,9 +11,9 @@ locale = "en-us"
 
 [markup]
   [markup.highlight]
-    style = "github"
+    style = "monokai"
     lineNos = false
-    noClasses = true
+    noClasses = false
   [markup.goldmark.renderer]
     unsafe = true
   [markup.tableOfContents]
@@ -21,17 +21,14 @@ locale = "en-us"
     endLevel = 3
     ordered = false
 
+[pagination]
+  pagerSize = 100
+
 [params]
-  description = "IT → networking. Labs, roadmaps, and notes from Spokane, WA."
-  timezone = "America/Los_Angeles"
-  city = "SPOKANE"
+  description = "Networking, automation, and lab notes from Spokane, WA."
   email = "mail@jdwindle.com"
   github = "https://github.com/windlej"
   linkedin = "https://linkedin.com/in/jeremiah-windle"
   author = "jwindle"
 
 ignoreFiles = ["\\.DS_Store$", "\\.gitkeep$"]
-
-[build]
-  [build.buildStats]
-    enable = true

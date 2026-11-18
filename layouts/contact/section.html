@@ -1,26 +1,17 @@
 {{ define "main" }}
-<h1 style="font-style:italic;margin:0 0 4px">Contact / Now</h1>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
-
-<div class="panel">
-  <div class="panel-head"><span>CONTACT</span><span class="label" style="text-transform:none;letter-spacing:0">reach me</span></div>
-  <div class="panel-body">
-    <table class="data" style="border:none;margin:0">
-      <tbody>
-        <tr><td class="mono" style="font-size:11px;width:90px">EMAIL</td><td><a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a></td></tr>
-        <tr><td class="mono" style="font-size:11px">GITHUB</td><td><a href="{{ .Site.Params.github }}">{{ .Site.Params.github }}</a></td></tr>
-        <tr><td class="mono" style="font-size:11px">LINKEDIN</td><td><a href="{{ .Site.Params.linkedin }}">{{ .Site.Params.linkedin }}</a></td></tr>
-      </tbody>
-    </table>
-  </div>
-</div>
-
-<div class="panel">
-  <div class="panel-head"><span>NOW</span><span class="label" style="text-transform:none;letter-spacing:0">what i'm learning</span></div>
-  <div class="panel-body">
-    <p>Learning <strong>OSPF single-area + VLANs</strong> on IOSv in EVE-NG and building toward Fortinet NSE 7 + AZ-305. Building automation scripts with Netmiko. Reading up on network segmentation as background for zero-trust and cloud architecture. It shapes how I think about networks.</p>
-<p style="margin-top:6px">I don't hide architectures. Every design and config here is public — the open source of network design.</p>
-    <p class="small">Last updated: {{ now.Format "2006-01-02" }} · Spokane, WA</p>
-  </div>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
+  <main id="main" class="main" tabindex="-1">
+    <section class="panel">
+      <h1 class="panel-title">Contact</h1>
+      <div class="panel-body">
+        <ul class="contact-list">
+          <li><a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a></li>
+          <li><a href="{{ .Site.Params.github }}" rel="me noopener">github</a></li>
+          <li><a href="{{ .Site.Params.linkedin }}" rel="me noopener">linkedin</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
 </div>
 {{ end }}

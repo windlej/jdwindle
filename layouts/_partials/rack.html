@@ -1,0 +1,80 @@
+{{- $page := .page -}}
+{{- $showLab := .lab | default false -}}
+{{- $showCables := .cables | default false -}}
+{{- $nav := site.Data.nav -}}
+{{- $lab := site.Data.lab -}}
+
+{{- if not $lab -}}
+  {{- errorf "data/lab.yaml is required" -}}
+{{- else -}}
+  {{- if not $lab.as_of -}}
+    {{- errorf "data/lab.yaml: as_of is required" -}}
+  {{- else -}}
+    {{- $asOf := time.AsTime $lab.as_of -}}
+    {{- $days := int (div (sub now.Unix $asOf.Unix) 86400) -}}
+    {{- if gt $days 90 -}}
+      {{- warnf "data/lab.yaml: status is %d days old (as_of %s)" $days $lab.as_of -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $navTotal := 0 -}}
+{{- range $nav -}}
+  {{- if not (in (slice 1 2) .u) -}}
+    {{- errorf "data/nav.yaml: %q has invalid u value %v" .label .u -}}
+  {{- end -}}
+  {{- $navTotal = add $navTotal (mul .u 48) -}}
+{{- end -}}
+{{- $totalH := $navTotal -}}
+{{- if $showLab -}}
+  {{- $nodeCount := len $lab.nodes -}}
+  {{- $totalH = add $navTotal (add 48 (add (mul $nodeCount 48) 48)) -}}
+{{- end -}}
+
+<nav class="rack" aria-label="Primary">
+  {{- if and $showCables $showLab -}}
+    {{- partial "cables.html" (dict "navTotal" $navTotal "totalH" $totalH "lab" $lab) -}}
+  {{- end -}}
+  <ul class="rack-units">
+    {{- range $nav -}}
+      {{- $current := false -}}
+      {{- if eq .url "/" -}}
+        {{- $current = $page.IsHome -}}
+      {{- else if not .external -}}
+        {{- $section := strings.Trim .url "/" -}}
+        {{- $current = or (eq $page.RelPermalink .url) (eq $page.Section $section) -}}
+      {{- end -}}
+      <li class="rack-unit u{{ .u }}">
+        <a class="face" href="{{ if .external }}{{ .url }}{{ else }}{{ .url | relURL }}{{ end }}"{{ if $current }} aria-current="page"{{ end }}{{ if .external }} rel="me noopener"{{ end }}>
+          <span class="unit-label">{{ .label }}</span>
+          {{- partial "rack-deco.html" . -}}
+          {{- if .external }}<span class="external" aria-hidden="true">↗</span>{{ end -}}
+        </a>
+      </li>
+    {{- end -}}
+    {{- if $showLab -}}
+      <li class="rack-unit u1 vent" aria-hidden="true"><span class="face"></span></li>
+      {{- range $lab.nodes -}}
+        {{- $led := "" -}}
+        {{- if eq .status "online" }}{{ $led = "on" }}{{ else if eq .status "offline" }}{{ $led = "offline" }}{{ end -}}
+        <li class="rack-unit u1 node">
+          <span class="face">
+            <span class="tape">{{ .name }}</span>
+            <span class="led {{ $led }}" aria-hidden="true"></span>
+            <span class="node-status">{{ .status }}</span>
+          </span>
+        </li>
+      {{- end -}}
+      <li class="rack-unit u1 lcd-unit">
+        <span class="face">
+          <span class="led quorum {{ if $lab.quorate }}on{{ end }}" aria-hidden="true"></span>
+          <span class="vh">{{ if $lab.quorate }}quorate{{ else }}no quorum{{ end }}</span>
+          <span class="lcd-lines">
+            <span>{{ if $lab.quorate }}QUORATE{{ else }}NO QUORUM{{ end }} HA:{{ cond $lab.ha "YES" "NONE" }} CEPH:{{ cond $lab.ceph "YES" "NONE" }}</span>
+            <span>SHARED:{{ cond $lab.shared_storage "YES" "NONE" }} AS OF {{ $lab.as_of }}</span>
+          </span>
+        </span>
+      </li>
+    {{- end -}}
+  </ul>
+</nav>

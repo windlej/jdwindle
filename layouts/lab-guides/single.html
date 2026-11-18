@@ -1,30 +1,23 @@
 {{ define "main" }}
-<p class="label" style="margin:0 0 6px"><a href="{{ "lab-guides/" | relURL }}">← lab guides</a> &nbsp;·&nbsp; {{ .Date.Format "2006-01-02" }} &nbsp;·&nbsp; {{ .Params.time | default "" }}</p>
-<h1 style="font-style:italic;margin:0 0 6px;line-height:1.2">{{ .Title }}</h1>
-{{ with .Params.summary }}<p class="small" style="border-left:3px solid #003366;padding-left:10px;margin:0 0 10px">{{ . }}</p>{{ end }}
-<p class="small">
-  {{ with .Params.topics }}topic: {{ delimit . ", " }} &nbsp;·&nbsp;{{ end }}
-  {{ with .Params.tools }}tool: {{ delimit . ", " }} &nbsp;·&nbsp;{{ end }}
-  {{ with .Params.difficulties }}difficulty: {{ delimit . ", " }}{{ end }}
-</p>
-
-<div class="panel">
-  <div class="panel-head"><span>TOPOLOGY</span><span class="label" style="text-transform:none;letter-spacing:0">Fig. — lab diagram</span></div>
-  <div class="panel-body">
-    {{ with .Resources.GetMatch "topology.*" }}
-      <img src="{{ .RelPermalink }}" alt="Topology diagram" style="border:1px solid #C2BEB6;max-width:100%">
-    {{ else }}
-<pre class="ascii" style="margin:0">[ LAB TOPOLOGY — add topology.svg to this bundle ]
-  [ PC1 ]──[ SW1: vlan10 ]──[ R1 ]──[ FW ]── Internet
-              └─ vlan99 MGMT  vlan20 SEC</pre>
-    {{ end }}
-  </div>
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
+  <main id="main" class="main" tabindex="-1">
+    <article class="paper">
+      <div class="paper-prose">
+        <div class="post-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          {{ with .Params.time }}<span class="datum">{{ . }}</span>{{ end }}
+          {{ with .Params.difficulties }}<span class="tag">{{ index . 0 }}</span>{{ end }}
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{ with .Resources.GetMatch "topology.*" }}
+          <figure class="topology">
+            <img src="{{ .RelPermalink }}" alt="{{ $.Params.topology_alt | default "Lab topology diagram" }}"{{ with .Width }} width="{{ . }}"{{ end }}{{ with .Height }} height="{{ . }}"{{ end }} decoding="async">
+          </figure>
+        {{ end }}
+        {{ .Content }}
+      </div>
+    </article>
+  </main>
 </div>
-
-{{ if .TableOfContents }}{{ if gt (len .TableOfContents) 80 }}<div class="toc"><strong class="label">On this page</strong>{{ .TableOfContents }}</div>{{ end }}{{ end }}
-
-<div style="margin-top:14px">{{ .Content }}</div>
-
-<hr>
-<p class="small"><a href="{{ "lab-guides/" | relURL }}">← Back to lab guides</a></p>
 {{ end }}

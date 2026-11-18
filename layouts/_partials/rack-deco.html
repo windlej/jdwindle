@@ -1,0 +1,31 @@
+{{- if eq .deco "switch24" -}}
+<span class="deco ports" aria-hidden="true">
+  {{- range seq 24 -}}<span{{ if in (slice 2 5 8 12 15 19 22) . }} class="lit"{{ end }}></span>{{- end -}}
+</span>
+{{- else if eq .deco "bays4" -}}
+<span class="deco bays" aria-hidden="true">
+  {{- range seq 4 -}}<span class="bay"></span>{{- end -}}
+</span>
+{{- else if eq .deco "patch12" -}}
+<span class="deco rps" aria-hidden="true">
+  {{- range seq 12 -}}<span class="rp"></span>{{- end -}}
+</span>
+{{- else if eq .deco "leds6" -}}
+<span class="deco acts" aria-hidden="true">
+  {{- range seq 6 -}}<span></span>{{- end -}}
+</span>
+{{- else if eq .deco "bays8" -}}
+<span class="deco bays" aria-hidden="true">
+  {{- range seq 8 -}}<span class="bay"></span>{{- end -}}
+</span>
+{{- else if eq .deco "tray" -}}
+<span class="deco" aria-hidden="true"><span class="tray"></span></span>
+{{- else if eq .deco "sfp" -}}
+<span class="deco" aria-hidden="true"><span class="sfp"></span></span>
+{{- else if eq .deco "jacks2" -}}
+<span class="deco jacks" aria-hidden="true">
+  {{- range seq 2 -}}<span class="jack"></span>{{- end -}}
+</span>
+{{- else -}}
+{{- errorf "unknown rack decoration %q" .deco -}}
+{{- end -}}

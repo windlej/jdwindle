@@ -1,0 +1,8 @@
+{{- $lang := .Type | default "text" -}}
+{{- $result := transform.HighlightCodeBlock . -}}
+{{- $wrapped := $result.Wrapped -}}
+{{- if not (strings.Contains $wrapped "tabindex=\"0\"") -}}
+  {{- $wrapped = replaceRE `<pre ` `<pre tabindex="0" ` $wrapped -}}
+{{- end -}}
+{{- $wrapped = replaceRE `<pre ` (printf `<pre role="region" aria-label="Code: %s" ` $lang) $wrapped -}}
+{{- $wrapped | safeHTML -}}

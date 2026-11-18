@@ -1,4 +1,4 @@
 ---
 title: "Contact"
-description: "How to reach me and what I'm learning now."
+description: "How to reach Jeremiah Windle."
 ---

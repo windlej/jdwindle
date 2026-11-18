@@ -1,13 +1,39 @@
 {{ define "main" }}
-<h2 style="font-style:italic;margin:0 0 8px">{{ .Title }}</h2>
-{{ with .Content }}<div>{{ . }}</div>{{ end }}
-{{ range .Pages }}
-  <div class="panel">
-    <div class="panel-head"><span class="label">{{ .Section }}</span><span class="small">{{ .Date.Format "2006-01-02" }}</span></div>
-    <div class="panel-body">
-      <a href="{{ .RelPermalink }}" style="font-size:16px;font-weight:700">{{ .Title }}</a>
-      {{ with .Summary }}<p class="small">{{ . | plainify | truncate 160 }}</p>{{ end }}
-    </div>
-  </div>
-{{ end }}
+{{- $heading := .Title -}}
+{{- if eq .Kind "term" -}}{{- with .Data.Term -}}{{- $heading = . -}}{{- end -}}{{- end -}}
+<div class="layout">
+  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+  <main id="main" class="main" tabindex="-1">
+    <section class="panel">
+      <h1 class="panel-title">{{ $heading }}</h1>
+      <div class="panel-body">
+        {{ if eq .Kind "taxonomy" }}
+          {{ if .Pages }}
+            <ul class="term-list">
+              {{ range .Pages }}
+                <li><a href="{{ .RelPermalink }}">{{ with .Data.Term }}{{ . }}{{ else }}{{ .Title }}{{ end }}</a></li>
+              {{ end }}
+            </ul>
+          {{ else }}
+            <p class="empty">No terms yet.</p>
+          {{ end }}
+        {{ else }}
+          {{ if .Pages }}
+            <div class="feed">
+              {{ range .Pages.ByDate.Reverse }}
+                {{ partial "feed-row.html" (dict
+                  "date" (.Date.Format "2006-01-02")
+                  "title" .Title
+                  "href" .RelPermalink
+                ) }}
+              {{ end }}
+            </div>
+          {{ else }}
+            <p class="empty">No posts yet.</p>
+          {{ end }}
+        {{ end }}
+      </div>
+    </section>
+  </main>
+</div>
 {{ end }}
