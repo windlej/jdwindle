@@ -21,7 +21,7 @@ Separating the network is easy. Keeping it working afterward is where most of th
 
 ## Topology
 
-<pre class="ascii">[PC-10]──[ SW1 ]────[trunk]────[ SW2 ]──[PC-20]
+<pre class="ascii" role="region" tabindex="0" aria-label="Lab topology: PC-10 on SW1, an 802.1Q trunk to SW2, PC-20 on SW2, and router-on-a-stick R1 for VLANs 10, 20, and 99">[PC-10]──[ SW1 ]────[trunk]────[ SW2 ]──[PC-20]
               │                     │
            VLAN 10 (LAB)      VLAN 20 (SEC)
               └────[ R1 ]────┘   (router-on-a-stick)

@@ -2,14 +2,14 @@
 title: "Home Lab: Proxmox Cluster on Lenovo ThinkCentres"
 date: 2026-08-01
 draft: true
-summary: "Three-node Proxmox cluster. EVE-NG, Ceph and HA in the living room. Where the lab guides come from."
-stack: ["proxmox", "eve-ng", "ceph", "ha", "lenovo-thinkcentre"]
+summary: "Three-node Proxmox cluster. EVE-NG and containerlab. Where the lab guides come from."
+stack: ["proxmox", "eve-ng", "containerlab", "lenovo-thinkcentre"]
 repo: "https://github.com/windlej"
 demo: ""
 status: "active"
 ---
 
-Three Lenovo ThinkCentres form a three-node Proxmox VE cluster. EVE-NG Community runs on it with two IOSv switches, three IOSv routers, one pfSense VM and a Linux jump box — everything virtual, the physical networking gear is gone. VLANs 10, 20, 30 and 99 map to LAB, SEC, DATA and MGMT.
+Three Lenovo ThinkCentres form a three-node Proxmox VE cluster. EVE-NG Community runs as VM 110 on pve1 with two IOSv switches, three IOSv routers, one pfSense VM and a Linux jump box. containerlab runs as VM 210 on pve2. VLANs 10, 20, 30 and 99 map to LAB, SEC, DATA and MGMT.
 
 ## What it proves
 

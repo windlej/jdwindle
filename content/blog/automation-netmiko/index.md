@@ -28,7 +28,7 @@ for d in devices:
 - Do not hardcode passwords. Use `getpass` or env vars.
 - Pipe the outputs through `difflib` and you get an audit you can save and share.
 
-Repo: I will publish the cleaned script; it currently lives under the <a href="{{ "projects/net-scripts/" | relURL }}">net-scripts</a> project.
+Repo: I will publish the cleaned script; it currently lives under the <a href="/projects/net-scripts/">net-scripts</a> project.
 
 
 ## Recap
