@@ -1,0 +1,419 @@
+/* Base: room, frame, console, chrome, motion foundations. */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 17px/1.7 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg { max-width: 100%; }
+img { height: auto; }
+figure { margin: 0; }
+
+h1, h2, h3, h4 {
+  margin: 0;
+  color: var(--ink-hi);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -.012em;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+a {
+  color: var(--cyan);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a:hover { color: var(--ink-hi); }
+
+::selection { background: var(--cyan); color: var(--void); }
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px rgba(5, 7, 11, .82);
+}
+
+* {
+  scrollbar-color: var(--edge-hi) var(--ground);
+  scrollbar-width: thin;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--ground); }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--metal-4), var(--metal-2));
+  border: 2px solid var(--ground);
+  border-radius: 8px;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--void);
+  font: 600 13px/1.3 var(--font-ui);
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+.skip:focus { top: 16px; }
+
+/* The room. A cool key light, one warm practical, fine grid, grain. */
+.room {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 58% 46% at 73% -12%, rgba(78, 139, 190, .15), transparent 72%),
+    radial-gradient(ellipse 40% 38% at 4% 106%, rgba(255, 122, 60, .055), transparent 72%),
+    linear-gradient(180deg, #090d13 0, #070a0f 52%, #05070b 100%);
+}
+.room::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(132, 180, 226, .062) .8px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 65% at 58% 18%, #000 0, transparent 76%);
+  mask-image: radial-gradient(ellipse 70% 65% at 58% 18%, #000 0, transparent 76%);
+}
+.room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../img/noise.png") repeat;
+  opacity: .42;
+}
+
+/* Shell */
+.shell {
+  width: min(calc(100% - 28px), var(--shell-w));
+  margin-inline: auto;
+  padding: 16px 0 0;
+}
+
+.rig {
+  display: grid;
+  grid-template-columns: var(--rack-w) minmax(0, 1fr);
+  gap: clamp(20px, 2.6vw, 38px);
+  align-items: start;
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: calc(100vh - 32px);
+}
+
+/* Sticky console strip: wayfinding, lab heartbeat, CRT switch. */
+.console {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 44px;
+  margin: 0 0 18px;
+  padding: 0 14px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .016) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--metal-3), var(--metal-1) 46%, var(--metal-0));
+  border: 1px solid var(--edge);
+  border-top-color: var(--edge-hi);
+  box-shadow: var(--bevel), 0 8px 20px -18px #000;
+  color: var(--muted);
+  font: 500 11px/1 var(--font-ui);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.console::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../img/noise.png") repeat;
+  opacity: .25;
+  pointer-events: none;
+}
+.console-id { color: var(--ink); font-weight: 600; white-space: nowrap; }
+.console-path {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.console-path strong { color: var(--cyan); font-weight: 500; }
+.console-path .slash { color: var(--edge-hi); }
+.console-gap { flex: 1; }
+.console-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.console-item--hide {
+  padding-left: 15px;
+  border-left: 1px solid var(--edge);
+  color: var(--dim);
+}
+
+.scan-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  padding-left: 12px;
+  border-left: 1px solid var(--edge);
+  color: var(--dim);
+  cursor: pointer;
+  user-select: none;
+}
+.scan-switch:hover { color: var(--ink); }
+.switch-track {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 16px;
+  background: #030608;
+  border: 1px solid var(--edge-hi);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, .9);
+}
+.switch-track span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(180deg, #6a7d94, #2b3746);
+  border: 1px solid #7d90a6;
+  transition: transform .2s cubic-bezier(.2, .8, .2, 1), background .2s, box-shadow .2s;
+}
+.switch-text { font: 500 10px/1 var(--font-ui); letter-spacing: .12em; }
+.crt-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+body:has(#crt-toggle:checked) .switch-track span {
+  transform: translateX(14px);
+  background: var(--cyan);
+  border-color: #b9f0ff;
+  box-shadow: 0 0 7px rgba(90, 214, 255, .8);
+}
+body:has(#crt-toggle:checked) .switch-text { color: var(--cyan); }
+body:has(#crt-toggle:focus-visible) .scan-switch {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+/* CRT: scanlines and one slow refresh sweep. Off by CSS fallback if
+   :has() is unsupported; on by default otherwise. */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .35s ease;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 2px, rgba(0, 0, 0, .19) 2px 3px),
+    linear-gradient(180deg, rgba(255, 190, 140, .012), rgba(90, 214, 255, .01));
+}
+.crt::before {
+  content: "";
+  position: absolute;
+  inset: -30% 0 auto;
+  height: 24%;
+  background: linear-gradient(180deg, transparent, rgba(90, 214, 255, .045), transparent);
+  transform: translateY(-40vh);
+  animation: scan-sweep 14s linear infinite;
+}
+body:has(#crt-toggle:checked) .crt { opacity: .55; }
+
+/* Sticky console can collide on mobile; the mobile rack takes over. */
+.deck-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 22px;
+  margin-top: auto;
+  padding: 30px 2px 22px;
+  border-top: 1px solid var(--edge);
+  color: var(--dim);
+  font: 400 11px/1.5 var(--font-micro);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.deck-foot p { display: inline-flex; align-items: center; gap: 8px; }
+.deck-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.deck-foot a:hover { color: var(--cyan); text-decoration: underline; }
+.deck-foot .foot-gap { flex: 1; }
+.deck-foot .barcode {
+  width: 96px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--dim) 0 1px, transparent 1px 3px, var(--dim) 3px 5px, transparent 5px 6px);
+  opacity: .55;
+}
+
+/* Physical keys */
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .014) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, var(--metal-4), var(--metal-2) 55%, var(--metal-1));
+  border: 1px solid var(--edge-hi);
+  border-radius: var(--radius);
+  box-shadow: var(--bevel), 0 2px 0 var(--edge-lo);
+  color: var(--ink);
+  font: 600 11px/1 var(--font-ui);
+  letter-spacing: .11em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform .18s cubic-bezier(.2, .8, .2, 1), color .18s, border-color .18s, box-shadow .18s;
+}
+.key:hover,
+.key:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--cyan);
+  color: var(--ink-hi);
+  box-shadow: var(--bevel-hi), 0 2px 0 var(--edge-lo), 0 0 16px -6px rgba(90, 214, 255, .55);
+}
+.key:active { transform: translateY(0); }
+.key--primary {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .02) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #1d4b5b, #123543 55%, #0c2530);
+  border-color: #3d7f92;
+  color: #dff8ff;
+}
+.key--primary:hover,
+.key--primary:focus-visible {
+  border-color: var(--cyan);
+  color: #fff;
+  box-shadow: var(--bevel-hi), 0 2px 0 var(--edge-lo), 0 0 22px -6px rgba(90, 214, 255, .7);
+}
+.key .key-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 6px var(--cyan);
+}
+.key--ghost { background: transparent; border-color: var(--edge); box-shadow: none; color: var(--muted); }
+.key--ghost:hover { background: var(--metal-1); }
+
+/* Shared motion */
+@keyframes blink { 0%, 86% { opacity: 1; } 92% { opacity: .18; } 100% { opacity: 1; } }
+@keyframes breathe { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes scan-sweep { to { transform: translateY(150vh); } }
+@keyframes packet { to { stroke-dashoffset: -100; } }
+@keyframes boot-in {
+  from { opacity: 0; transform: translateY(10px) scale(.995); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Mechanical page transitions, where supported. */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .18s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .26s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes vt-out { to { opacity: 0; transform: translateX(-10px) scale(.996); } }
+@keyframes vt-in { from { opacity: 0; transform: translateX(14px) scale(.996); } }
+
+@media (max-width: 1180px) {
+  :root { --rack-w: 288px; --u: 50px; }
+}
+
+@media (max-width: 960px) {
+  .shell { width: min(calc(100% - 20px), var(--shell-w)); padding-top: 10px; }
+  .rig { display: block; }
+  .console { position: static; margin-top: 12px; }
+  .console-item--hide { display: none; }
+  .deck { min-height: calc(100vh - 88px); min-height: calc(100dvh - 88px); }
+  .deck-foot { padding-bottom: 16px; }
+}
+
+@media (max-width: 560px) {
+  .console { gap: 10px; padding: 0 10px; font-size: 10px; }
+  .console-path { display: none; }
+  .scan-switch { padding-left: 10px; }
+  .deck-foot .barcode { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .crt::before { display: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --muted: var(--ink);
+    --dim: var(--ink);
+    --edge: var(--edge-hi);
+  }
+  .room::before,
+  .room::after,
+  .crt { display: none; }
+  .console,
+  .key,
+  .deck-foot { border-width: 2px; }
+  a { text-decoration-thickness: 2px; }
+}
+
+@media (forced-colors: active) {
+  .room, .crt { display: none; }
+  .console, .key, .deck-foot { border: 1px solid CanvasText; }
+  .console, .key { background: Canvas; color: CanvasText; }
+  a { color: LinkText; }
+  :focus-visible { outline-color: Highlight; }
+}

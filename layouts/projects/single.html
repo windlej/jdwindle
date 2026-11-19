@@ -1,18 +1,31 @@
 {{ define "main" }}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
-  <main id="main" class="main" tabindex="-1">
-    <article class="paper">
-      <div class="paper-prose">
+<main id="main" class="main" tabindex="-1">
+  <article class="module reader" aria-labelledby="project-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Project bay</span>
+      <span class="module-title">Build / Project</span>
+      <div class="module-tools"><a class="module-link" href="{{ "/projects/" | relURL }}">Bays →</a></div>
+    </div>
+    <div class="module-screen reader-screen">
+      <div class="reader-inner">
         <div class="post-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-          {{ with .Params.repo }}<a href="{{ . }}" rel="noopener">repo</a>{{ end }}
-          {{ with .Params.demo }}<a href="{{ . }}" rel="noopener">demo</a>{{ end }}
+          {{ with .Params.repo }}<span class="sep">/</span><a href="{{ . }}" rel="noopener">repo</a>{{ end }}
+          {{ with .Params.demo }}<span class="sep">/</span><a href="{{ . }}" rel="noopener">demo</a>{{ end }}
         </div>
-        <h1>{{ .Title }}</h1>
-        {{ .Content }}
+        <h1 id="project-title">{{ .Title }}</h1>
+        <div class="prose">{{ .Content }}</div>
+        <div class="doc-actions">
+          <a class="key" href="{{ "/projects/" | relURL }}">← All projects</a>
+        </div>
       </div>
-    </article>
-  </main>
-</div>
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> Bay 01</span>
+      <span class="foot-item">{{ .ReadingTime }} min</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">JW-LAB / PROJECT</span>
+    </div>
+  </article>
+</main>
 {{ end }}

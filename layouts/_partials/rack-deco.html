@@ -1,6 +1,6 @@
 {{- if eq .deco "switch24" -}}
 <span class="deco ports" aria-hidden="true">
-  {{- range seq 24 -}}<span{{ if in (slice 2 5 8 12 15 19 22) . }} class="lit"{{ end }}></span>{{- end -}}
+  {{- range seq 24 -}}<span{{ if in (slice 1 4 7 10 13 18 21 24) . }} class="lit"{{ end }}></span>{{- end -}}
 </span>
 {{- else if eq .deco "bays4" -}}
 <span class="deco bays" aria-hidden="true">

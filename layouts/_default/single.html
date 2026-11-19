@@ -3,19 +3,35 @@
 {{- with .Params.label -}}
   {{- if not (in $allowed .) -}}{{- errorf "invalid post label %q" . -}}{{- end -}}
 {{- end -}}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
-  <main id="main" class="main" tabindex="-1">
-    <article class="paper">
-      <div class="paper-prose">
+<main id="main" class="main" tabindex="-1">
+  <article class="module reader" aria-labelledby="post-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Doc viewer</span>
+      <span class="module-title">Log / {{ with .Params.label }}{{ . }}{{ else }}Blog{{ end }}</span>
+      <div class="module-tools"><a class="module-link" href="{{ "/blog/" | relURL }}">Index →</a></div>
+    </div>
+    <div class="module-screen reader-screen">
+      <div class="reader-inner">
         <div class="post-meta">
           <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="sep">/</span>
+          <span>{{ .ReadingTime }} min</span>
           {{ with .Params.label }}<span class="tag">{{ . }}</span>{{ end }}
+          {{ with .Params.tags }}<span class="datum">{{ delimit . " · " }}</span>{{ end }}
         </div>
-        <h1>{{ .Title }}</h1>
-        {{ .Content }}
+        <h1 id="post-title">{{ .Title }}</h1>
+        <div class="prose">{{ .Content }}</div>
+        <div class="doc-actions">
+          <a class="key" href="{{ "/blog/" | relURL }}">← All entries</a>
+        </div>
       </div>
-    </article>
-  </main>
-</div>
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> Doc 01</span>
+      <span class="foot-item">{{ .WordCount }} words</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">JW-DOC / BLOG</span>
+    </div>
+  </article>
+</main>
 {{ end }}

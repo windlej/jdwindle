@@ -1,30 +1,44 @@
 {{ define "main" }}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
-  <main id="main" class="main" tabindex="-1">
-    <section class="panel">
-      <h1 class="panel-title">Cert roadmap</h1>
-      <div class="panel-body">
-        {{ if site.Data.certs }}
-          <div class="feed">
-            {{ range site.Data.certs }}
-              {{ $class := "tag--planned" }}
-              {{ $label := replace .status "-" " " }}
-              {{ if eq .status "completed" }}{{ $class = "" }}{{ else if eq .status "in-progress" }}{{ $class = "tag--in-progress" }}{{ end }}
-              {{ partial "feed-row.html" (dict
-                "date" .date
-                "label" $label
-                "labelClass" $class
-                "rowClass" "feed-row--cert"
-                "title" .name
-              ) }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <p class="empty">No certs yet.</p>
-        {{ end }}
-      </div>
-    </section>
-  </main>
-</div>
+{{- $completed := 0 -}}
+{{- $progress := 0 -}}
+{{- $planned := 0 -}}
+{{- range site.Data.certs -}}
+  {{- if eq .status "completed" }}{{ $completed = add $completed 1 }}{{ else if eq .status "in-progress" }}{{ $progress = add $progress 1 }}{{ else }}{{ $planned = add $planned 1 }}{{ end -}}
+{{- end -}}
+<main id="main" class="main" tabindex="-1">
+  <section class="module" aria-labelledby="certs-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Cert registry</span>
+      <h1 id="certs-title" class="module-title module-title--page">Cert roadmap</h1>
+      <div class="module-tools"><span class="datum">{{ len site.Data.certs }} records</span></div>
+    </div>
+    <div class="module-screen">
+      {{ if site.Data.certs }}
+        <div class="feed">
+          {{ range site.Data.certs }}
+            {{ $class := "tag--planned" }}
+            {{ $label := replace .status "-" " " }}
+            {{ if eq .status "completed" }}{{ $class = "tag--ok" }}{{ else if eq .status "in-progress" }}{{ $class = "tag--in-progress" }}{{ end }}
+            {{ partial "feed-row.html" (dict
+              "date" .date
+              "label" $label
+              "labelClass" $class
+              "rowClass" "feed-row--cert"
+              "title" .name
+            ) }}
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="empty">No certs yet.</p>
+      {{ end }}
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> {{ $completed }} done</span>
+      <span class="foot-item"><span class="led unknown" aria-hidden="true"></span> {{ $progress }} active</span>
+      <span class="foot-item">{{ $planned }} planned</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">CERT BUS / TRACK</span>
+    </div>
+  </section>
+</main>
 {{ end }}

@@ -1,35 +1,84 @@
 {{ define "main" }}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
-  <main id="main" class="main home-panels col" tabindex="-1">
-    <h1 class="vh">jeremiah windle</h1>
+<main id="main" class="main col home" tabindex="-1">
+  {{ $posts := where site.RegularPages "Section" "blog" }}
+  {{ $projects := where site.RegularPages "Section" "projects" }}
 
-    <section class="panel">
-      <h2 class="panel-title">Writing</h2>
-      <div class="panel-body">
-        {{ $posts := where site.RegularPages "Section" "blog" }}
-        {{ if $posts }}
-          <div class="feed">
-            {{ range first 3 ($posts.ByDate.Reverse) }}
-              {{ partial "feed-row.html" (dict
-                "date" (.Date.Format "2006-01-02")
-                "label" .Params.label
-                "validateLabel" true
-                "title" .Title
-                "href" .RelPermalink
-              ) }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <p class="empty">No posts yet.</p>
-        {{ end }}
+  <section class="module hero" aria-labelledby="hero-name">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Console 01</span>
+      <span class="module-title">JW / Network Operations</span>
+      <div class="module-tools"><span class="datum">Session active</span></div>
+    </div>
+    <div class="module-screen hero-screen">
+      <div class="hero-copy">
+        <h1 id="hero-name" class="hero-name">Jeremiah Windle<span class="hero-cursor" aria-hidden="true"></span></h1>
+        <p class="hero-line">Network engineer. Lab builder. I take the undocumented jobs and leave them documented.</p>
+        <p class="hero-sub">Spokane, WA. A three-node Proxmox cluster, EVE-NG on top, and notes on the parts that fought back.</p>
+        <div class="hero-actions">
+          <a class="key key--primary" href="{{ "/blog/" | relURL }}"><span class="key-led" aria-hidden="true"></span>Read the build log</a>
+          <a class="key" href="{{ "/resume/" | relURL }}">Resume</a>
+        </div>
+        <ul class="spec-strip" aria-label="Quick facts">
+          <li><span>CCNA</span> 200-301</li>
+          <li><span>Lab</span> 3-node PVE</li>
+          <li><span>Base</span> Spokane, WA</li>
+        </ul>
       </div>
-    </section>
+      <div class="hero-visual">
+        {{ partial "lab-schematic.html" (dict "lab" site.Data.lab) }}
+      </div>
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 01</span>
+      <span class="foot-item">Signal OK</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">JW-DISPLAY / 2400</span>
+    </div>
+  </section>
 
-    <section class="panel">
-      <h2 class="panel-title">Projects</h2>
-      <div class="panel-body">
-        {{ $projects := where site.RegularPages "Section" "projects" }}
+  <section class="module" aria-labelledby="writing-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Blade 01</span>
+      <h2 id="writing-title" class="module-title">Writing</h2>
+      <div class="module-tools">
+        <a class="module-link" href="{{ "/blog/" | relURL }}">All entries →</a>
+      </div>
+    </div>
+    <div class="module-screen">
+      {{ if $posts }}
+        <div class="feed">
+          {{ range first 3 ($posts.ByDate.Reverse) }}
+            {{ partial "feed-row.html" (dict
+              "date" (.Date.Format "2006-01-02")
+              "label" .Params.label
+              "validateLabel" true
+              "title" .Title
+              "href" .RelPermalink
+            ) }}
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="empty">No posts yet.</p>
+      {{ end }}
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 02</span>
+      <span class="foot-item">{{ len $posts }} in buffer</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">LOG BUFFER / AUTO</span>
+    </div>
+  </section>
+
+  <div class="home-split">
+    <section class="module" aria-labelledby="projects-title">
+      <div class="module-head">
+        <span class="module-id" aria-hidden="true"><span class="led {{ if $projects }}on{{ else }}unknown{{ end }}" aria-hidden="true"></span> Blade 02</span>
+        <h2 id="projects-title" class="module-title">Projects</h2>
+        <div class="module-tools">
+          <a class="module-link" href="{{ "/projects/" | relURL }}">Bays →</a>
+        </div>
+      </div>
+      <div class="module-screen">
         {{ if $projects }}
           <div class="sleds">
             {{ range first 3 ($projects.ByDate.Reverse) }}
@@ -37,10 +86,58 @@
             {{ end }}
           </div>
         {{ else }}
-          <p class="empty">No projects yet.</p>
+          <div class="blank">
+            <div class="blank-bays" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            <div>
+              <p class="blank-title">Project bays are empty</p>
+              <p>The builds are still on the bench. Repos and notes live on <a href="{{ .Site.Params.github }}" rel="me noopener">GitHub</a>.</p>
+            </div>
+          </div>
         {{ end }}
       </div>
+      <div class="module-foot" aria-hidden="true">
+        <span class="foot-item"><span class="led {{ if $projects }}on{{ else }}unknown{{ end }}" aria-hidden="true"></span> CH 03</span>
+        <span class="foot-item">{{ len $projects }} installed</span>
+        <span class="foot-gap"></span>
+        <span class="foot-brand">BAY BUS / 4</span>
+      </div>
     </section>
-  </main>
-</div>
+
+    <section class="module" aria-labelledby="lab-title">
+      <div class="module-head">
+        <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Telemetry</span>
+        <h2 id="lab-title" class="module-title">The lab</h2>
+      </div>
+      <div class="module-screen">
+        <div class="spec-list">
+          <div class="spec-row">
+            <span class="spec-key">Nodes</span>
+            <span class="spec-val">3 × Lenovo ThinkCentre mini PCs</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Hypervisor</span>
+            <span class="spec-val">Proxmox VE 9.2, nested virtualization on</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Network</span>
+            <span class="spec-val">vmbr1 NAT, per-node 10.10.N.0/24, isolated vmbr2</span>
+          </div>
+          <div class="spec-row">
+            <span class="spec-key">Overlay</span>
+            <span class="spec-val">EVE-NG, containerlab, Tailscale subnet routers</span>
+          </div>
+        </div>
+        {{ with site.GetPage "/blog/proxmox-3-node-cluster" }}
+          <a class="spec-link" href="{{ .RelPermalink }}">Read the cluster build →</a>
+        {{ end }}
+      </div>
+      <div class="module-foot" aria-hidden="true">
+        <span class="foot-item"><span class="led on" aria-hidden="true"></span> Telemetry</span>
+        <span class="foot-item">1 GbE</span>
+        <span class="foot-gap"></span>
+        <span class="foot-brand">LAB BUS / PVE</span>
+      </div>
+    </section>
+  </div>
+</main>
 {{ end }}
