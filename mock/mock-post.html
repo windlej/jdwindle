@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>building a 3-node proxmox ve cluster on mini pcs — mock post</title>
+<meta name="description" content="mock post page: prose on a faceplate at 68ch, code blocks in pale phosphor terminals, a collapsed spine rail.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body data-motion-page="post"
+  data-lights="on" data-terminal-boot="on" data-ghost-enter="on"
+  data-rack-arrival="on" data-view-transition="on" data-terminal-atmosphere="on"
+  data-leds="on" data-hover-physicality="on" data-selection-handles="on"
+  data-icon-frames="on" data-patch-draw="on" data-cable-arrival="on"
+  data-engine-readout-enabled="on" data-gauges="on" data-packets="on"
+  data-wall-pulse-enabled="on" data-residue="on" data-sound="on" data-ghost-enter-enabled="on" data-empty-caret="on">
+<a class="skip" href="#main">skip to content</a>
+
+<div class="wall">
+  <img class="wall-cables" src="img/wall-cables.svg" alt="" aria-hidden="true" width="1600" height="1240">
+
+  <header class="engine engine--post" aria-label="jdwindle dot com">
+      <div>
+        <a class="engine__name" href="/mock-home.html"><span class="light">jd</span><span class="bold">windle</span></a>
+        <p class="engine__sub">network engineer . three-node proxmox lab</p>
+      </div>
+      <div class="engine__right">
+        <span class="engine__meta">
+          <span class="engine__meta--date">2026.11.19</span><span class="sep">.</span>
+          <span>ver [version]</span><span class="sep">.</span>
+          <button class="engine__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="sound off; toggle sound state">
+            sound <span class="off" data-sound-state>off</span><span class="sound-switch" aria-hidden="true"><i></i></span>
+          </button>
+          <span class="engine__readout" data-engine-readout aria-live="polite"></span>
+        </span>
+      </div>
+  </header>
+
+  <div class="reading">
+    <!-- narrow spine: the rack collapsed, real links, no script -->
+    <nav class="spine" aria-label="site">
+      <span class="spine__label">units</span>
+      <a href="/blog/" aria-current="page"><span class="slot-no">01</span><span>writing</span></a>
+      <a href="/lab/"><span class="slot-no">02</span><span>lab</span></a>
+      <a href="/about/"><span class="slot-no">03</span><span>about</span></a>
+      <a href="/contact/"><span class="slot-no">04</span><span>contact</span></a>
+    </nav>
+
+    <!-- one patch cable: from the spine writing unit into the faceplate edge, gutter only -->
+        <svg class="breakout breakout--post" viewBox="0 0 48 120" aria-hidden="true" focusable="false">
+          <path data-breakout-path pathLength="1" d="M2 16 C 28 30, 2 74, 34 106"/>
+      <rect class="plug" x="0" y="10" width="10" height="14" rx="1"/>
+      <rect class="jack" x="30" y="102" width="14" height="14" rx="1"/>
+    </svg>
+
+    <main id="main" class="doc">
+      <article class="plate doc__plate" aria-labelledby="post-title" data-page-key="/blog/proxmox-3-node-cluster/">
+
+        <p class="doc__kicker">
+          ::.2026.10.16
+          <span class="slash"> . </span>
+          writing
+        </p>
+
+        <h1 id="post-title">building a 3-node proxmox ve cluster on mini pcs</h1>
+        <div class="doc__rule" aria-hidden="true"></div>
+
+        <div class="prose">
+
+          <p>My homelab finally stopped being one box. These are the build notes for a 3-node Proxmox VE cluster made of three identical mini PCs, and the interesting part honestly wasn't the clustering, it was the order you do things in: update, rename, then cluster.</p>
+
+          <h2>The hardware</h2>
+
+          <p>Three identical Lenovo ThinkCentre mini PCs, each with an i7-12700T (12 cores, 20 threads), 16 GB of DDR4-3200, a 512 GB NVMe, and one 1GbE NIC (the e1000e driver, if you're old enough to be nostalgic about Intel NIC naming). The 16 GB is 16 because only one of the two SODIMM slots is in use, the ceiling is 64 GB, and the upgrade is planned as budget allows. Until then I live inside the 16.</p>
+
+          <p>Software side it's Proxmox VE 9.2.24 on kernel 7.0.14-26-pve, with VT-x on and nested virtualization enabled on all three nodes, because a lab cluster that can't run labs inside itself felt half-finished. That assumption might age badly, we'll see.</p>
+
+          <p>That's the whole build.</p>
+
+          <h2>The order that mattered</h2>
+
+          <p>Update first, rename hostnames second, cluster third. Before anything else I got all three nodes updated, and mine needed a repo fix along the way (that fix is its own post, it was fiddlier than it had any right to be). Renaming came next, before any node knew about the cluster.</p>
+
+          <p>Because renaming a host after it joins the cluster is like renaming a switch after it's already in your inventory and monitoring: every reference to the old name suddenly points at a ghost, and you get to go chase all of them. Cluster names are the same story, they're also hard to change later, so when <code>pvecm create</code> got to the name I typed <code>lab</code> on purpose instead of shrugging into whatever I'd regret.</p>
+
+          <h2>Renaming</h2>
+
+          <p>One node at a time, the NEW name and IP change per node. Shown for pve1:</p>
+
+          <div class="code">
+            <div class="code__screen">
+              <div class="code__bar"><span>bash</span><span aria-hidden="true">tty2</span></div>
+              <pre tabindex="0" role="region" aria-label="Code: bash"><code><span class="v">NEW</span>=pve1; <span class="v">IP</span>=<span class="s">192.168.4.35</span>
+<span class="v">DOM</span>=$(hostname -d); <span class="v">FQDN</span>=<span class="s">"$NEW${DOM:+.$DOM}"</span>
+<span class="k">hostnamectl</span> set-hostname <span class="s">"$NEW"</span>
+<span class="k">sed</span> -i <span class="s">"/^${IP}[[:space:]]/c\\${IP} ${FQDN} ${NEW}"</span> /etc/hosts
+<span class="k">reboot</span><span class="cursor" aria-hidden="true"></span></code></pre>
+            </div>
+          </div>
+
+          <p>That leaves a clean line per node in <code>/etc/hosts</code>:</p>
+
+          <div class="code">
+            <div class="code__screen">
+              <div class="code__bar"><span>text</span><span aria-hidden="true">tty2</span></div>
+              <pre tabindex="0" role="region" aria-label="Code: text"><code>192.168.4.35 pve1.home.arpa pve1</code></pre>
+            </div>
+          </div>
+
+          <p>After the first reboot the web UI answered under the new name, and the old node's directory was still sitting there under <code>/etc/pve/nodes</code>, so I removed the leftover entry:</p>
+
+          <div class="code">
+            <div class="code__screen">
+              <div class="code__bar"><span>bash</span><span aria-hidden="true">tty2</span></div>
+              <pre tabindex="0" role="region" aria-label="Code: bash"><code><span class="k">rm</span> -r /etc/pve/nodes/a</code></pre>
+            </div>
+          </div>
+
+          <p>The <code>a</code> there is the old short name. The rule I gave myself: only remove it after the web UI works under the new name.</p>
+
+          <h2>Pre-flight checks</h2>
+
+          <p>Before joining anything, on each node that was about to join:</p>
+
+          <div class="code">
+            <div class="code__screen">
+              <div class="code__bar"><span>bash</span><span aria-hidden="true">tty2</span></div>
+              <pre tabindex="0" role="region" aria-label="Code: bash"><code><span class="k">hostname</span> -f
+<span class="k">ls</span> /etc/pve/nodes
+<span class="k">timedatectl</span> | <span class="k">grep</span> -E <span class="s">'synchronized|Time zone'</span>
+<span class="k">ping</span> -c 2 <span class="n">192.168.4.35</span></code></pre>
+            </div>
+          </div>
+
+          <p>Four lines that confirm the boring things: the FQDN resolves the way you think it does, the nodes directory lists exactly one hostname, the clock is actually synchronized (corosync cares about clocks), and the node you're about to join answers when you ping it. Skip them and you might meet those problems later, in a stranger order.</p>
+
+          <h2>Joining</h2>
+
+          <p>One rule worth knowing up front: a node must have no guests to join. Mine were clean installs so that wasn't an issue, but if you're converting a box that already runs VMs, that has to be sorted first.</p>
+
+          <div class="code">
+            <div class="code__screen">
+              <div class="code__bar"><span>bash</span><span aria-hidden="true">tty2</span></div>
+              <pre tabindex="0" role="region" aria-label="Code: bash"><code><span class="c"># pve1</span>
+<span class="k">pvecm</span> create lab --link0 <span class="n">192.168.4.35</span>
+<span class="c"># pve2 (prompts for pve1 root password, confirm fingerprint)</span>
+<span class="k">pvecm</span> add <span class="n">192.168.4.35</span> --link0 <span class="n">192.168.4.37</span>
+<span class="c"># pve3</span>
+<span class="k">pvecm</span> add <span class="n">192.168.4.35</span> --link0 <span class="n">192.168.4.38</span>
+<span class="c"># any node</span>
+<span class="k">pvecm</span> status</code></pre>
+            </div>
+          </div>
+
+          <p><code>pvecm add</code> asks for the first node's root password and makes you confirm the fingerprint, which is friendlier than I expected from a command that's basically four letters. Once all three were in, <code>pvecm status</code> on any node reported Nodes 3, Quorate Yes, with expected votes 3, total votes 3, quorum 2, and all three members listed by IP.</p>
+
+          <p>Quorum 2 out of 3, that reads like a small change window: you want a second opinion before anything moves.</p>
+
+          <h2>No HA, no Ceph, no shared storage</h2>
+
+          <p>Deliberately. The hardware makes this choice for me right now: one NIC per node means corosync and lab traffic share the same link, and HA fencing rebooting a node mid-lab isn't worth it here. Fencing is the ops equivalent of a coworker remote power-cycling the rack you're actively cabling into, technically careful, badly timed for whatever the lab was in the middle of.</p>
+
+          <p>For a lab, mostly-up-and-I-reboot-things-myself beats self-healing-that-reboots-itself-at-the-worst-moment.</p>
+
+          <h2>Roles: undecided on purpose</h2>
+
+          <p>I left the roles unassigned on purpose. Each node just runs whatever I happen to throw at it, and I'd rather let a pattern show up from use than pretend I designed one in advance. (pve1 was first and holds link0, but at this quorum that's just "early to the room," not leadership.)</p>
+
+          <h2>What's next</h2>
+
+          <p>The RAM upgrade, whenever budget allows, and whether one 1GbE link stays comfortable as the lab grows, that's a topic for a future post. Same for whether HA ever earns its way back in.</p>
+
+          <p>For now it's three little boxes and a quorum, and Quorate Yes is a nice thing to see after all that.</p>
+
+          <h2>Recap</h2>
+
+          <ul>
+            <li><strong>Problem:</strong> Stand up a 3-node Proxmox VE cluster on identical mini PCs without breaking management networking.</li>
+            <li><strong>Design:</strong> Update first, rename hostnames second, cluster third; no HA, Ceph, or shared storage yet.</li>
+            <li><strong>Build:</strong> Renamed nodes cleanly, joined them with <code>pvecm</code>, verified 3 nodes quorate.</li>
+            <li><strong>Tradeoffs:</strong> Single 1GbE NIC and 16 GB RAM per node; cluster name is hard to change later.</li>
+            <li><strong>Results:</strong> Three-node quorum, management reachable, nested virt enabled.</li>
+            <li><strong>Reproduce:</strong> Three mini PCs, Proxmox VE 9.2; build notes.</li>
+            <li><strong>Takeaway:</strong> The order of operations mattered more than the commands.</li>
+          </ul>
+
+        </div>
+
+        <!-- end of post: two unit slots, not a footer -->
+        <div class="docend">
+          <a href="/blog/automation-netmiko/"><span aria-hidden="true">←</span> back . netmiko audit</a>
+          <a href="/blog/proxmox-lab-bridges/"><span aria-hidden="true">→</span> next . two bridges</a>
+        </div>
+
+      </article>
+    </main>
+  </div>
+</div>
+
+</body>
+</html>

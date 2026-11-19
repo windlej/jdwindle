@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>jdwindle . [version] — mock home</title>
+<meta name="description" content="mock home page: a rack elevation for jdwindle.com, four nav units, the dated writing log, and the lab terminal.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
+</head>
+<body data-bloom="home" data-motion-page="home"
+  data-lights="on" data-terminal-boot="on" data-ghost-enter="on"
+  data-rack-arrival="on" data-view-transition="on" data-terminal-atmosphere="on"
+  data-leds="on" data-hover-physicality="on" data-selection-handles="on"
+  data-icon-frames="on" data-patch-draw="on" data-cable-arrival="on"
+  data-engine-readout-enabled="on" data-gauges="on" data-packets="on"
+  data-wall-pulse-enabled="on" data-residue="on" data-sound="on" data-ghost-enter-enabled="on" data-empty-caret="on">
+<a class="skip" href="#main">skip to content</a>
+
+<div class="wall">
+  <img class="wall-cables" src="img/wall-cables.svg" alt="" aria-hidden="true" width="1600" height="1240">
+  <svg class="wall-pulse-layer" viewBox="0 0 1600 1240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <circle class="wall-pulse-dot" data-wall-pulse r="5" cx="0" cy="0" fill="#ff5a1f"/>
+  </svg>
+  <div class="rig bloom">
+
+    <div class="rack">
+      <!-- left rail: unit numbers + rotated line you will supply -->
+      <div class="rail" aria-hidden="true">
+        <span class="rail__u">01</span>
+        <span class="rail__u">02</span>
+        <span class="rail__u">03</span>
+        <span class="rail__u">04</span>
+        <span class="rail__text">[rail line]</span>
+      </div>
+
+      <div class="rack__body">
+
+        <!-- the only global header -->
+        <header class="engine" aria-label="jdwindle dot com">
+          <div>
+            <a class="engine__name" href="#main"><span class="light">jd</span><span class="bold">windle</span></a>
+            <p class="engine__sub">network engineer . three-node proxmox lab</p>
+          </div>
+          <div class="engine__right">
+              <span class="engine__meta">
+                <span class="engine__meta--date">2026.11.19</span>
+                <span class="sep">.</span>
+                <span>ver [version]</span>
+                <span class="sep">.</span>
+                <button class="engine__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="sound off; toggle sound state">
+                  sound <span class="off" data-sound-state>off</span>
+                  <span class="sound-switch" aria-hidden="true"><i></i></span>
+                </button>
+                <span class="engine__readout" data-engine-readout aria-live="polite"></span>
+            </span>
+          </div>
+        </header>
+
+        <main id="main">
+
+          <!-- name treatment: cropped letters + photo placeholder -->
+          <div class="section section--flush">
+            <div class="name-block">
+              <div class="name-cropped">
+                <p class="name-cropped__letters" data-text="jd">jd</p>
+                <p class="name-cropped__caption">[jd] . cropped, as asked</p>
+              </div>
+              <div class="wireframe" role="img" aria-label="placeholder for a photo of the real rack">
+                <span class="handle handle--nw"></span>
+                <span class="handle handle--n"></span>
+                <span class="handle handle--ne"></span>
+                <span class="handle handle--e"></span>
+                <span class="handle handle--se"></span>
+                <span class="handle handle--s"></span>
+                <span class="handle handle--sw"></span>
+                <span class="handle handle--w"></span>
+                <span class="wireframe__caret" aria-hidden="true">|</span>
+                <span class="wireframe__caption">rack photo . pending</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- one patch cable per page: leaves unit 01, crosses rail and wall, returns at the lab -->
+          <svg class="breakout breakout--home" viewBox="0 0 120 1000" aria-hidden="true" focusable="false">
+            <path data-breakout-path pathLength="1" d="M112 22 C 86 30, 12 44, 10 128 L 10 870 C 12 944, 74 960, 112 968"/>
+            <rect class="plug" x="106" y="14" width="10" height="16" rx="1"/>
+            <rect class="jack" x="104" y="960" width="14" height="16" rx="1"/>
+            <rect class="plug" x="108" y="962" width="6" height="12" rx="1"/>
+          </svg>
+
+          <!-- 01 nav units -->
+          <section class="section" aria-labelledby="s1">
+            <div class="section__head">
+              <span class="section__num">01</span>
+              <h2 class="section__title" id="s1">rack</h2>
+              <span class="section__caption">four units, top to bottom</span>
+            </div>
+
+            <nav aria-label="site">
+              <ul class="units">
+                <li>
+                  <a class="unit" href="/blog/" aria-current="page">
+                    <span class="unit__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="1" y="4" width="14" height="8" fill="#14181b"/>
+                        <rect x="2" y="5" width="12" height="3" fill="#fbf8e8"/>
+                        <rect x="3" y="9" width="2" height="2" fill="#ff5a1f"/>
+                        <rect x="6" y="9" width="2" height="2" fill="#fbf8e8"/>
+                        <rect x="9" y="9" width="2" height="2" fill="#fbf8e8"/>
+                        <rect x="12" y="9" width="1" height="2" fill="#fbf8e8"/>
+                      </svg>
+                    </span>
+                    <span class="unit__text">
+                      <span class="unit__no">unit 01</span>
+                      <span class="unit__label">writing</span>
+                      <span class="unit__desc">the log, dated</span>
+                    </span>
+                    <span class="unit__led" aria-hidden="true"></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="unit" href="/lab/">
+                    <span class="unit__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="2" y="5" width="12" height="6" fill="#14181b"/>
+                        <rect x="3" y="6" width="10" height="4" fill="#dfe2dc"/>
+                        <rect x="4" y="6" width="3" height="4" fill="#d8f23a"/>
+                        <rect x="8" y="6" width="1" height="4" fill="#14181b"/>
+                        <rect x="10" y="6" width="2" height="4" fill="#868f8a"/>
+                      </svg>
+                    </span>
+                    <span class="unit__text">
+                      <span class="unit__no">unit 02</span>
+                      <span class="unit__label">lab</span>
+                      <span class="unit__desc">pve1 pve2 pve3</span>
+                    </span>
+                    <span class="unit__led" aria-hidden="true"></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="unit" href="/about/">
+                    <span class="unit__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="3" y="2" width="10" height="12" fill="#14181b"/>
+                        <rect x="4" y="3" width="8" height="10" fill="#fbf8e8"/>
+                        <rect x="7" y="4" width="2" height="5" fill="#868f8a"/>
+                        <rect x="7" y="10" width="2" height="1" fill="#1f3bff"/>
+                        <rect x="4" y="4" width="2" height="1" fill="#14181b"/>
+                        <rect x="4" y="6" width="2" height="1" fill="#14181b"/>
+                        <rect x="4" y="8" width="2" height="1" fill="#14181b"/>
+                      </svg>
+                    </span>
+                    <span class="unit__text">
+                      <span class="unit__no">unit 03</span>
+                      <span class="unit__label">about</span>
+                      <span class="unit__desc">who keeps the nodes</span>
+                    </span>
+                    <span class="unit__led" aria-hidden="true"></span>
+                  </a>
+                </li>
+                <li>
+                  <a class="unit" href="/contact/">
+                    <span class="unit__icon" aria-hidden="true">
+                      <svg viewBox="0 0 16 16" shape-rendering="crispEdges">
+                        <rect x="2" y="3" width="12" height="10" fill="#14181b"/>
+                        <rect x="3" y="4" width="10" height="4" fill="#fbf8e8"/>
+                        <rect x="3" y="9" width="4" height="3" fill="#ff5a1f"/>
+                        <rect x="8" y="9" width="5" height="3" fill="#dfe2dc"/>
+                        <rect x="3" y="9" width="1" height="1" fill="#14181b"/>
+                        <rect x="5" y="9" width="1" height="1" fill="#14181b"/>
+                      </svg>
+                    </span>
+                    <span class="unit__text">
+                      <span class="unit__no">unit 04</span>
+                      <span class="unit__label">contact</span>
+                      <span class="unit__desc">three addresses</span>
+                    </span>
+                    <span class="unit__led" aria-hidden="true"></span>
+                  </a>
+                </li>
+              </ul>
+            </nav>
+
+            <!-- empty beveled slots: structure between sections -->
+            <div class="slots" aria-hidden="true">
+              <span class="slot"></span><span class="slot"></span><span class="slot"></span>
+              <span class="slot"></span><span class="slot"></span><span class="slot"></span>
+              <span class="slots__label">unit 05 . spare</span>
+            </div>
+          </section>
+
+          <!-- 02 writing index -->
+          <section class="section" aria-labelledby="s2">
+            <div class="section__head">
+              <span class="section__num">02</span>
+              <h2 class="section__title" id="s2">writing</h2>
+              <span class="section__caption">seven entries . three months</span>
+            </div>
+
+            <div class="log">
+              <div class="months">
+                <details class="month" open>
+                  <summary><span class="plus" aria-hidden="true"></span> november . ( 2026 ) <span class="count">3 entries</span></summary>
+                  <div class="month__list">
+                    <a class="entry" href="/blog/faa-ground-stop-network-flood/">
+                      <span class="entry__prefix">::.2026.11.15</span>
+                      <span class="entry__title">when duct tape frays</span>
+                    </a>
+                    <a class="entry" href="/blog/eve-ng-proxmox-vm/">
+                      <span class="entry__prefix">::.2026.11.10</span>
+                      <span class="entry__title">eve-ng community on proxmox, and every way it fought me</span>
+                    </a>
+                    <a class="entry" href="/blog/proxmox-tailscale-subnet-routers/">
+                      <span class="entry__prefix">::.2026.11.04</span>
+                      <span class="entry__title">reaching the lab from anywhere with no forwarded ports</span>
+                    </a>
+                  </div>
+                </details>
+
+                <details class="month">
+                  <summary><span class="plus" aria-hidden="true"></span> october . ( 2026 ) <span class="count">3 entries</span></summary>
+                  <div class="month__list">
+                    <a class="entry" href="/blog/proxmox-lab-bridges/">
+                      <span class="entry__prefix">::.2026.10.26</span>
+                      <span class="entry__title">two bridges for a proxmox lab: one nat, one isolated</span>
+                    </a>
+                    <a class="entry" href="/blog/proxmox-3-node-cluster/">
+                      <span class="entry__prefix">::.2026.10.16</span>
+                      <span class="entry__title">building a 3-node proxmox ve cluster on mini pcs</span>
+                    </a>
+                    <a class="entry" href="/blog/automation-netmiko/">
+                      <span class="entry__prefix">::.2026.10.08</span>
+                      <span class="entry__title">first useful netmiko script: vlan audit</span>
+                    </a>
+                  </div>
+                </details>
+
+                <details class="month">
+                  <summary><span class="plus" aria-hidden="true"></span> september . ( 2026 ) <span class="count">1 entry</span></summary>
+                  <div class="month__list">
+                    <a class="entry" href="/blog/ansible-network-iac/">
+                      <span class="entry__prefix">::.2026.09.23</span>
+                      <span class="entry__title">ansible for networks: config state you can diff</span>
+                    </a>
+                  </div>
+                </details>
+              </div>
+
+              <div class="log__side">
+                <div class="cal">
+                  <table>
+                    <caption>november . ( 2026 )</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">s</th><th scope="col">m</th><th scope="col">t</th>
+                        <th scope="col">w</th><th scope="col">t</th><th scope="col">f</th><th scope="col">s</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span>1</span></td><td><span>2</span></td><td><span>3</span></td>
+                        <td><a href="/blog/proxmox-tailscale-subnet-routers/">4</a></td><td><span>5</span></td><td><span>6</span></td><td><span>7</span></td>
+                      </tr>
+                      <tr>
+                        <td><span>8</span></td><td><span>9</span></td>
+                        <td><a href="/blog/eve-ng-proxmox-vm/">10</a></td><td><span>11</span></td><td><span>12</span></td><td><span>13</span></td><td><span>14</span></td>
+                      </tr>
+                      <tr>
+                        <td><a href="/blog/faa-ground-stop-network-flood/">15</a></td><td><span>16</span></td><td><span>17</span></td>
+                        <td><span>18</span></td><td><span>19</span></td><td><span>20</span></td><td><span>21</span></td>
+                      </tr>
+                      <tr>
+                        <td><span>22</span></td><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td>
+                        <td><span>26</span></td><td><span>27</span></td><td><span>28</span></td>
+                      </tr>
+                      <tr>
+                        <td><span>29</span></td><td><span>30</span></td>
+                        <td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="jump">
+                  <label class="jump__label" for="jump">jump to ----&gt;</label>
+                  <select id="jump" name="jump">
+                    <option value="">pick one</option>
+                    <option value="/blog/faa-ground-stop-network-flood/">2026.11.15 . when duct tape frays</option>
+                    <option value="/blog/eve-ng-proxmox-vm/">2026.11.10 . eve-ng on proxmox</option>
+                    <option value="/blog/proxmox-tailscale-subnet-routers/">2026.11.04 . tailscale subnet routers</option>
+                    <option value="/blog/proxmox-lab-bridges/">2026.10.26 . two bridges</option>
+                    <option value="/blog/proxmox-3-node-cluster/">2026.10.16 . 3-node cluster</option>
+                    <option value="/blog/automation-netmiko/">2026.10.08 . netmiko vlan audit</option>
+                    <option value="/blog/ansible-network-iac/">2026.09.23 . ansible for networks</option>
+                  </select>
+                  <!-- select navigation needs script; CSP is script-src 'none'.
+                       the plain list below is the working control, always visible. -->
+                  <ul class="jump__list" aria-label="all entries">
+                    <li><a href="/blog/faa-ground-stop-network-flood/">when duct tape frays</a></li>
+                    <li><a href="/blog/eve-ng-proxmox-vm/">eve-ng on proxmox</a></li>
+                    <li><a href="/blog/proxmox-tailscale-subnet-routers/">tailscale subnet routers</a></li>
+                    <li><a href="/blog/proxmox-lab-bridges/">two bridges</a></li>
+                    <li><a href="/blog/proxmox-3-node-cluster/">3-node proxmox cluster</a></li>
+                    <li><a href="/blog/automation-netmiko/">netmiko vlan audit</a></li>
+                    <li><a href="/blog/ansible-network-iac/">ansible for networks</a></li>
+                  </ul>
+                  <noscript><p class="jump__noscript">the select needs script. the list above is the same list.</p></noscript>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 lab: blue-screen terminal -->
+          <section class="section" aria-labelledby="s3">
+            <div class="section__head">
+              <span class="section__num">03</span>
+              <h2 class="section__title" id="s3">lab</h2>
+              <span class="section__caption">three nodes, by hand</span>
+            </div>
+
+            <div class="tty">
+              <div class="tty__screen">
+                <div class="tty__title">
+                  <span>tty1 / pve1</span>
+                  <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <div class="tty__body">
+                  <p class="tty__line" data-boot-line><span class="tty__prompt"><b>jd@pve1</b>:~$</span> pvecm status --brief</p>
+                  <p class="tty__line tty__dim" data-boot-line>name: lab . nodes: 3 . quorate: yes</p>
+                  <p class="tty__line tty__dim" data-boot-line>ha: none . ceph: none . shared: none</p>
+                  <p class="tty__line tty__dim">as of 2026-11-17 . values typed by hand</p>
+
+                  <p class="tty__line tty__prompt tty__sp"><b>jd@pve1</b>:~$ nodes --state</p>
+                  <p class="tty__row tty__row--sel"><span>pve1</span><span>unknown</span></p>
+                  <p class="tty__row"><span>pve2</span><span>unknown</span></p>
+                  <p class="tty__row"><span>pve3</span><span>unknown</span></p>
+
+                  <div class="map" aria-label="lab map">
+                    <svg class="map__svg" viewBox="0 0 420 168" role="img" aria-labelledby="map-title map-desc">
+                      <title id="map-title">lab map: three nodes into a bridge</title>
+                      <desc id="map-desc">pve1, pve2, pve3 each connect to vmbr1. state values are pending.</desc>
+
+                      <!-- nodes -->
+                      <!-- dots are neutral until you supply states -->
+                      <g>
+                        <circle cx="26" cy="30" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="42" y="34" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve1</text>
+                        <text x="42" y="47" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                      </g>
+                      <g>
+                        <circle cx="26" cy="82" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="42" y="86" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve2</text>
+                        <text x="42" y="99" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                      </g>
+                      <g>
+                        <circle cx="26" cy="134" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="42" y="138" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve3</text>
+                        <text x="42" y="151" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                      </g>
+
+                      <!-- wires into the bridge -->
+                      <path d="M34 30 H120 V82" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
+                      <path d="M34 82 H120" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
+                      <path d="M34 134 H120 V82" fill="none" stroke="#bfe9ff" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                      <!-- bridge -->
+                      <rect x="120" y="62" width="76" height="40" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+                      <text x="158" y="79" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ffffff">vmbr1</text>
+                      <text x="158" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#bfe9ff">10.10.n.0/24</text>
+
+                      <!-- out -->
+                      <path d="M196 82 H244" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
+                      <path d="M244 82 V42 H286" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
+                      <path d="M244 82 V122 H286" fill="none" stroke="#bfe9ff" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+                      <rect x="286" y="30" width="96" height="24" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+                      <text x="334" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">edge</text>
+
+                      <rect x="286" y="110" width="96" height="24" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
+                      <text x="334" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">tailnet</text>
+
+                      <circle class="map__packet" data-packet r="3" cx="34" cy="30" fill="#d8f23a" stroke="#14181b" stroke-width="1" aria-hidden="true"/>
+                    </svg>
+
+                    <div class="map__key">
+                      <h3>key :</h3>
+                      <p><span class="keydot keydot--up" aria-hidden="true"></span> up</p>
+                      <p><span class="keydot keydot--degraded" aria-hidden="true"></span> degraded</p>
+                      <p><span class="keydot keydot--migrating" aria-hidden="true"></span> migrating</p>
+                      <p><span class="keydot keydot--dead" aria-hidden="true"></span> dead but not deleted</p>
+                    </div>
+                  </div>
+
+                  <p class="tty__line tty__prompt"><b>jd@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
+                </div>
+                <button class="ghost-enter" type="button" data-ghost-enter hidden>enter</button>
+              </div>
+            </div>
+
+            <p class="section__caption caption-below">node values are pending. nothing here is guessed.</p>
+          </section>
+
+        </main>
+
+        <!-- closing rail: decoration, not a footer -->
+        <div class="endcap" aria-hidden="true">
+          <span>jdw-rack . rev [rev]</span>
+          <span>19 in . 4u occupied</span>
+        </div>
+
+      </div>
+
+      <div class="rail" aria-hidden="true">
+        <span class="rail__u">01</span>
+        <span class="rail__u">02</span>
+        <span class="rail__u">03</span>
+        <span class="rail__u">04</span>
+        <span class="rail__text">[rail line]</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
