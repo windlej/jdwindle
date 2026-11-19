@@ -3,6 +3,7 @@ resources/
 .hugo_build.lock
 .DS_Store
 node_modules/
+.impeccable/
 *.log
 .env
 hugo_stats.json

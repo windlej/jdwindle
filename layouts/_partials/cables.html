@@ -1,20 +1,8 @@
-{{- $navTotal := .navTotal -}}
-{{- $totalH := .totalH -}}
-{{- $nodes := .lab.nodes -}}
-{{- $xs := slice 6 13 20 -}}
-<svg class="cables" viewBox="0 0 340 {{ $totalH }}" width="340" height="{{ $totalH }}" aria-hidden="true" focusable="false">
-  {{- $y := add $navTotal 72 -}}
-  {{- range $i, $node := $nodes -}}
-    {{- $x := index $xs (mod $i 3) -}}
-    {{- $d := printf "M28 24 C%d 24 %d %d 28 %d" $x $x $y $y -}}
-    <path class="cable" d="{{ $d }}"></path>
-  {{- $y = add $y 48 -}}
-  {{- end -}}
-  {{- $y = add $navTotal 72 -}}
-  {{- range $i, $node := $nodes -}}
-    {{- $x := index $xs (mod $i 3) -}}
-    {{- $d := printf "M28 24 C%d 24 %d %d 28 %d" $x $x $y $y -}}
-    <path class="cable-packet cable-packet--{{ add $i 1 }}" d="{{ $d }}" pathLength="100"></path>
-  {{- $y = add $y 48 -}}
-  {{- end -}}
+<svg class="cables" viewBox="0 0 24 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="fiber fiber--1" d="M5 0 C15 8 1 18 7 28 S14 50 5 60 S2 82 8 100" vector-effect="non-scaling-stroke"></path>
+  <path class="fiber fiber--2" d="M12 0 C4 10 18 22 10 34 S5 56 13 68 S17 88 11 100" vector-effect="non-scaling-stroke"></path>
+  <path class="fiber fiber--3" d="M18 0 C10 12 22 24 16 40 S9 60 18 74 S21 92 15 100" vector-effect="non-scaling-stroke"></path>
+  <path class="fiber-packet" d="M5 0 C15 8 1 18 7 28 S14 50 5 60 S2 82 8 100" pathLength="100" vector-effect="non-scaling-stroke"></path>
+  <path class="fiber-packet fiber-packet--2" d="M12 0 C4 10 18 22 10 34 S5 56 13 68 S17 88 11 100" pathLength="100" vector-effect="non-scaling-stroke"></path>
+  <path class="fiber-packet fiber-packet--3" d="M18 0 C10 12 22 24 16 40 S9 60 18 74 S21 92 15 100" pathLength="100" vector-effect="non-scaling-stroke"></path>
 </svg>

@@ -1,1 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 166 166" width="52" height="52" role="img" aria-label="jdwindle orb"><defs><radialGradient id="oc" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fd2ff"/><stop offset=".55" stop-color="#2f7ae5"/><stop offset="1" stop-color="#0b3a85"/></radialGradient></defs><circle cx="75" cy="75" r="62" fill="url(#oc)" stroke="#8fa3c2" stroke-width="3"/><ellipse cx="60" cy="42" rx="32" ry="16" fill="#fff" opacity=".5" transform="rotate(-20 60 42)"/><g shape-rendering="crispEdges"><path fill="#fff" d="M68 58h5v5h-5zM63 63h5v5h-5zM63 68h5v5h-5zM58 73h5v5h-5zM53 78h5v5h-5zM53 83h5v5h-5zM48 88h5v5h-5zM98 58h5v5h-5zM93 63h5v5h-5zM93 68h5v5h-5zM88 73h5v5h-5zM83 78h5v5h-5zM83 83h5v5h-5zM78 88h5v5h-5z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="52" height="52" role="img" aria-label="JW rack faceplate mark">
+  <defs>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#354356"/>
+      <stop offset=".42" stop-color="#1b2430"/>
+      <stop offset="1" stop-color="#0b1017"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#5c7189"/>
+      <stop offset=".5" stop-color="#2a3645"/>
+      <stop offset="1" stop-color="#5c7189"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.5" y="1.5" width="45" height="45" rx="5" fill="url(#plate)" stroke="url(#edge)"/>
+  <rect x="4.5" y="4.5" width="39" height="39" rx="2.5" fill="#06090d" stroke="#0c1219"/>
+  <path d="M6.5 11v26M41.5 11v26" stroke="#3b4b60" stroke-width=".8" stroke-dasharray="1 3" opacity=".8"/>
+  <path d="M13 31h22" stroke="#5ad6ff" stroke-width=".7" opacity=".3"/>
+  <path fill="#5ad6ff" d="M13 14h2v2h-2zM15 14h2v2h-2zM17 14h2v2h-2zM19 14h2v2h-2zM21 14h2v2h-2zM19 16h2v2h-2zM19 18h2v2h-2zM19 20h2v2h-2zM19 22h2v2h-2zM13 24h2v2h-2zM19 24h2v2h-2zM15 26h2v2h-2zM17 26h2v2h-2zM25 14h2v2h-2zM33 14h2v2h-2zM25 16h2v2h-2zM33 16h2v2h-2zM25 18h2v2h-2zM33 18h2v2h-2zM25 20h2v2h-2zM29 20h2v2h-2zM33 20h2v2h-2zM25 22h2v2h-2zM29 22h2v2h-2zM33 22h2v2h-2zM25 24h2v2h-2zM29 24h2v2h-2zM33 24h2v2h-2zM27 26h2v2h-2zM31 26h2v2h-2z"/>
+  <circle cx="14" cy="37.5" r="1.2" fill="#74e6a4"/>
+  <circle cx="20" cy="37.5" r="1.2" fill="#ffb968" opacity=".85"/>
+  <path d="M26 36.5h2M29 36.5h2M32 36.5h2" stroke="#4b5f78" stroke-width="1"/>
+  <circle cx="6" cy="6" r="1.4" fill="#080c11" stroke="#687c93" stroke-width=".6"/>
+  <circle cx="42" cy="6" r="1.4" fill="#080c11" stroke="#687c93" stroke-width=".6"/>
+  <circle cx="6" cy="42" r="1.4" fill="#080c11" stroke="#687c93" stroke-width=".6"/>
+  <circle cx="42" cy="42" r="1.4" fill="#080c11" stroke="#687c93" stroke-width=".6"/>
+</svg>

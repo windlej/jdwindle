@@ -6,12 +6,16 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-<div class="feed-row{{ if not .label }} feed-row--nolabel{{ end }}{{ with .rowClass }} {{ . }}{{ end }}">
+{{- $rowClass := "feed-row" -}}
+{{- if not .label }}{{ $rowClass = printf "%s feed-row--nolabel" $rowClass }}{{ end -}}
+{{- with .rowClass }}{{ $rowClass = printf "%s %s" $rowClass . }}{{ end -}}
+{{- if .href -}}
+<a class="{{ $rowClass }}" href="{{ .href }}">
+{{- else -}}
+<div class="{{ $rowClass }}">
+{{- end -}}
   <span class="feed-date">{{ .date }}</span>
   {{- with .label }}<span class="feed-label"><span class="tag {{ $.labelClass }}">{{ . }}</span></span>{{ end -}}
-  {{- if .href -}}
-    <a class="feed-title" href="{{ .href }}">{{ .title }}</a>
-  {{- else -}}
-    <span class="feed-title">{{ .title }}</span>
-  {{- end -}}
-</div>
+  <span class="feed-title">{{ .title }}</span>
+  {{- if .href }}<span class="feed-arrow" aria-hidden="true">→</span>{{ end -}}
+{{- if .href }}</a>{{- else }}</div>{{- end -}}

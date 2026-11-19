@@ -3,9 +3,19 @@
 <head>{{ partial "head.html" . }}</head>
 <body>
   {{ partial "skip-link.html" . }}
-  <div class="page">
+  <input class="crt-input" type="checkbox" id="crt-toggle" checked>
+  <div class="room" aria-hidden="true"></div>
+  <div class="shell">
     {{ partial "header.html" . }}
-    {{ block "main" . }}{{ end }}
+    <div class="rig">
+      {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
+      <div class="deck">
+        {{ partial "console.html" . }}
+        {{ block "main" . }}{{ end }}
+        {{ partial "footer.html" . }}
+      </div>
+    </div>
   </div>
+  <div class="crt" aria-hidden="true"></div>
 </body>
 </html>

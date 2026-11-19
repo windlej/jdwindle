@@ -1,15 +1,22 @@
 {{ define "main" }}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" false "cables" false) }}
-  <main id="main" class="main" tabindex="-1">
-    <article class="paper">
-      <div class="paper-prose">
-        <h1 class="vh">Resume</h1>
-
+<main id="main" class="main" tabindex="-1">
+  <article class="module reader" aria-labelledby="resume-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Personnel file</span>
+      <h1 id="resume-title" class="module-title module-title--page">Resume</h1>
+      <div class="module-tools"><a class="module-link" href="{{ "downloads/resume.pdf" | relURL }}">PDF ↓</a></div>
+    </div>
+    <div class="module-screen reader-screen">
+      <div class="reader-inner">
         <div class="resume-head">
           <p class="resume-name">Jeremiah Windle</p>
           <p class="resume-title">Network Engineer · CCNA</p>
-          <p class="resume-contact">Spokane, WA · <a href="https://linkedin.com/in/jeremiah-windle" rel="me noopener">linkedin.com/in/jeremiah-windle</a> · <a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a> · <a href="{{ .Site.Params.github }}" rel="me noopener">github.com/windlej</a></p>
+          <p class="resume-contact">
+            <span>Spokane, WA</span>
+            <a href="https://linkedin.com/in/jeremiah-windle" rel="me noopener">linkedin</a>
+            <a href="mailto:{{ .Site.Params.email }}">{{ replace .Site.Params.email "@" " [at] " }}</a>
+            <a href="{{ .Site.Params.github }}" rel="me noopener">github</a>
+          </p>
           <p class="resume-pdf"><a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a></p>
         </div>
 
@@ -93,8 +100,19 @@ CERTS
 MS-900, SC-900, CompTIA A+, CCNA 200-301, CompTIA Security+
 See cert roadmap page for planned sequence.</pre>
         </details>
+
+        <div class="doc-actions">
+          <a class="key" href="{{ "downloads/resume.pdf" | relURL }}">Download PDF ↓</a>
+          <a class="key key--ghost" href="{{ "/contact/" | relURL }}">Contact</a>
+        </div>
       </div>
-    </article>
-  </main>
-</div>
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> File 01</span>
+      <span class="foot-item">Updated {{ .Lastmod.Format "2006-01-02" }}</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">JW-CV / REV 04</span>
+    </div>
+  </article>
+</main>
 {{ end }}

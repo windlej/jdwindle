@@ -1,27 +1,36 @@
 {{ define "main" }}
-<div class="layout">
-  {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
-  <main id="main" class="main" tabindex="-1">
-    <section class="panel">
-      <h1 class="panel-title">Blog</h1>
-      <div class="panel-body">
-        {{ if .Pages }}
-          <div class="feed">
-            {{ range .Pages.ByDate.Reverse }}
-              {{ partial "feed-row.html" (dict
-                "date" (.Date.Format "2006-01-02")
-                "label" .Params.label
-                "validateLabel" true
-                "title" .Title
-                "href" .RelPermalink
-              ) }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <p class="empty">No posts yet.</p>
-        {{ end }}
+<main id="main" class="main" tabindex="-1">
+  <section class="module" aria-labelledby="blog-title">
+    <div class="module-head">
+      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Log buffer</span>
+      <h1 id="blog-title" class="module-title module-title--page">Blog</h1>
+      <div class="module-tools">
+        {{ with .OutputFormats.Get "rss" }}<a class="module-link" href="{{ .RelPermalink }}">RSS →</a>{{ end }}
       </div>
-    </section>
-  </main>
-</div>
+    </div>
+    <div class="module-screen">
+      {{ if .Pages }}
+        <div class="feed">
+          {{ range .Pages.ByDate.Reverse }}
+            {{ partial "feed-row.html" (dict
+              "date" (.Date.Format "2006-01-02")
+              "label" .Params.label
+              "validateLabel" true
+              "title" .Title
+              "href" .RelPermalink
+            ) }}
+          {{ end }}
+        </div>
+      {{ else }}
+        <p class="empty">No posts yet.</p>
+      {{ end }}
+    </div>
+    <div class="module-foot" aria-hidden="true">
+      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 02</span>
+      <span class="foot-item">{{ len .Pages }} entries</span>
+      <span class="foot-gap"></span>
+      <span class="foot-brand">LOG BUFFER / AUTO</span>
+    </div>
+  </section>
+</main>
 {{ end }}

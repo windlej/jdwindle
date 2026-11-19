@@ -1,54 +1,58 @@
-/* Design tokens. Text/background pairs are checked against WCAG 2.2 AA. */
+/* Design tokens: 19" rack metal, NOC lighting, late-night lab. */
 :root {
   color-scheme: dark;
 
-  /* ground and structure */
-  --ground: #0a0e14;
-  --dot: #161e2c;
-  --panel-top: #1e2736;
-  --panel-mid: #131923;
-  --panel-bot: #10151e;
-  --edge: #2c3a4f;
-  --edge-top: #4a5d7c;
-  --plate-top: #2a313d;
-  --plate-mid: #161b24;
-  --plate-bot: #10141b;
-  --ear-a: #56627a;
-  --ear-b: #2a3240;
+  /* Room and metal */
+  --void: #05070b;
+  --ground: #080b10;
+  --rack-void: #05080c;
+  --metal-0: #0b0f15;
+  --metal-1: #11171f;
+  --metal-2: #171f29;
+  --metal-3: #202a36;
+  --metal-4: #2a3645;
+  --edge: #2b3746;
+  --edge-hi: #4b5f78;
+  --edge-lo: #06090d;
 
-  /* type and state */
-  --ink: #e8eef9;
-  --muted: #9fb0cc;
-  --link: #38d6ff;
-  --accent: #ff6b1a;
-  --ok: #b8ff3b;
-  --screen: #05080d;
-  --screen-ink: #9cff9c;
+  /* Ink */
+  --ink: #dce5f2;
+  --ink-hi: #f3f7ff;
+  --muted: #a2b1c4;
+  --dim: #8999ae;
 
-  /* label-maker tape */
-  --tape: #f3f1ec;
-  --tape-ink: #14181f;
+  /* Status */
+  --cyan: #5ad6ff;
+  --blue: #6f9dff;
+  --green: #74e6a4;
+  --amber: #ffb968;
+  --orange: #ff8a52;
+  --red: #ff756d;
 
-  /* reading sheet */
-  --paper: #f3f1ec;
-  --paper-ink: #14181f;
-  --paper-link: #0b5cad;
-  --paper-muted: #5b5f66;
-  --paper-rule: #d8d3c8;
-  --paper-code: #eae6dd;
+  /* Screens */
+  --screen: #04070a;
+  --screen-2: #070b10;
+  --screen-ink: #d6e2f1;
+  --screen-line: #16212d;
+  --crt: rgba(90, 214, 255, .05);
 
-  /* rack LCD */
-  --lcd: #0c1a0c;
-  --lcd-ink: #9cff9c;
+  /* Type */
+  --font-ui: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Exo 2", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-micro: "Share Tech Mono", "IBM Plex Mono", ui-monospace, monospace;
 
-  /* type */
-  --font-ui: Tahoma, Verdana, Arial, sans-serif;
-  --font-read: Charter, "Bitstream Charter", Georgia, serif;
-  --font-data: "Courier New", Courier, monospace;
-
-  /* geometry */
-  --u: 48px;
-  --rack-width: 340px;
-  --cable-gutter: 28px;
+  /* Geometry */
+  --u: 52px;
+  --rack-w: 314px;
+  --shell-w: 1560px;
   --measure: 70ch;
+  --radius: 2px;
+
+  /* Elevation */
+  --lift: 0 18px 36px -22px rgba(0, 0, 0, .92), 0 1px 0 rgba(255, 255, 255, .04);
+  --lift-deep: 0 38px 80px -34px rgba(0, 0, 0, .96), 0 2px 0 rgba(255, 255, 255, .03);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 -1px 0 rgba(0, 0, 0, .72);
+  --bevel-hi: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .8);
+  --focus: 0 0 0 2px var(--void), 0 0 0 4px var(--cyan);
 }
