@@ -8,13 +8,11 @@ the visual system and `PRODUCT.md` for the site's constraints and audience.
 
 ## Status
 
-- `main` still has the previous light design.
-- `redesign/rack` has the rack + NOC redesign: cabinet navigation, dark
-  monitor-bezel content, self-hosted type, and CSS-only motion. It builds
-  cleanly with Hugo 0.147.7, but it is not merged into `main`. Commit and push
-  the working tree before opening the PR.
-- Cloudflare Pages builds branch previews automatically. Open a PR from
-  `redesign/rack` when the design is ready.
+- `main` has the rack + NOC redesign: cabinet navigation, dark monitor-bezel
+  content, self-hosted type, and CSS-only motion. It was merged from
+  `redesign/rack` and builds cleanly with Hugo 0.147.7.
+- Cloudflare Pages builds `main` on push. Branch previews are available for
+  pull requests.
 - The site is currently empty in `lab-guides/` and `projects/` because every
   item in those sections is a draft.
 
