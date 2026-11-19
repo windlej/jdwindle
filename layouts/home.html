@@ -1,143 +1,64 @@
 {{ define "main" }}
-<main id="main" class="main col home" tabindex="-1">
-  {{ $posts := where site.RegularPages "Section" "blog" }}
-  {{ $projects := where site.RegularPages "Section" "projects" }}
-
-  <section class="module hero" aria-labelledby="hero-name">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Console 01</span>
-      <span class="module-title">JW / Network Operations</span>
-      <div class="module-tools"><span class="datum">Session active</span></div>
-    </div>
-    <div class="module-screen hero-screen">
-      <div class="hero-copy">
-        <h1 id="hero-name" class="hero-name">Jeremiah Windle<span class="hero-cursor" aria-hidden="true"></span></h1>
-        <p class="hero-line">Network engineer. Lab builder. I take the undocumented jobs and leave them documented.</p>
-        <p class="hero-sub">Spokane, WA. A three-node Proxmox cluster, EVE-NG on top, and notes on the parts that fought back.</p>
-        <div class="hero-actions">
-          <a class="key key--primary" href="{{ "/blog/" | relURL }}"><span class="key-led" aria-hidden="true"></span>Read the build log</a>
-          <a class="key" href="{{ "/resume/" | relURL }}">Resume</a>
-        </div>
-        <ul class="spec-strip" aria-label="Quick facts">
-          <li><span>CCNA</span> 200-301</li>
-          <li><span>Lab</span> 3-node PVE</li>
-          <li><span>Base</span> Spokane, WA</li>
-        </ul>
+<main id="main" class="home" tabindex="-1">
+  <div class="section section--flush">
+    <div class="name-block">
+      <div class="name-cropped" role="img" aria-label="the letters jd, cropped and printed in halftone">
+        <svg class="name-cropped__graphic" viewBox="0 0 520 280" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <defs>
+            <pattern id="jd-halftone" width="5" height="5" patternUnits="userSpaceOnUse">
+              <circle cx="1" cy="1" r="1.05" fill="#fbf8e8"></circle>
+            </pattern>
+            <mask id="jd-letter-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="280">
+              <text x="-10" y="310" font-family="Spectral, Georgia, serif" font-size="300" font-weight="800" letter-spacing="-16" fill="white">jd</text>
+            </mask>
+          </defs>
+          <text x="-10" y="310" font-family="Spectral, Georgia, serif" font-size="300" font-weight="800" letter-spacing="-16" fill="#14181b">jd</text>
+          <rect x="0" y="0" width="520" height="280" fill="url(#jd-halftone)" mask="url(#jd-letter-mask)"></rect>
+        </svg>
+        <p class="name-cropped__caption">letters run out of room</p>
       </div>
-      <div class="hero-visual">
-        {{ partial "lab-schematic.html" (dict "lab" site.Data.lab) }}
+      <div class="wireframe" role="img" aria-label="empty frame for a photograph of the rack">
+        <span class="handle handle--nw"></span><span class="handle handle--n"></span>
+        <span class="handle handle--ne"></span><span class="handle handle--e"></span>
+        <span class="handle handle--se"></span><span class="handle handle--s"></span>
+        <span class="handle handle--sw"></span><span class="handle handle--w"></span>
+        <span class="wireframe__caret" aria-hidden="true">|</span>
+        <span class="wireframe__caption">rack photo . pending</span>
       </div>
     </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 01</span>
-      <span class="foot-item">Signal OK</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">JW-DISPLAY / 2400</span>
-    </div>
-  </section>
-
-  <section class="module" aria-labelledby="writing-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Blade 01</span>
-      <h2 id="writing-title" class="module-title">Writing</h2>
-      <div class="module-tools">
-        <a class="module-link" href="{{ "/blog/" | relURL }}">All entries →</a>
-      </div>
-    </div>
-    <div class="module-screen">
-      {{ if $posts }}
-        <div class="feed">
-          {{ range first 3 ($posts.ByDate.Reverse) }}
-            {{ partial "feed-row.html" (dict
-              "date" (.Date.Format "2006-01-02")
-              "label" .Params.label
-              "validateLabel" true
-              "title" .Title
-              "href" .RelPermalink
-            ) }}
-          {{ end }}
-        </div>
-      {{ else }}
-        <p class="empty">No posts yet.</p>
-      {{ end }}
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 02</span>
-      <span class="foot-item">{{ len $posts }} in buffer</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">LOG BUFFER / AUTO</span>
-    </div>
-  </section>
-
-  <div class="home-split">
-    <section class="module" aria-labelledby="projects-title">
-      <div class="module-head">
-        <span class="module-id" aria-hidden="true"><span class="led {{ if $projects }}on{{ else }}unknown{{ end }}" aria-hidden="true"></span> Blade 02</span>
-        <h2 id="projects-title" class="module-title">Projects</h2>
-        <div class="module-tools">
-          <a class="module-link" href="{{ "/projects/" | relURL }}">Bays →</a>
-        </div>
-      </div>
-      <div class="module-screen">
-        {{ if $projects }}
-          <div class="sleds">
-            {{ range first 3 ($projects.ByDate.Reverse) }}
-              <a class="sled" href="{{ .RelPermalink }}">{{ .Params.short | default .Title }}</a>
-            {{ end }}
-          </div>
-        {{ else }}
-          <div class="blank">
-            <div class="blank-bays" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-            <div>
-              <p class="blank-title">Project bays are empty</p>
-              <p>The builds are still on the bench. Repos and notes live on <a href="{{ .Site.Params.github }}" rel="me noopener">GitHub</a>.</p>
-            </div>
-          </div>
-        {{ end }}
-      </div>
-      <div class="module-foot" aria-hidden="true">
-        <span class="foot-item"><span class="led {{ if $projects }}on{{ else }}unknown{{ end }}" aria-hidden="true"></span> CH 03</span>
-        <span class="foot-item">{{ len $projects }} installed</span>
-        <span class="foot-gap"></span>
-        <span class="foot-brand">BAY BUS / 4</span>
-      </div>
-    </section>
-
-    <section class="module" aria-labelledby="lab-title">
-      <div class="module-head">
-        <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Telemetry</span>
-        <h2 id="lab-title" class="module-title">The lab</h2>
-      </div>
-      <div class="module-screen">
-        <div class="spec-list">
-          <div class="spec-row">
-            <span class="spec-key">Nodes</span>
-            <span class="spec-val">3 × Lenovo ThinkCentre mini PCs</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">Hypervisor</span>
-            <span class="spec-val">Proxmox VE 9.2, nested virtualization on</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">Network</span>
-            <span class="spec-val">vmbr1 NAT, per-node 10.10.N.0/24, isolated vmbr2</span>
-          </div>
-          <div class="spec-row">
-            <span class="spec-key">Overlay</span>
-            <span class="spec-val">EVE-NG, containerlab, Tailscale subnet routers</span>
-          </div>
-        </div>
-        {{ with site.GetPage "/blog/proxmox-3-node-cluster" }}
-          <a class="spec-link" href="{{ .RelPermalink }}">Read the cluster build →</a>
-        {{ end }}
-      </div>
-      <div class="module-foot" aria-hidden="true">
-        <span class="foot-item"><span class="led on" aria-hidden="true"></span> Telemetry</span>
-        <span class="foot-item">1 GbE</span>
-        <span class="foot-gap"></span>
-        <span class="foot-brand">LAB BUS / PVE</span>
-      </div>
-    </section>
   </div>
+
+  <svg class="breakout breakout--home" viewBox="0 0 120 1000" aria-hidden="true" focusable="false">
+    <path data-breakout-path pathLength="1" d="M112 22 C 86 30, 12 44, 10 128 L 10 870 C 12 944, 74 960, 112 968"></path>
+    <rect class="plug" x="106" y="14" width="10" height="16" rx="1"></rect>
+    <rect class="jack" x="104" y="960" width="14" height="16" rx="1"></rect>
+    <rect class="plug" x="108" y="962" width="6" height="12" rx="1"></rect>
+  </svg>
+
+  <section class="section" aria-labelledby="rack-title">
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <h1 class="section__title" id="rack-title">rack</h1>
+      <span class="section__caption">four units, top to bottom</span>
+    </div>
+    {{ partial "nav-units.html" . }}
+    <div class="slots" aria-hidden="true">
+      <span class="slot"></span><span class="slot"></span><span class="slot"></span>
+      <span class="slot"></span><span class="slot"></span><span class="slot"></span>
+      <span class="slots__label">unit 05 . spare</span>
+    </div>
+  </section>
+
+  {{ partial "writing-index.html" (dict "number" "02") }}
+
+  <section class="section" aria-labelledby="lab-title">
+    <div class="section__head">
+      <span class="section__num">03</span>
+      <h2 class="section__title" id="lab-title">lab</h2>
+      <span class="section__caption">three nodes, by hand</span>
+    </div>
+    {{ partial "lab-terminal.html" (dict "id" "home-lab" "home" true) }}
+    <p class="section__caption caption-below"><a href="{{ "/lab/" | relURL }}">lab details</a> . statuses are read from data/lab.yaml</p>
+  </section>
 </main>
 {{ end }}

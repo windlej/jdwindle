@@ -1,48 +1,23 @@
 {{ define "main" }}
 {{- $heading := .Title -}}
 {{- if eq .Kind "term" -}}{{- with .Data.Term -}}{{- $heading = . -}}{{- end -}}{{- end -}}
-<main id="main" class="main" tabindex="-1">
-  <section class="module" aria-labelledby="list-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Index</span>
-      <h1 id="list-title" class="module-title module-title--page">{{ $heading }}</h1>
-      <div class="module-tools">
-        {{ with .OutputFormats.Get "rss" }}<a class="module-link" href="{{ .RelPermalink }}">RSS →</a>{{ end }}
+<main id="main" class="doc" tabindex="-1">
+  <section class="plate doc__plate" aria-labelledby="list-title">
+    <div class="section__head">
+      <span class="section__num">01</span>
+      <h1 class="section__title" id="list-title">{{ $heading }}</h1>
+    </div>
+    {{ if .Pages }}
+      <ul class="term-list">
+        {{ range .Pages.ByDate.Reverse }}
+          <li><a class="entry" href="{{ .RelPermalink }}"><span class="entry__dash" aria-hidden="true">- </span>{{ .Title }}</a></li>
+        {{ end }}
+      </ul>
+    {{ else }}
+      <div class="tty tty--empty" data-terminal-id="empty-index">
+        <div class="tty__screen"><div class="tty__title"><span>tty1 / index</span></div><div class="tty__body"><p class="tty__line">no entries in this index</p></div></div>
       </div>
-    </div>
-    <div class="module-screen">
-      {{ if eq .Kind "taxonomy" }}
-        {{ if .Pages }}
-          <ul class="term-list">
-            {{ range .Pages }}
-              <li><a href="{{ .RelPermalink }}">{{ with .Data.Term }}{{ . }}{{ else }}{{ .Title }}{{ end }}</a></li>
-            {{ end }}
-          </ul>
-        {{ else }}
-          <p class="empty">No terms yet.</p>
-        {{ end }}
-      {{ else }}
-        {{ if .Pages }}
-          <div class="feed">
-            {{ range .Pages.ByDate.Reverse }}
-              {{ partial "feed-row.html" (dict
-                "date" (.Date.Format "2006-01-02")
-                "title" .Title
-                "href" .RelPermalink
-              ) }}
-            {{ end }}
-          </div>
-        {{ else }}
-          <p class="empty">No posts yet.</p>
-        {{ end }}
-      {{ end }}
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> Index</span>
-      <span class="foot-item">{{ len .Pages }} records</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">JW-IDX / AUTO</span>
-    </div>
+    {{ end }}
   </section>
 </main>
 {{ end }}

@@ -1,21 +1,45 @@
 <!doctype html>
 <html lang="en">
 <head>{{ partial "head.html" . }}</head>
-<body>
+{{- $motionPage := "page" -}}
+{{- if .IsHome -}}{{- $motionPage = "home" -}}{{- else if eq .Section "blog" -}}{{- $motionPage = "post" -}}{{- end -}}
+<body data-motion-page="{{ $motionPage }}"{{ if .IsHome }} data-bloom="home"{{ end }}
+  data-lights="on" data-terminal-boot="on" data-ghost-enter-enabled="on"
+  data-rack-arrival="on" data-view-transition="on" data-terminal-atmosphere="on"
+  data-leds="on" data-hover-physicality="on" data-selection-handles="on"
+  data-icon-frames="on" data-patch-draw="on" data-cable-arrival="on"
+  data-engine-readout-enabled="on" data-gauges="on" data-packets="on"
+  data-wall-pulse-enabled="on" data-residue="on" data-sound="on" data-empty-caret="on">
   {{ partial "skip-link.html" . }}
-  <input class="crt-input" type="checkbox" id="crt-toggle" checked>
-  <div class="room" aria-hidden="true"></div>
-  <div class="shell">
-    {{ partial "header.html" . }}
-    <div class="rig">
-      {{ partial "rack.html" (dict "page" . "lab" true "cables" true) }}
-      <div class="deck">
-        {{ partial "console.html" . }}
-        {{ block "main" . }}{{ end }}
-        {{ partial "footer.html" . }}
+  <div class="wall">
+    <img class="wall-cables" src="{{ "img/wall-cables.svg" | relURL }}" alt="" aria-hidden="true" width="1600" height="1240">
+    {{ if .IsHome }}
+      <svg class="wall-pulse-layer" viewBox="0 0 1600 1240" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <circle class="wall-pulse-dot" data-wall-pulse r="5" cx="0" cy="0" fill="#ff5a1f"></circle>
+      </svg>
+      <div class="rig bloom">
+        <div class="rack">
+          {{ partial "rails.html" }}
+          <div class="rack__body">
+            {{ partial "engine.html" . }}
+            {{ block "main" . }}{{ end }}
+            <div class="endcap" aria-hidden="true">
+              <span>jdw-rack . 19 in</span>
+              <span>four units . one cluster</span>
+            </div>
+          </div>
+          {{ partial "rails.html" }}
+        </div>
       </div>
-    </div>
+    {{ else }}
+      {{ partial "engine.html" . }}
+      <div class="reading">
+        {{ partial "spine.html" . }}
+        {{ partial "breakout.html" (dict "page" . "kind" "post") }}
+        {{ block "main" . }}{{ end }}
+      </div>
+    {{ end }}
   </div>
-  <div class="crt" aria-hidden="true"></div>
+  <script src="{{ "js/motion.js" | relURL }}" defer></script>
 </body>
 </html>

@@ -1,4 +1,6 @@
 ---
-title: "Blog"
-description: "Writing on networking, automation, security, cloud, and transition reflections."
+title: "Writing"
+description: "Dated notes on network work, automation, and the three-node lab."
+aliases:
+  - "/lab-guides/"
 ---

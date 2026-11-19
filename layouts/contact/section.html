@@ -1,42 +1,18 @@
 {{ define "main" }}
-<main id="main" class="main" tabindex="-1">
-  <section class="module" aria-labelledby="contact-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Patch panel</span>
-      <h1 id="contact-title" class="module-title module-title--page">Contact</h1>
-      <div class="module-tools"><span class="datum">3 ports</span></div>
+<main id="main" class="doc" tabindex="-1">
+  <section class="plate doc__plate" aria-labelledby="contact-title">
+    <div class="section__head">
+      <span class="section__num">04</span>
+      <h1 class="section__title" id="contact-title">contact</h1>
+      <span class="section__caption">three addresses</span>
     </div>
-    <div class="module-screen">
-      <div class="port-list">
-        <a class="port" href="mailto:{{ .Site.Params.email }}">
-          <span class="port-id">ETH0</span>
-          <span class="led on" aria-hidden="true"></span>
-          <span class="port-name">Email</span>
-          <span class="port-value">{{ replace .Site.Params.email "@" " [at] " }}</span>
-          <span class="port-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="port" href="{{ .Site.Params.github }}" rel="me noopener">
-          <span class="port-id">ETH1</span>
-          <span class="led on" aria-hidden="true"></span>
-          <span class="port-name">GitHub</span>
-          <span class="port-value">github.com/windlej</span>
-          <span class="port-arrow" aria-hidden="true">→</span>
-        </a>
-        <a class="port" href="{{ .Site.Params.linkedin }}" rel="me noopener">
-          <span class="port-id">ETH2</span>
-          <span class="led on" aria-hidden="true"></span>
-          <span class="port-name">LinkedIn</span>
-          <span class="port-value">linkedin.com/in/jeremiah-windle</span>
-          <span class="port-arrow" aria-hidden="true">→</span>
-        </a>
-      </div>
-      <p class="port-note">No forms. A mail client is the correct interface.</p>
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> Link up</span>
-      <span class="foot-item">Spokane, WA</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">PATCH / 3P</span>
+    <div class="prose contact-list">
+      <ul>
+        <li><a href="mailto:{{ site.Params.email }}">email . {{ site.Params.email }}</a></li>
+        <li><a href="{{ site.Params.github }}" rel="me noopener">github . github.com/windlej</a></li>
+        <li><a href="{{ site.Params.linkedin }}" rel="me noopener">linkedin . linkedin.com/in/jeremiah-windle</a></li>
+      </ul>
+      <p>No form. A mail client is the correct interface.</p>
     </div>
   </section>
 </main>

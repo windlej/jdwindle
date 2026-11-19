@@ -94,8 +94,6 @@ I left the roles UNASSIGNED on purpose. Each node just runs whatever I happen to
 
 The RAM upgrade, whenever budget allows, and whether one 1GbE link stays comfortable as the lab grows, that's a topic for a future post. Same for whether HA ever earns its way back in.
 
-[TODO before publish: fill in from the build here: what surprised me, anything that broke, what I'd do differently. Notes still empty.]
-
 For now it's three little boxes and a quorum, and Quorate Yes is a nice thing to see after all that.
 
 

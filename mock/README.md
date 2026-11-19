@@ -186,29 +186,17 @@ regenerate after any token change.
 | focus ring on wall (non-text) | #d9410c | #dfe2dc | graphic | 3.41:1 | 3:1 | pass |
 | focus ring on slot (non-text) | #d9410c | #ece8d4 | graphic | 3.62:1 | 3:1 | pass |
 
-## Decisions to confirm before the Hugo port
+## Port decisions
 
-1. **Focus orange.** `#ff5a1f` is 2.92:1 on the faceplate and 2.38:1 on the wall,
-   under the 3:1 non-text minimum. The mock uses `#d9410c` for the ring only
-   (still orange, 4.18 / 3.41). The alternative is to keep `#ff5a1f` and add a
-   1px ink under-ring; say which.
-2. **Jump select.** With `script-src 'none'` a select cannot navigate. The mock
-   keeps the select and puts a visible link list under it. If you would rather
-   drop the select, the list stands alone.
-3. **Node states.** The legend uses up / degraded / migrating / dead from the
-   earlier pass. The node rows show `unknown`, which is what `data/lab.yaml`
-   actually says. Replace both when you send states.
-4. **Gauges.** None rendered. There are no real values to fill them, and the
-   brief says no decorative gauges. Send `pve1_71` style values and they go on
-   the faceplates as specified.
-5. **Placeholders still open:** version string, rail line, rack photo, rev
-   number, and the caption choices from the audit. The mock shows
-   `[version]`, `[rail line]`, `[rev]`, and the wireframe box.
-6. **Bloom at laptop width.** At 1086px the rack covers nearly all of it. Either
-   accept that it is a large-screen material or let me raise the edge stops.
+1. **Focus orange:** `#d9410c` keeps the ring above 3:1; cable orange remains `#ff5a1f`.
+2. **Jump select:** vanilla JS navigates; the visible plain link list remains the fallback.
+3. **Node states:** real node rows remain `unknown`; the four supplied states are the legend, with an additional neutral unknown marker.
+4. **Gauges:** none are rendered until real values are added to `data/lab.yaml`.
+5. **Unprovided copy:** version and rail motto are omitted rather than fabricated; the rack photo stays a labeled wireframe until supplied.
+6. **Bloom:** constrained to the viewport so the home page does not scroll horizontally.
 
 ## Not done, on purpose
 
-No Hugo port. No libraries. No dark mode. No footer. No card grid, no hero
-tagline/button pair, no social row, no reading time, no related posts. The post
-is the real cluster post, unedited except the removed TODO line.
+Hugo now uses this system. No libraries, no dark mode, no footer, no card grid,
+no hero tagline/button pair, no social row, no reading time, no related posts.
+The post mock is based on the real cluster post.

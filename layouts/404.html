@@ -1,25 +1,18 @@
 {{ define "main" }}
-<main id="main" class="main" tabindex="-1">
-  <section class="module" aria-labelledby="error-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led offline" aria-hidden="true"></span> Link down</span>
-      <span class="module-title">Destination unreachable</span>
-    </div>
-    <div class="module-screen error-screen">
-      <div class="error-inner">
+<main id="main" class="doc" tabindex="-1">
+  <section class="tty tty--error" aria-labelledby="error-title" data-terminal-id="error">
+    <div class="tty__screen">
+      <div class="tty__title"><span>tty1 / route</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="tty__body">
         <h1 id="error-title" class="error-code">404</h1>
-        <p class="error-line"><span class="led offline" aria-hidden="true"></span> Destination host unreachable</p>
-        <p class="error-copy">No route to this address. The port may be unpatched, the cable may be in the wrong jack, or the page never existed.</p>
-        <div class="hero-actions">
-          <a class="key key--primary" href="{{ "/" | relURL }}">Return to rack</a>
-          <a class="key" href="{{ "/blog/" | relURL }}">Read the log</a>
-        </div>
+        <p class="tty__line tty__warn">error: route unavailable</p>
+        <p class="error-copy">nothing is mounted at this address.</p>
+        <p class="tty__line tty__prompt"><b>jd@route</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
+        <nav class="error-links" aria-label="recovery">
+          <a href="{{ "/" | relURL }}">return to rack</a>
+          <a href="{{ "/blog/" | relURL }}">read the log</a>
+        </nav>
       </div>
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led offline" aria-hidden="true"></span> No link</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">ICMP / UNREACHABLE</span>
     </div>
   </section>
 </main>

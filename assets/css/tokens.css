@@ -1,58 +1,103 @@
-/* Design tokens: 19" rack metal, NOC lighting, late-night lab. */
+/* ------------------------------------------------------------------
+   jdwindle.com — tokens
+   Light only. One place for every material value in the mock.
+   Naming: --[material]-[role]. No spacing scale, no color functions.
+   ------------------------------------------------------------------ */
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Room and metal */
-  --void: #05070b;
-  --ground: #080b10;
-  --rack-void: #05080c;
-  --metal-0: #0b0f15;
-  --metal-1: #11171f;
-  --metal-2: #171f29;
-  --metal-3: #202a36;
-  --metal-4: #2a3645;
-  --edge: #2b3746;
-  --edge-hi: #4b5f78;
-  --edge-lo: #06090d;
+  /* ---- room ---------------------------------------------------- */
+  --wall: #dfe2dc;
+  --wall-grain: 0.03;               /* feTurbulence layer opacity */
+  --wall-cable-opacity: 0.55;       /* coordinate with the SVG's own alphas */
 
-  /* Ink */
-  --ink: #dce5f2;
-  --ink-hi: #f3f7ff;
-  --muted: #a2b1c4;
-  --dim: #8999ae;
+  /* ---- faceplate: beige-cream plastic -------------------------- */
+  --plate: #fbf8e8;
+  --plate-edge: #b8b49f;
+  --plate-hi: #ffffff;              /* 1px top highlight */
+  --plate-lo: #e6e1cc;              /* bottom shade */
+  --plate-radius: 2px;
 
-  /* Status */
-  --cyan: #5ad6ff;
-  --blue: #6f9dff;
-  --green: #74e6a4;
-  --amber: #ffb968;
-  --orange: #ff8a52;
-  --red: #ff756d;
+  /* ---- empty slot: recessed bevel ------------------------------ */
+  --slot: #ece8d4;
+  --slot-edge: #c9c4ae;
+  --slot-hi: #ffffff;
 
-  /* Screens */
-  --screen: #04070a;
-  --screen-2: #070b10;
-  --screen-ink: #d6e2f1;
-  --screen-line: #16212d;
-  --crt: rgba(90, 214, 255, .05);
+  /* ---- metal --------------------------------------------------- */
+  --slate: #2f3c40;
+  --slate-hi: #47575c;
+  --sage: #868f8a;                  /* rules, tracks, hatch. Never text. */
+  --sage-soft: rgba(134, 143, 138, 0.5);
+  --rail: #c4c8c1;
+  --rail-line: #aeb3ac;
+  --rail-hole: #b3b8b1;
 
-  /* Type */
-  --font-ui: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-display: "Exo 2", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-micro: "Share Tech Mono", "IBM Plex Mono", ui-monospace, monospace;
+  /* ---- ink ----------------------------------------------------- */
+  --ink: #14181b;
+  --ink-2: #4a5258;
+  --ink-3: #565e63;                 /* tertiary: 6.2 on plate, 5.05 on wall */
 
-  /* Geometry */
-  --u: 52px;
-  --rack-w: 314px;
-  --shell-w: 1560px;
-  --measure: 70ch;
-  --radius: 2px;
+  /* ---- accents, one job each ----------------------------------- */
+  --orange: #ff5a1f;                /* cables, patch art. Never text. */
+  --focus-orange: #d9410c;          /* focus ring only: 4.18 on plate, 3.41 on wall */
+  --cobalt: #1f3bff;                /* links, blue terminal */
+  --acid: #d8f23a;                  /* highlight bars, cursor, ok marks */
+  --maroon: #7f2a2a;                /* entry prefixes, tiny labels */
+  --led-green: #3ddc84;
+  --led-amber: #ffb020;
 
-  /* Elevation */
-  --lift: 0 18px 36px -22px rgba(0, 0, 0, .92), 0 1px 0 rgba(255, 255, 255, .04);
-  --lift-deep: 0 38px 80px -34px rgba(0, 0, 0, .96), 0 2px 0 rgba(255, 255, 255, .03);
-  --bevel: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 -1px 0 rgba(0, 0, 0, .72);
-  --bevel-hi: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 -1px 0 rgba(0, 0, 0, .8);
-  --focus: 0 0 0 2px var(--void), 0 0 0 4px var(--cyan);
+  /* ---- blue terminal ------------------------------------------- */
+  --tty-bg: #1f3bff;
+  --tty-text: #ffffff;
+  --tty-dim: #bfe9ff;
+  --tty-rule: rgba(255, 255, 255, 0.28);
+  --tty-select-bg: #d8f23a;
+  --tty-select-text: #14181b;
+
+  /* ---- pale phosphor terminal (code blocks) -------------------- */
+  --ph-bg: #effbe8;
+  --ph-text: #0d4a2a;
+  --ph-prompt: #c2410c;
+  --ph-cursor: #d8f23a;
+  --ph-select-bg: #d8f23a;
+  --ph-select-text: #14181b;
+  --ph-red: #c0392b;
+  --ph-green: #1a7f37;
+  --ph-brown: #8a6100;
+  --ph-blue: #1f3bff;
+  --ph-magenta: #a3238e;
+  --ph-cyan: #0a7c86;
+
+  /* ---- bezel --------------------------------------------------- */
+  --bezel: #d8d4c4;
+  --bezel-hi: #ebe7d8;
+  --bezel-lo: #b9b4a3;
+  --bezel-width: 14px;
+  --bezel-radius: 4px;
+  --screen-radius: 10px;
+  --scanline: rgba(20, 24, 27, 0.05);
+
+  /* ---- type ---------------------------------------------------- */
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --pixel: "Silkscreen", "IBM Plex Mono", monospace;
+  --serif: "Spectral", Georgia, serif;
+  --serif-sc: "Spectral SC", "Spectral", Georgia, serif;
+
+  --size-body: 17.5px;
+  --size-machine: 8px;              /* Silkscreen small: labels, rails */
+  --size-machine-lg: 16px;          /* Silkscreen large: names, titles */
+  --size-human: 12.5px;             /* Spectral SC captions */
+  --size-tty: 13px;
+
+  /* ---- structure ----------------------------------------------- */
+  --rack-max: 1040px;
+  --rail-width: 46px;
+  --frame-line: 1px;
+  --focus: 2px;
+  --focus-offset: 2px;
+
+  /* ---- motion -------------------------------------------------- */
+  --blink: 1.1s;
 }

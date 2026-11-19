@@ -1,37 +1,16 @@
 {{ define "main" }}
-{{- $allowed := slice "FIELD NOTE" "BUILD LOG" "DEEP DIVE" "RECOVERY" "KNOWN ISSUE" -}}
-{{- with .Params.label -}}
-  {{- if not (in $allowed .) -}}{{- errorf "invalid post label %q" . -}}{{- end -}}
-{{- end -}}
-<main id="main" class="main" tabindex="-1">
-  <article class="module reader" aria-labelledby="post-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Doc viewer</span>
-      <span class="module-title">Log / {{ with .Params.label }}{{ . }}{{ else }}Blog{{ end }}</span>
-      <div class="module-tools"><a class="module-link" href="{{ "/blog/" | relURL }}">Index →</a></div>
-    </div>
-    <div class="module-screen reader-screen">
-      <div class="reader-inner">
-        <div class="post-meta">
-          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-          <span class="sep">/</span>
-          <span>{{ .ReadingTime }} min</span>
-          {{ with .Params.label }}<span class="tag">{{ . }}</span>{{ end }}
-          {{ with .Params.tags }}<span class="datum">{{ delimit . " · " }}</span>{{ end }}
-        </div>
-        <h1 id="post-title">{{ .Title }}</h1>
-        <div class="prose">{{ .Content }}</div>
-        <div class="doc-actions">
-          <a class="key" href="{{ "/blog/" | relURL }}">← All entries</a>
-        </div>
-      </div>
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> Doc 01</span>
-      <span class="foot-item">{{ .WordCount }} words</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">JW-DOC / BLOG</span>
-    </div>
+<main id="main" class="doc" tabindex="-1">
+  <article class="plate doc__plate" aria-labelledby="post-title" data-page-key="{{ .RelPermalink }}">
+    <p class="doc__kicker">::.{{ .Date.Format "2006.01.02" }} <span class="slash"> . </span> writing</p>
+    <h1 id="post-title">{{ .Title }}</h1>
+    <div class="doc__rule" aria-hidden="true"></div>
+    <div class="prose">{{ .Content }}</div>
+    {{ with .NextInSection }}
+      <nav class="docend" aria-label="nearby writing">
+        <a href="{{ .RelPermalink }}"><span aria-hidden="true">→</span> next . {{ .Title }}</a>
+        {{ with $.PrevInSection }}<a href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> previous . {{ .Title }}</a>{{ end }}
+      </nav>
+    {{ end }}
   </article>
 </main>
 {{ end }}

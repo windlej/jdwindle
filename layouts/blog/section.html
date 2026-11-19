@@ -1,36 +1,12 @@
 {{ define "main" }}
-<main id="main" class="main" tabindex="-1">
-  <section class="module" aria-labelledby="blog-title">
-    <div class="module-head">
-      <span class="module-id" aria-hidden="true"><span class="led on" aria-hidden="true"></span> Log buffer</span>
-      <h1 id="blog-title" class="module-title module-title--page">Blog</h1>
-      <div class="module-tools">
-        {{ with .OutputFormats.Get "rss" }}<a class="module-link" href="{{ .RelPermalink }}">RSS →</a>{{ end }}
-      </div>
+<main id="main" class="doc" tabindex="-1">
+  <section class="plate doc__plate" aria-labelledby="writing-page-title">
+    <div class="section__head">
+      <span class="section__num">02</span>
+      <h1 class="section__title" id="writing-page-title">writing</h1>
+      <span class="section__caption">dated entries . no index terms</span>
     </div>
-    <div class="module-screen">
-      {{ if .Pages }}
-        <div class="feed">
-          {{ range .Pages.ByDate.Reverse }}
-            {{ partial "feed-row.html" (dict
-              "date" (.Date.Format "2006-01-02")
-              "label" .Params.label
-              "validateLabel" true
-              "title" .Title
-              "href" .RelPermalink
-            ) }}
-          {{ end }}
-        </div>
-      {{ else }}
-        <p class="empty">No posts yet.</p>
-      {{ end }}
-    </div>
-    <div class="module-foot" aria-hidden="true">
-      <span class="foot-item"><span class="led on" aria-hidden="true"></span> CH 02</span>
-      <span class="foot-item">{{ len .Pages }} entries</span>
-      <span class="foot-gap"></span>
-      <span class="foot-brand">LOG BUFFER / AUTO</span>
-    </div>
+    {{ partial "writing-index.html" (dict "number" "02") }}
   </section>
 </main>
 {{ end }}

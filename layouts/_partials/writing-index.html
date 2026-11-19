@@ -1,0 +1,66 @@
+{{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+{{- $groups := $posts.GroupByDate "2006-01" -}}
+<section class="section" aria-labelledby="writing-title">
+  <div class="section__head">
+    <span class="section__num">{{ .number | default "02" }}</span>
+    <h2 class="section__title" id="writing-title">writing</h2>
+    <span class="section__caption">{{ len $posts }} entries . {{ len $groups }} months</span>
+  </div>
+
+  {{ if $posts }}
+    <div class="log">
+      <div class="months">
+        {{ range $groupIndex, $group := $groups }}
+          {{ $month := time.AsTime (printf "%s-01" $group.Key) }}
+          <details class="month"{{ if eq $groupIndex 0 }} open{{ end }}>
+            <summary>
+              <span class="plus" aria-hidden="true"></span>
+              {{ lower ($month.Format "January") }} . ( {{ $month.Format "2006" }} )
+              <span class="count">{{ len $group.Pages }} {{ if eq (len $group.Pages) 1 }}entry{{ else }}entries{{ end }}</span>
+            </summary>
+            <ul class="month__list">
+              {{ range $group.Pages.ByDate.Reverse }}
+                <li>
+                  <a class="entry" href="{{ .RelPermalink }}">
+                    <span class="entry__dash" aria-hidden="true">- </span>
+                    <time class="entry__prefix" datetime="{{ .Date.Format "2006-01-02" }}">::.{{ .Date.Format "2006.01.02" }}</time>
+                    <span class="entry__title">{{ .Title }}</span>
+                  </a>
+                </li>
+              {{ end }}
+            </ul>
+          </details>
+        {{ end }}
+      </div>
+
+      <div class="log__side">
+        {{ partial "calendar.html" $posts }}
+        <div class="jump">
+          <label class="jump__label" for="jump">jump to ----&gt;</label>
+          <select id="jump" name="jump">
+            <option value="">pick one</option>
+            {{ range $posts }}
+              <option value="{{ .RelPermalink }}">{{ .Date.Format "2006.01.02" }} . {{ .Title }}</option>
+            {{ end }}
+          </select>
+          <ul class="jump__list" aria-label="all writing">
+            {{ range $posts }}
+              <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+            {{ end }}
+          </ul>
+          <noscript><p class="jump__noscript">the links above work without script.</p></noscript>
+        </div>
+      </div>
+    </div>
+  {{ else }}
+    <div class="tty tty--empty" data-terminal-id="empty-writing">
+      <div class="tty__screen">
+        <div class="tty__title"><span>tty1 / writing</span></div>
+        <div class="tty__body">
+          <p class="tty__line">no entries in this log</p>
+          <p class="tty__line tty__dim">nothing is mounted here yet</p>
+        </div>
+      </div>
+    </div>
+  {{ end }}
+</section>

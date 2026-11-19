@@ -1,0 +1,444 @@
+/* Motion layer for the mock. Every effect is opt-in per body data flag.
+   Additions are transform/opacity-only; reduced motion leaves static state. */
+
+/* Existing caret blink is also an effect: JS opts it in, never markup alone. */
+html:not(.motion-ready) .cursor,
+html:not(.motion-ready) .wireframe__caret { animation: none; }
+html.motion-ready body[data-terminal-atmosphere="on"] .tty .cursor {
+  animation: blink var(--blink) steps(1) infinite;
+}
+html.motion-ready body:not([data-terminal-atmosphere="on"]) .tty .cursor { animation: none; }
+html.motion-ready body[data-empty-caret="on"] .wireframe__caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+html.motion-ready body:not([data-empty-caret="on"]) .wireframe__caret { animation: none; }
+
+@view-transition { navigation: auto; }
+
+html.motion-ready [data-view-transition="on"] .rack__body,
+html.motion-ready [data-view-transition="on"] .doc__plate {
+  view-transition-name: jd-faceplate;
+}
+
+@keyframes faceplate-out {
+  to { transform: translateX(-12px); opacity: 0; }
+}
+@keyframes faceplate-in {
+  from { transform: translateX(12px); opacity: 0; }
+}
+html.motion-ready::view-transition-old(jd-faceplate) {
+  animation: faceplate-out 240ms steps(5, end) both;
+}
+html.motion-ready::view-transition-new(jd-faceplate) {
+  animation: faceplate-in 240ms steps(5, end) both;
+}
+
+/* 01 / lights on — JS creates this wall-only scrim once per session. */
+.lights-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+  background: #14181b;
+  opacity: 0;
+}
+html.motion-ready body[data-lights="on"].lights-running .lights-overlay {
+  animation: lights-on 1200ms steps(1, end) both;
+}
+@keyframes lights-on {
+  0% { opacity: 0.025; }
+  14% { opacity: 0.005; }
+  28% { opacity: 0.022; }
+  42% { opacity: 0.004; }
+  56% { opacity: 0.016; }
+  70% { opacity: 0.002; }
+  100% { opacity: 0; }
+}
+
+/* 02 / terminal power-on and line reveal. Never targets prose or code. */
+html.motion-ready body[data-terminal-boot="on"] .tty.is-booting .tty__screen {
+  transform-origin: top center;
+  animation: tty-power 220ms steps(5, end) both;
+}
+@keyframes tty-power {
+  0% { transform: scaleY(0.015); opacity: 0.72; }
+  45% { transform: scaleY(0.78); opacity: 1; }
+  62% { transform: scaleY(0.91); opacity: 0.94; }
+  100% { transform: scaleY(1); opacity: 1; }
+}
+.tty.is-booting .tty__screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.045);
+  opacity: 0;
+}
+html.motion-ready body[data-terminal-boot="on"] .tty.is-booting .tty__screen::before {
+  animation: tty-flash 220ms steps(4, end) both;
+}
+@keyframes tty-flash {
+  0% { opacity: 0; }
+  35% { opacity: 1; }
+  60% { opacity: 0.2; }
+  100% { opacity: 0; }
+}
+.tty [data-boot-line] .boot-char {
+  opacity: 1;
+}
+.tty.is-typing [data-boot-line] .boot-char:not(.is-typed) {
+  opacity: 0;
+}
+.tty [data-boot-line] .boot-char.is-typed {
+  opacity: 1;
+  transition: opacity 1ms steps(1, end);
+}
+
+/* 03 / ghost enter — non-modal; JS exposes then dismisses on input. */
+.ghost-enter[hidden] { display: none; }
+.ghost-enter.is-visible {
+  display: block;
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  z-index: 4;
+  padding: 6px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.72);
+  background: transparent;
+  font-family: var(--pixel);
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.ghost-enter.is-visible:hover,
+.ghost-enter.is-visible:focus-visible { opacity: 1; }
+
+/* 04 / rack arrival: stepped slide, then LEDs. */
+html.motion-ready body[data-rack-arrival="on"] .units > li {
+  animation: unit-arrive 240ms steps(5, end) both;
+}
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(1) { animation-delay: 0ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(2) { animation-delay: 60ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(3) { animation-delay: 120ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(4) { animation-delay: 180ms; }
+@keyframes unit-arrive {
+  from { transform: translateY(-7px); opacity: 0.25; }
+  to { transform: translateY(0); opacity: 1; }
+}
+html.motion-ready body[data-rack-arrival="on"] .units > li .unit__led {
+  opacity: 0.3;
+}
+html.motion-ready body[data-rack-arrival="on"].is-leds-ready .units > li .unit__led { opacity: 1; }
+
+/* 06 / terminal atmosphere only. No cream or reading surface is targeted. */
+html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen {
+  animation: tty-breath 6.3s steps(5, end) infinite;
+}
+@keyframes tty-breath {
+  0%, 100% { opacity: 1; }
+  38% { opacity: 0.985; }
+  40% { opacity: 0.97; }
+  42% { opacity: 1; }
+  73% { opacity: 0.99; }
+}
+html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen :is(.tty__line, .tty__row, .map__key) {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen svg text {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
+}
+
+/* 07 / LEDs breathe off-rhythm; one amber on purpose. */
+html.motion-ready body[data-leds="on"] .unit__led,
+html.motion-ready body[data-leds="on"] .led {
+  animation: led-breathe 4.7s steps(5, end) infinite;
+}
+html.motion-ready body[data-leds="on"] .units > li:nth-child(1) .unit__led { animation-duration: 4.1s; animation-delay: -1.3s; }
+html.motion-ready body[data-leds="on"] .units > li:nth-child(2) .unit__led { animation-duration: 5.4s; animation-delay: -3.2s; }
+html.motion-ready body[data-leds="on"] .units > li:nth-child(3) .unit__led { animation-duration: 4.8s; animation-delay: -0.8s; }
+html.motion-ready body[data-leds="on"] .units > li:nth-child(4) .unit__led { animation-duration: 5.8s; animation-delay: -2.1s; }
+html.motion-ready body[data-leds="on"] .units > li:nth-child(2) .unit__led { background: var(--led-amber); animation-duration: 5.6s; animation-delay: -4.1s; }
+@keyframes led-breathe {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.78; }
+  51% { opacity: 0.94; }
+  54% { opacity: 0.72; }
+  57% { opacity: 1; }
+}
+html.motion-ready body[data-leds="on"] .unit.is-activity .unit__led,
+html.motion-ready body[data-leds="on"] .unit.is-target-flicker .unit__led {
+  animation: led-activity 420ms steps(4, end) 1;
+}
+html.motion-ready body[data-leds="on"] .unit.is-activity.activity-fast .unit__led { animation-duration: 360ms; }
+html.motion-ready body[data-leds="on"] .unit.is-activity.activity-slow .unit__led { animation-duration: 480ms; }
+@keyframes led-activity {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.3; }
+  50% { opacity: 0.95; }
+  75% { opacity: 0.48; }
+}
+
+/* 08 / drawer physicality */
+html.motion-ready body[data-hover-physicality="on"] .unit {
+  transition: transform 80ms steps(4, end);
+}
+html.motion-ready body[data-hover-physicality="on"] .unit:hover,
+html.motion-ready body[data-hover-physicality="on"] .unit:focus-visible {
+  transform: translateX(6px);
+}
+html.motion-ready body[data-hover-physicality="on"] .unit:active {
+  transform: translateX(6px) translateY(1px);
+  box-shadow: inset 1px 2px 2px rgba(20, 24, 27, 0.2), inset 0 -1px 0 var(--plate-lo);
+}
+html.motion-ready body[data-hover-physicality="on"] .unit:active .unit__icon {
+  transform: translateY(1px);
+}
+html.motion-ready body[data-hover-physicality="on"] .spine a {
+  transition: transform 80ms steps(4, end);
+}
+html.motion-ready body[data-hover-physicality="on"] .spine a:hover,
+html.motion-ready body[data-hover-physicality="on"] .spine a:focus-visible {
+  transform: translateX(4px);
+}
+html.motion-ready body[data-hover-physicality="on"] .spine a:active {
+  transform: translateX(4px) translateY(1px);
+  box-shadow: inset 1px 2px 2px rgba(20, 24, 27, 0.2);
+}
+
+/* 09 / eight selection handles, in three hard opacity frames. */
+.unit::before, .unit::after, .spine a::before, .spine a::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
+.unit::before, .spine a::before {
+  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink));
+}
+.unit::after, .spine a::after {
+  background-position: 50% 0, 100% 50%, 50% 100%, 0 50%;
+  background-image:
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)),
+    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink));
+}
+html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::before,
+html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::after {
+  opacity: 1;
+  animation: handles-in 120ms steps(3, end) both;
+}
+.unit--empty::before, .unit--empty::after { opacity: 1; }
+@keyframes handles-in {
+  0% { opacity: 0; }
+  34% { opacity: 0.45; }
+  68% { opacity: 0.75; }
+  100% { opacity: 1; }
+}
+
+/* 10 / pixel LED frame over the existing icon; no tweening. */
+.unit__icon { position: relative; }
+.unit__icon::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 3px;
+  width: 4px;
+  height: 4px;
+  background: var(--orange);
+  opacity: 0;
+}
+html.motion-ready body[data-icon-frames="on"] .unit:hover .unit__icon::after,
+html.motion-ready body[data-icon-frames="on"] .unit:focus-visible .unit__icon::after {
+  animation: pixel-frames 420ms steps(4, end) infinite;
+}
+@keyframes pixel-frames {
+  0%, 49% { opacity: 1; }
+  50%, 74% { opacity: 0; }
+  75%, 100% { opacity: 0.65; }
+}
+
+/* 11 / cable draws only after a nav click. */
+html.motion-ready body[data-patch-draw="on"].motion-cable-drawing [data-breakout-path] {
+  stroke-dasharray: 1;
+  animation: cable-draw 480ms steps(6, end) both;
+}
+@keyframes cable-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* 12 / plug seats into port, then target LED flickers once. */
+html.motion-ready body[data-cable-arrival="on"] .breakout.is-arriving .plug:last-of-type {
+  animation: plug-seat 160ms steps(4, end) both;
+}
+html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving .jack {
+  animation: plug-seat 160ms steps(4, end) both;
+}
+@keyframes plug-seat {
+  from { transform: translateX(-6px); }
+  to { transform: translateX(0); }
+}
+
+/* 13 / engine readout and switch are state, not a tooltip. */
+.engine__readout {
+  max-width: 24ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.engine--post { max-width: var(--rack-max); margin: 0 auto 12px; border: 1px solid var(--plate-edge); }
+.engine__sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+  min-height: 28px;
+  padding: 3px 2px;
+}
+.engine__sound .off { color: var(--maroon); }
+.sound-switch {
+  width: 20px;
+  height: 10px;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px;
+  border: 1px solid var(--slate);
+  background: var(--slot);
+}
+.sound-switch i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  background: var(--slate);
+}
+html.motion-ready body[data-sound="on"] .sound-switch i { transition: transform 80ms steps(4, end); }
+.engine__sound[aria-pressed="true"] .sound-switch i {
+  transform: translateX(10px);
+  background: var(--orange);
+}
+
+/* 14 / data-derived gauges: JS adds only the data-value class. */
+.gauge__fill { transform-origin: left center; transform: scaleX(1); }
+html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
+  animation: gauge-fill 520ms steps(8, end) forwards;
+}
+@keyframes gauge-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(var(--gauge-end, 1)); }
+}
+
+/* 15 / map packet: route class + transform keyframes; JS schedules 3–7s. */
+.map__packet { opacity: 0; transform-box: view-box; }
+.map__packet.is-moving { opacity: 1; }
+.map__packet.route-a { animation: packet-a 900ms steps(6, end) both; }
+.map__packet.route-b { animation: packet-b 900ms steps(6, end) both; }
+.map__packet.route-c { animation: packet-c 900ms steps(6, end) both; }
+@keyframes packet-a {
+  from { transform: translate(0, 0); }
+  25% { transform: translate(90px, 22px); }
+  55% { transform: translate(190px, 52px); }
+  100% { transform: translate(300px, 12px); }
+}
+@keyframes packet-b {
+  from { transform: translate(0, 52px); }
+  30% { transform: translate(100px, 24px); }
+  65% { transform: translate(212px, 0); }
+  100% { transform: translate(300px, 40px); }
+}
+@keyframes packet-c {
+  from { transform: translate(0, 104px); }
+  25% { transform: translate(110px, 72px); }
+  65% { transform: translate(220px, 48px); }
+  100% { transform: translate(300px, 92px); }
+}
+
+/* 16 / single wall cable pulse. Static art remains if JS is disabled. */
+.wall-pulse-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.wall-pulse-dot { opacity: 0; }
+.wall-pulse-dot.is-pulsing { animation: wall-pulse 1.5s steps(8, end) both; }
+@keyframes wall-pulse {
+  0% { transform: translate(32px, 143px); opacity: 0; }
+  10% { opacity: 0.8; }
+  30% { transform: translate(55px, 350px); opacity: 0.7; }
+  55% { transform: translate(82px, 620px); opacity: 0.65; }
+  80% { transform: translate(83px, 900px); opacity: 0.7; }
+  100% { transform: translate(67px, 1113px); opacity: 0; }
+}
+
+/* 17 / visited residue, faint and stepped; storage is optional. */
+.unit[data-visited="true"],
+.spine a[data-visited="true"] {
+  box-shadow: 2px 2px 0 rgba(127, 42, 42, 0.12), inset 0 1px 0 var(--plate-hi), inset 0 -2px 0 var(--plate-lo);
+}
+.entry[data-visited="true"] .entry__prefix { text-shadow: 2px 0 rgba(127, 42, 42, 0.12); }
+html.motion-ready body[data-residue="on"] :is(.unit[data-visited="true"], .spine a[data-visited="true"], .entry[data-visited="true"]) {
+  animation: residue-mark 180ms steps(3, end) both;
+}
+@keyframes residue-mark {
+  0% { transform: translate(0, 0); opacity: 0.7; }
+  34% { transform: translate(1px, 1px); opacity: 0.85; }
+  68% { transform: translate(2px, 2px); opacity: 0.95; }
+  100% { transform: translate(2px, 2px); opacity: 1; }
+}
+
+/* pause every loop while the document is hidden or the observed object is away */
+html[data-document-hidden="true"] *,
+html[data-document-hidden="true"] *::before,
+html[data-document-hidden="true"] *::after,
+[data-motion-paused="true"],
+[data-motion-paused="true"] *,
+[data-motion-paused="true"] *::before,
+[data-motion-paused="true"] *::after {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 700px) {
+  .wall-pulse-layer { display: none; }
+  .engine__readout { display: none; }
+  .breakout--home { left: -22px; width: 42px; height: 120px; top: 470px; }
+  .breakout--post { left: 0; top: 64px; width: 16px; height: 22px; }
+}
+
+/* Reduced motion means no ambient or entrance animation at all. */
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ready *, html.motion-ready *::before, html.motion-ready *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .lights-overlay, .ghost-enter { display: none !important; }
+  .map__packet { display: none; }
+}
+
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .lights-overlay, .ghost-enter, .wall-pulse-layer { display: none !important; }
+  .map__packet { display: none !important; }
+}

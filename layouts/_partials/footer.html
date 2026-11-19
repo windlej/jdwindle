@@ -1,9 +1,0 @@
-<footer class="deck-foot">
-  <p>JDW / jdwindle.com</p>
-  <p>Hugo static · no scripts · no trackers</p>
-  <span class="foot-gap"></span>
-  <p><a href="{{ .Site.Params.github }}" rel="me noopener">GitHub</a></p>
-  {{- with site.Home.OutputFormats.Get "rss" }}<p><a href="{{ .RelPermalink }}">RSS</a></p>{{ end }}
-  <p>Rendered {{ now.Format "2006-01-02" }}</p>
-  <span class="barcode" aria-hidden="true"></span>
-</footer>

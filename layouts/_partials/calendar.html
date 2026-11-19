@@ -1,0 +1,38 @@
+{{- $posts := . -}}
+{{- $today := now -}}
+{{- $monthStart := $today.AddDate 0 0 (int (sub 1 $today.Day)) -}}
+{{- $weekday := int $monthStart.Weekday -}}
+{{- $gridStart := $monthStart.AddDate 0 0 (int (mul -1 $weekday)) -}}
+{{- $byDate := dict -}}
+{{- range $posts -}}
+  {{- $key := .Date.Format "2006-01-02" -}}
+  {{- $byDate = merge $byDate (dict $key .) -}}
+{{- end -}}
+<div class="cal">
+  <table>
+    <caption>{{ lower ($monthStart.Format "January") }} . ( {{ $monthStart.Format "2006" }} )</caption>
+    <thead>
+      <tr><th scope="col">s</th><th scope="col">m</th><th scope="col">t</th><th scope="col">w</th><th scope="col">t</th><th scope="col">f</th><th scope="col">s</th></tr>
+    </thead>
+    <tbody>
+      {{ range $week := seq 0 5 }}
+        <tr>
+          {{ range $day := seq 0 6 }}
+            {{ $offset := add (mul $week 7) $day }}
+            {{ $date := $gridStart.AddDate 0 0 (int $offset) }}
+            {{ if eq $date.Month $monthStart.Month }}
+              {{ $key := $date.Format "2006-01-02" }}
+              {{ with index $byDate $key }}
+                <td><a href="{{ .RelPermalink }}" aria-label="{{ $date.Format "2006-01-02" }} . {{ .Title }}">{{ $date.Day }}</a></td>
+              {{ else }}
+                <td><span>{{ $date.Day }}</span></td>
+              {{ end }}
+            {{ else }}
+              <td><span aria-hidden="true"></span></td>
+            {{ end }}
+          {{ end }}
+        </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>

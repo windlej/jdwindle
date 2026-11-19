@@ -1,46 +1,20 @@
-# Rack navigation units, in site order.
-# u: rack units (1 or 2). deco: decoration rendered by rack-deco.html.
-# code: short faceplate code. desc: optional second line for 2U units.
-- label: home
-  url: /
-  u: 1
-  deco: switch24
-  code: SYS
-- label: lab guides
-  url: /lab-guides/
-  u: 2
-  deco: bays4
-  code: LAB
-  desc: topology / config
-- label: certs
-  url: /cert-roadmap/
-  u: 1
-  deco: patch12
-  code: CRT
-- label: blog
+- number: "01"
+  label: writing
   url: /blog/
-  u: 1
-  deco: leds6
-  code: LOG
-- label: projects
-  url: /projects/
-  u: 2
-  deco: bays8
-  code: PRJ
-  desc: lab builds / scripts
-- label: resume
-  url: /resume/
-  u: 1
-  deco: tray
-  code: CV
-- label: contact
+  icon: rj45
+  caption: the log, dated
+- number: "02"
+  label: lab
+  url: /lab/
+  icon: sfp
+  caption: pve1 pve2 pve3
+- number: "03"
+  label: about
+  url: /about/
+  icon: drive
+  caption: who keeps the nodes
+- number: "04"
+  label: contact
   url: /contact/
-  u: 1
-  deco: sfp
-  code: COM
-- label: github
-  url: https://github.com/windlej
-  u: 1
-  deco: jacks2
-  code: EXT
-  external: true
+  icon: patch
+  caption: three addresses

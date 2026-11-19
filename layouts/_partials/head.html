@@ -2,28 +2,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {{- $title := .Title -}}
 {{- if eq .Kind "term" -}}{{- with .Data.Term -}}{{- $title = . -}}{{- end -}}{{- end -}}
-<title>{{ if .IsHome }}{{ site.Title }} — network engineer / lab builder{{ else }}{{ $title }} — {{ site.Title }}{{ end }}</title>
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} — {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ with .Summary }}{{ . | plainify | truncate 155 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{ hugo.Generator }}
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">{{ end }}
-<meta name="theme-color" content="#080b10">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#dfe2dc">
+<meta name="color-scheme" content="light">
 {{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ end }}
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }}{{ end }}">
 <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <link rel="preload" href="{{ "fonts/plexsans.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{{ "fonts/exo2.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/silkscreen-400.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/spectral-800.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ $tokens := resources.Get "css/tokens.css" }}
 {{ $fonts := resources.Get "css/fonts.css" }}
-{{ $base := resources.Get "css/base.css" }}
-{{ $rack := resources.Get "css/rack.css" }}
-{{ $ui := resources.Get "css/ui.css" }}
-{{ $prose := resources.Get "css/prose.css" }}
-{{ $chroma := resources.Get "css/chroma.css" }}
-{{ $css := slice $tokens $fonts $base $rack $ui $prose $chroma | resources.Concat "css/site.css" | minify | fingerprint }}
+{{ $site := resources.Get "css/site.css" }}
+{{ $motion := resources.Get "css/motion.css" }}
+{{ $css := slice $tokens $fonts $site $motion | resources.Concat "css/site.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">

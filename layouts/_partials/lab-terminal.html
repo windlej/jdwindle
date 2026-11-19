@@ -1,0 +1,24 @@
+{{- $lab := site.Data.lab -}}
+<div class="tty" data-terminal-id="{{ .id | default "lab" }}">
+  <div class="tty__screen">
+    <div class="tty__title">
+      <span>tty1 / pve1</span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="tty__body">
+      <p class="tty__line" data-boot-line><span class="tty__prompt"><b>jd@pve1</b>:~$</span> pvecm status</p>
+      <p class="tty__line tty__dim" data-boot-line>name: lab . nodes: {{ len $lab.nodes }} . quorate: {{ if $lab.quorate }}yes{{ else }}no{{ end }}</p>
+      <p class="tty__line tty__dim" data-boot-line>ha: {{ if $lab.ha }}yes{{ else }}none{{ end }} . ceph: {{ if $lab.ceph }}yes{{ else }}none{{ end }} . shared: {{ if $lab.shared_storage }}yes{{ else }}none{{ end }}</p>
+      <p class="tty__line tty__dim">as of {{ $lab.as_of }} . values from data/lab.yaml</p>
+
+      <p class="tty__line tty__prompt tty__sp"><b>jd@pve1</b>:~$ nodes --state</p>
+      {{- range $i, $node := $lab.nodes }}
+        <p class="tty__row{{ if eq $i 0 }} tty__row--sel{{ end }}"><span>{{ $node.name }}</span><span>{{ $node.status }}</span></p>
+      {{- end }}
+
+      {{ partial "lab-map.html" . }}
+      <p class="tty__line tty__prompt"><b>jd@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
+    </div>
+    {{ if .home }}<button class="ghost-enter" type="button" data-ghost-enter hidden>enter</button>{{ end }}
+  </div>
+</div>

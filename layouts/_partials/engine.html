@@ -1,0 +1,17 @@
+<header class="engine{{ if not .IsHome }} engine--post{{ end }}" aria-label="jdwindle dot com">
+  <div class="engine__brand">
+    <a class="engine__name" href="{{ "/" | relURL }}"><span class="light">jd</span><span class="bold">windle</span></a>
+    <p class="engine__sub">network engineer . three-node proxmox lab</p>
+  </div>
+  <div class="engine__right">
+    <span class="engine__meta">
+      <time class="engine__meta--date" datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2006.01.02" }}</time>
+      <span class="sep" aria-hidden="true">.</span>
+      <button class="engine__sound" type="button" data-sound-toggle aria-pressed="false" aria-label="sound off; toggle sound state">
+        sound <span class="off" data-sound-state>off</span>
+        <span class="sound-switch" aria-hidden="true"><i></i></span>
+      </button>
+      <span class="engine__readout" data-engine-readout aria-live="polite"></span>
+    </span>
+  </div>
+</header>

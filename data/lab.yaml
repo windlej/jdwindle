@@ -1,6 +1,5 @@
-# Lab status shown in the rack. Update this file, not the templates.
-# Node status values are confirmed by Jeremiah. "unknown" is deliberate:
-# it is not a guess about which nodes are online.
+# Lab state shown in the home terminal and on /lab/. Update this file by hand.
+# unknown is deliberate until a node state has been supplied; it is not a guess.
 as_of: "2026-11-17"
 quorate: true
 ha: false
@@ -13,3 +12,8 @@ nodes:
     status: unknown
   - name: pve3
     status: unknown
+states:
+  - up
+  - degraded
+  - migrating
+  - dead but not deleted

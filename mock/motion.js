@@ -196,7 +196,6 @@
     tick();
   }
 
-  const bootedThisSession = safeGet(session, "jdw-terminal-boot-v1") === "1";
   const ghost = document.querySelector("button[data-ghost-enter]");
   function maybeShowGhost() {
     if (!ghost || body.dataset.motionPage !== "home" || !flags("ghostEnter")) return;
@@ -209,12 +208,13 @@
   function bootTerminal(terminal) {
     if (!canAnimate || !flags("terminalBoot") || terminal.dataset.bootStarted === "true") return;
     terminal.dataset.bootStarted = "true";
-    if (bootedThisSession) return;
+    const bootKey = `jdw-terminal-boot-${terminal.dataset.terminalId || "default"}-v1`;
+    if (safeGet(session, bootKey) === "1") return;
     terminal.classList.add("is-booting");
     const finishPower = () => {
       terminal.classList.remove("is-booting");
       if (!canAnimate || reduced.matches) return;
-      safeSet(session, "jdw-terminal-boot-v1", "1");
+      safeSet(session, bootKey, "1");
       typeLines(terminal, maybeShowGhost);
     };
     const screen = terminal.querySelector(".tty__screen");
@@ -226,6 +226,9 @@
 
   const terminals = [...document.querySelectorAll(".tty")];
   if (observer) terminals.forEach((terminal) => observer.observe(terminal));
+
+  const jump = document.querySelector("#jump");
+  if (jump) jump.addEventListener("change", () => { if (jump.value) location.href = jump.value; });
 
   // 04. Staggered unit arrival is CSS-only once motion-ready is set.
   // Observe each unit as well, so animations pause when they are off-screen.
