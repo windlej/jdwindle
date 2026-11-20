@@ -11,20 +11,44 @@ html.motion-ready body:not([data-terminal-atmosphere="on"]) .tty .cursor { anima
 
 html.motion-ready [data-view-transition="on"] .rack__body,
 html.motion-ready [data-view-transition="on"] .doc__plate {
-  view-transition-name: jd-faceplate;
+  view-transition-name: jdw-faceplate;
+}
+/* The rail and its patch cable are stable across sub-pages. Naming them lets
+   the browser morph the old/new snapshots instead of hard-cutting them. */
+html.motion-ready [data-view-transition="on"] .spine {
+  view-transition-name: jdw-spine;
+}
+html.motion-ready [data-view-transition="on"] .breakout {
+  view-transition-name: jdw-breakout;
 }
 
 @keyframes faceplate-out {
-  to { transform: translateX(-8px); opacity: 0; }
+  to { transform: translateX(-10px); opacity: 0; }
 }
 @keyframes faceplate-in {
-  from { transform: translateX(8px); opacity: 0; }
+  from { transform: translateX(10px); opacity: 0; }
 }
-html.motion-ready::view-transition-old(jd-faceplate) {
-  animation: faceplate-out 110ms cubic-bezier(0.4, 0, 1, 1) both;
+html.motion-ready::view-transition-old(jdw-faceplate) {
+  animation: faceplate-out 190ms cubic-bezier(0.4, 0, 1, 1) both;
 }
-html.motion-ready::view-transition-new(jd-faceplate) {
-  animation: faceplate-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+html.motion-ready::view-transition-new(jdw-faceplate) {
+  animation: faceplate-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Rail and cable keep the same restrained, stepped character. */
+@keyframes rail-out {
+  to { opacity: 0; transform: translateX(-4px); }
+}
+@keyframes rail-in {
+  from { opacity: 0; transform: translateX(4px); }
+}
+html.motion-ready::view-transition-old(jdw-spine),
+html.motion-ready::view-transition-old(jdw-breakout) {
+  animation: rail-out 190ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+html.motion-ready::view-transition-new(jdw-spine),
+html.motion-ready::view-transition-new(jdw-breakout) {
+  animation: rail-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* 01 / lights on — JS creates this wall-only scrim once per session. */
@@ -175,6 +199,16 @@ html.motion-ready body[data-leds="on"] .unit.is-activity.activity-slow .unit__le
   50% { opacity: 0.95; }
   75% { opacity: 0.48; }
 }
+/* The spine slot has no .unit__led, so flicker its focus ring instead. */
+html.motion-ready body[data-leds="on"] .spine a.is-target-flicker {
+  animation: spine-flicker 420ms steps(4, end) 1;
+}
+@keyframes spine-flicker {
+  0%, 100% { outline-color: var(--focus-orange); }
+  25% { outline-color: rgba(217, 65, 12, 0.25); }
+  50% { outline-color: var(--focus-orange); }
+  75% { outline-color: rgba(217, 65, 12, 0.45); }
+}
 
 /* 08 / drawer physicality */
 html.motion-ready body[data-hover-physicality="on"] .unit {
@@ -271,12 +305,22 @@ html.motion-ready body[data-patch-draw="on"].motion-cable-drawing [data-breakout
   from { stroke-dashoffset: 1; }
   to { stroke-dashoffset: 0; }
 }
+/* 11b / re-plug: a short dash sweep once the new cable is actually on screen. */
+html.motion-ready body[data-patch-draw="on"] .breakout.is-replugging [data-breakout-path] {
+  stroke-dasharray: 1;
+  animation: cable-replug 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes cable-replug {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
 
 /* 12 / plug seats into port, then target LED flickers once. */
 html.motion-ready body[data-cable-arrival="on"] .breakout.is-arriving .plug:last-of-type {
   animation: plug-seat 160ms steps(4, end) both;
 }
-html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving .jack {
+/* The post cable's plug is not :last-of-type (the jack follows it). */
+html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving :is(.plug, .jack) {
   animation: plug-seat 160ms steps(4, end) both;
 }
 @keyframes plug-seat {
@@ -348,21 +392,26 @@ html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
 .map__packet.route-c { animation: packet-c 900ms steps(6, end) both; }
 @keyframes packet-a {
   from { transform: translate(0, 0); }
-  25% { transform: translate(90px, 22px); }
-  55% { transform: translate(190px, 52px); }
-  100% { transform: translate(300px, 12px); }
+  20% { transform: translate(44px, 0); }
+  40% { transform: translate(44px, 48px); }
+  60% { transform: translate(180px, 48px); }
+  80% { transform: translate(180px, 0); }
+  100% { transform: translate(258px, 0); }
 }
 @keyframes packet-b {
-  from { transform: translate(0, 52px); }
-  30% { transform: translate(100px, 24px); }
-  65% { transform: translate(212px, 0); }
-  100% { transform: translate(300px, 40px); }
+  from { transform: translate(0, 48px); }
+  25% { transform: translate(60px, 48px); }
+  50% { transform: translate(180px, 48px); }
+  75% { transform: translate(180px, 0); }
+  100% { transform: translate(258px, 0); }
 }
 @keyframes packet-c {
-  from { transform: translate(0, 104px); }
-  25% { transform: translate(110px, 72px); }
-  65% { transform: translate(220px, 48px); }
-  100% { transform: translate(300px, 92px); }
+  from { transform: translate(0, 96px); }
+  20% { transform: translate(44px, 96px); }
+  40% { transform: translate(44px, 48px); }
+  60% { transform: translate(180px, 48px); }
+  80% { transform: translate(180px, 96px); }
+  100% { transform: translate(258px, 96px); }
 }
 
 /* 17 / visited residue, faint and stepped; storage is optional. */
@@ -405,6 +454,11 @@ html[data-document-hidden="true"] *::after,
     transition: none !important;
     scroll-behavior: auto !important;
   }
+  /* Named view transitions are opt-in for motion too; drop them entirely. */
+  html.motion-ready [data-view-transition="on"] :is(.rack__body, .doc__plate, .spine, .breakout) {
+    view-transition-name: none;
+  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
   .lights-overlay, .ghost-enter { display: none !important; }
   .map__packet { display: none; }
 }

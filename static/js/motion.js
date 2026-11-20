@@ -235,18 +235,109 @@
   // 04. Staggered unit arrival is CSS-only once motion-ready is set.
   // Observe each unit as well, so animations pause when they are off-screen.
   if (observer && flags("rackArrival")) document.querySelectorAll(".units > li").forEach((unit) => observer.observe(unit));
-  // 12. Breakout plug seats, then gives its destination one LED tick.
+  // 12. Breakout cable. Markup stays hardcoded as the no-JS fallback; JS only
+  // re-seats the plug on whichever spine slot is current.
+  function flickerTarget(target) {
+    if (!canAnimate || !flags("leds")) return;
+    target.classList.remove("is-target-flicker");
+    void target.offsetWidth; // restart the stepped LED animation
+    target.classList.add("is-target-flicker");
+    target.addEventListener("animationend", () => target.classList.remove("is-target-flicker"), { once: true });
+  }
+
+  const jackCentres = new WeakMap();
+  function cableParts(cable) {
+    const path = cable.querySelector("[data-breakout-path]");
+    const plug = cable.querySelector("[data-breakout-plug]") || cable.querySelector(".plug");
+    const jack = cable.querySelector("[data-breakout-jack]") || cable.querySelector(".jack");
+    const spine = cable.closest(".reading")?.querySelector(".spine") || document.querySelector(".spine");
+    if (!path || !plug || !jack || !spine) return null;
+    // Cache the fixed jack centre before any update can move the SVG.
+    if (!jackCentres.has(cable)) {
+      jackCentres.set(cable, {
+        x: Number(jack.getAttribute("x")) + Number(jack.getAttribute("width")) / 2,
+        y: Number(jack.getAttribute("y")) + Number(jack.getAttribute("height")) / 2,
+      });
+    }
+    return { path, plug, spine, jackPoint: jackCentres.get(cable) };
+  }
+
+  function updateBreakout() {
+    document.querySelectorAll(".breakout--post").forEach((cable) => {
+      const parts = cableParts(cable);
+      if (!parts) return;
+      const active = parts.spine.querySelector('a[aria-current="page"]') || parts.spine.querySelector("a");
+      if (!active) return;
+
+      const rect = cable.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const vb = cable.viewBox.baseVal;
+      // Client px -> viewBox units: vb = vb.origin + (client - svgRect) * (vb.size / rect.size).
+      // The scale cancels on the way back out, so this works on the 48x120
+      // desktop rail and the squashed 16x22 mobile stub alike.
+      const kx = vb.width / rect.width;
+      const ky = vb.height / rect.height;
+      const item = active.getBoundingClientRect();
+
+      // Source: 2px inside the right edge of the slot, at its vertical middle.
+      const fromX = vb.x + (item.right - 2 - rect.left) * kx;
+      const fromY = vb.y + (item.top + item.height / 2 - rect.top) * ky;
+      const to = parts.jackPoint;
+      const dir = to.x >= fromX ? 1 : -1;
+      const dy = to.y - fromY;
+      const bow = 22; // sideways bend, in viewBox units
+
+      // Cubic leaves the slot toward the jack, then turns back into it.
+      const d = `M ${fromX.toFixed(2)} ${fromY.toFixed(2)} ` +
+        `C ${(fromX + dir * bow).toFixed(2)} ${(fromY + dy * 0.28).toFixed(2)}, ` +
+        `${(to.x - dir * bow).toFixed(2)} ${(to.y - dy * 0.28).toFixed(2)}, ` +
+        `${to.x.toFixed(2)} ${to.y.toFixed(2)}`;
+      parts.path.setAttribute("d", d);
+
+      // Centre the plug rectangle on that same source point.
+      const pw = Number(parts.plug.getAttribute("width")) || 10;
+      const ph = Number(parts.plug.getAttribute("height")) || 14;
+      parts.plug.setAttribute("x", (fromX - pw / 2).toFixed(2));
+      parts.plug.setAttribute("y", (fromY - ph / 2).toFixed(2));
+    });
+  }
+
+  function replug(cable) {
+    if (!canAnimate) return;
+    cable.classList.remove("is-replugging");
+    void cable.getBoundingClientRect();
+    cable.classList.add("is-replugging");
+    window.setTimeout(() => cable.classList.remove("is-replugging"), 220);
+  }
+
+  // Normal load, view transitions (pagereveal), and bfcache restores (pageshow).
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", updateBreakout, { once: true });
+  } else {
+    updateBreakout();
+  }
+  window.addEventListener("pagereveal", (event) => {
+    updateBreakout(); // position before the new snapshot is taken
+    const transition = event.viewTransition;
+    if (transition && canAnimate) {
+      transition.finished.then(() => {
+        // Only sweep once the cable is actually on screen; a snapshot taken
+        // mid-dash would otherwise show a missing cable.
+        document.querySelectorAll(".breakout--post").forEach(replug);
+      }).catch(() => {});
+    }
+  }, { once: true });
+  window.addEventListener("pageshow", () => updateBreakout());
+
+  // Arrival cue: the plug seats, then the destination LED ticks once.
   if (canAnimate && flags("cableArrival")) {
     document.querySelectorAll(".breakout").forEach((cable) => {
       cable.classList.add("is-arriving");
+      window.setTimeout(() => cable.classList.remove("is-arriving"), 220);
       const target = body.dataset.motionPage === "home"
         ? document.querySelector(".units > li:nth-child(2) .unit")
-        : document.querySelector('.spine a[aria-current="page"]');
-      if (target) {
-        target.classList.add("is-target-flicker");
-        target.addEventListener("animationend", () => target.classList.remove("is-target-flicker"), { once: true });
-      }
-      window.setTimeout(() => cable.classList.remove("is-arriving"), 220);
+        : cable.closest(".reading")?.querySelector('.spine a[aria-current="page"]');
+      if (target) flickerTarget(target);
     });
   }
 
