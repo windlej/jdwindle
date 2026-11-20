@@ -42,7 +42,8 @@ is copyable, and the dark environment never gets in the way.
 ## Constraints
 
 - Hugo 0.147.7 extended; Cloudflare Pages build `hugo --gc --minify`.
-- No JavaScript (`script-src 'none'`), no inline styles.
+- Progressive-enhancement JavaScript is allowed from the same origin
+  (`script-src 'self'`); no inline scripts or styles.
 - No third-party requests, analytics, trackers, or hosted font CSS.
 - Self-hosted WOFF2 subsets only.
 - Must keep the existing URLs listed in `README.md`.

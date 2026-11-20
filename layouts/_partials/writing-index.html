@@ -22,7 +22,6 @@
               {{ range $group.Pages.ByDate.Reverse }}
                 <li>
                   <a class="entry" href="{{ .RelPermalink }}">
-                    <span class="entry__dash" aria-hidden="true">- </span>
                     <time class="entry__prefix" datetime="{{ .Date.Format "2006-01-02" }}">::.{{ .Date.Format "2006.01.02" }}</time>
                     <span class="entry__title">{{ .Title }}</span>
                   </a>
@@ -36,19 +35,20 @@
       <div class="log__side">
         {{ partial "calendar.html" $posts }}
         <div class="jump">
-          <label class="jump__label" for="jump">jump to ----&gt;</label>
-          <select id="jump" name="jump">
-            <option value="">pick one</option>
-            {{ range $posts }}
-              <option value="{{ .RelPermalink }}">{{ .Date.Format "2006.01.02" }} . {{ .Title }}</option>
-            {{ end }}
-          </select>
+          <div class="jump__controls" hidden>
+            <label class="jump__label" for="jump">jump to ----&gt;</label>
+            <select id="jump" name="jump">
+              <option value="">pick one</option>
+              {{ range $posts }}
+                <option value="{{ .RelPermalink }}">{{ .Date.Format "2006.01.02" }} . {{ .Title }}</option>
+              {{ end }}
+            </select>
+          </div>
           <ul class="jump__list" aria-label="all writing">
             {{ range $posts }}
               <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
             {{ end }}
           </ul>
-          <noscript><p class="jump__noscript">the links above work without script.</p></noscript>
         </div>
       </div>
     </div>
@@ -58,7 +58,6 @@
         <div class="tty__title"><span>tty1 / writing</span></div>
         <div class="tty__body">
           <p class="tty__line">no entries in this log</p>
-          <p class="tty__line tty__dim">nothing is mounted here yet</p>
         </div>
       </div>
     </div>

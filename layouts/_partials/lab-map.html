@@ -24,7 +24,7 @@
     <circle class="map__packet" data-packet r="3" cx="34" cy="30" aria-hidden="true"></circle>
   </svg>
   <div class="map__key">
-    <h3>key :</h3>
+    <p class="map__key-title">key :</p>
     {{- range $state := $lab.states -}}
       <p><span class="keydot keydot--{{ urlize $state }}" aria-hidden="true"></span> {{ $state }}</p>
     {{- end -}}

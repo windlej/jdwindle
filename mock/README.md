@@ -134,8 +134,8 @@ two plug rectangles, not a generated ornament.
 and headings like `november . ( 2026 )`. Entries are `::.2026.11.15` in maroon
 followed by the title at reading size. The calendar is a real `<table>` with a
 caption, week headers, and linked posting days outlined in acid. The select is
-labelled `jump to ---->`; because the production CSP is `script-src 'none'`, a
-plain link list sits under it for everyone. No script anywhere.
+labelled `jump to ---->`; a plain link list sits under it so destinations stay
+available without JavaScript.
 
 **Focus and print.** Focus is 2px solid `#d9410c` with a 2px offset. Print hides
 the rack chrome, wall art, rails, spine, and cursor, sets prose in black on

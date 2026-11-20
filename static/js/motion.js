@@ -228,7 +228,11 @@
   if (observer) terminals.forEach((terminal) => observer.observe(terminal));
 
   const jump = document.querySelector("#jump");
-  if (jump) jump.addEventListener("change", () => { if (jump.value) location.href = jump.value; });
+  if (jump) {
+    jump.addEventListener("change", () => { if (jump.value) location.href = jump.value; });
+    jump.closest(".jump__controls")?.removeAttribute("hidden");
+    jump.closest(".jump")?.querySelector(".jump__list")?.setAttribute("hidden", "");
+  }
 
   // 04. Staggered unit arrival is CSS-only once motion-ready is set.
   // Observe each unit as well, so animations pause when they are off-screen.

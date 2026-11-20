@@ -43,7 +43,8 @@ wireframe placeholder until Jeremiah supplies the real image.
 
 - IBM Plex Sans, 17.5px / 1.65: prose and titles.
 - IBM Plex Mono: terminal output, code, and inline code.
-- Silkscreen, 8px or 16px: machine labels and unit numbers, caps only.
+- Silkscreen, 8px for machine labels and 9px for inner-spine navigation; 16px
+  for unit numbers, caps only.
 - Spectral SC, 12.5px: numbered captions and section subtitles.
 - Spectral 300/700/800: engine lockup and cropped `jd` letters only.
 
@@ -91,6 +92,8 @@ within article prose or code blocks.
 - The CSS is external and fingerprinted. The one external JS file is same-origin.
 - CSP permits only same-origin scripts/styles and data-image textures; there are
   no third-party requests or inline style/script attributes.
+- At 390px, the cropped-name panel shares a row with the compact photo
+  placeholder, bringing all four destination units into the first screen.
 - 390px layout stacks the rack, keeps terminal bezels, scrolls the calendar
   inside its own container, and reduces the breakout cable to a short stub.
 - Print output is white with prose and bordered monospace code.
