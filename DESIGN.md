@@ -74,10 +74,13 @@ headlines.
 
 `static/js/motion.js` and `assets/css/motion.css` are progressive enhancement.
 The script is vanilla JS, about 5.2 KB gzipped, and every effect has an
-independent body `data-*` flag. Effects are stepped and restrained: one short
-lights-on, terminal power-on and factual line reveal, 60ms rack stagger, drawer
-hover, handled selections, data-driven gauges, and bounded cable/packet loops.
-The view transition has no animated fallback. There are no audio files.
+independent body `data-*` flag. Effects are restrained: one short lights-on,
+terminal power-on and factual line reveal, 40ms rack stagger, drawer hover,
+handled selections, data-driven gauges, and bounded cable/packet loops.
+Routine view, cable, hover, and selection transitions are brief and eased;
+terminal power-on, line reveal, LEDs, and hardware cues keep their stepped
+character. The view transition has no animated fallback. There are no audio
+files.
 
 All loops pause when the page is hidden or their element is offscreen. Reduced
 motion disables every animation while retaining control state changes. With

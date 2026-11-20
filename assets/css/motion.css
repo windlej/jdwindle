@@ -21,16 +21,16 @@ html.motion-ready [data-view-transition="on"] .doc__plate {
 }
 
 @keyframes faceplate-out {
-  to { transform: translateX(-12px); opacity: 0; }
+  to { transform: translateX(-8px); opacity: 0; }
 }
 @keyframes faceplate-in {
-  from { transform: translateX(12px); opacity: 0; }
+  from { transform: translateX(8px); opacity: 0; }
 }
 html.motion-ready::view-transition-old(jd-faceplate) {
-  animation: faceplate-out 240ms steps(5, end) both;
+  animation: faceplate-out 110ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 html.motion-ready::view-transition-new(jd-faceplate) {
-  animation: faceplate-in 240ms steps(5, end) both;
+  animation: faceplate-in 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* 01 / lights on — JS creates this wall-only scrim once per session. */
@@ -43,7 +43,7 @@ html.motion-ready::view-transition-new(jd-faceplate) {
   opacity: 0;
 }
 html.motion-ready body[data-lights="on"].lights-running .lights-overlay {
-  animation: lights-on 1200ms steps(1, end) both;
+  animation: lights-on 600ms steps(1, end) both;
 }
 @keyframes lights-on {
   0% { opacity: 0.025; }
@@ -117,14 +117,14 @@ html.motion-ready body[data-terminal-boot="on"] .tty.is-booting .tty__screen::be
 .ghost-enter.is-visible:hover,
 .ghost-enter.is-visible:focus-visible { opacity: 1; }
 
-/* 04 / rack arrival: stepped slide, then LEDs. */
+/* 04 / rack arrival: eased slide, then LEDs. */
 html.motion-ready body[data-rack-arrival="on"] .units > li {
-  animation: unit-arrive 240ms steps(5, end) both;
+  animation: unit-arrive 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(1) { animation-delay: 0ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(2) { animation-delay: 60ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(3) { animation-delay: 120ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(4) { animation-delay: 180ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(2) { animation-delay: 40ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(3) { animation-delay: 80ms; }
+html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(4) { animation-delay: 120ms; }
 @keyframes unit-arrive {
   from { transform: translateY(-7px); opacity: 0.25; }
   to { transform: translateY(0); opacity: 1; }
@@ -184,7 +184,7 @@ html.motion-ready body[data-leds="on"] .unit.is-activity.activity-slow .unit__le
 
 /* 08 / drawer physicality */
 html.motion-ready body[data-hover-physicality="on"] .unit {
-  transition: transform 80ms steps(4, end);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.motion-ready body[data-hover-physicality="on"] .unit:hover,
 html.motion-ready body[data-hover-physicality="on"] .unit:focus-visible {
@@ -198,7 +198,7 @@ html.motion-ready body[data-hover-physicality="on"] .unit:active .unit__icon {
   transform: translateY(1px);
 }
 html.motion-ready body[data-hover-physicality="on"] .spine a {
-  transition: transform 80ms steps(4, end);
+  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 html.motion-ready body[data-hover-physicality="on"] .spine a:hover,
 html.motion-ready body[data-hover-physicality="on"] .spine a:focus-visible {
@@ -236,7 +236,7 @@ html.motion-ready body[data-hover-physicality="on"] .spine a:active {
 html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::before,
 html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::after {
   opacity: 1;
-  animation: handles-in 120ms steps(3, end) both;
+  animation: handles-in 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .unit--empty::before, .unit--empty::after { opacity: 1; }
 @keyframes handles-in {
@@ -271,7 +271,7 @@ html.motion-ready body[data-icon-frames="on"] .unit:focus-visible .unit__icon::a
 /* 11 / cable draws only after a nav click. */
 html.motion-ready body[data-patch-draw="on"].motion-cable-drawing [data-breakout-path] {
   stroke-dasharray: 1;
-  animation: cable-draw 480ms steps(6, end) both;
+  animation: cable-draw 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 @keyframes cable-draw {
   from { stroke-dashoffset: 1; }
@@ -330,7 +330,7 @@ html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving .jac
   height: 6px;
   background: var(--slate);
 }
-html.motion-ready body[data-sound="on"] .sound-switch i { transition: transform 80ms steps(4, end); }
+html.motion-ready body[data-sound="on"] .sound-switch i { transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1); }
 .engine__sound[aria-pressed="true"] .sound-switch i {
   transform: translateX(10px);
   background: var(--orange);
