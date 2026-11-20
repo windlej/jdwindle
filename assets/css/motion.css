@@ -1,18 +1,12 @@
 /* Motion layer for the mock. Every effect is opt-in per body data flag.
    Additions are transform/opacity-only; reduced motion leaves static state. */
 
-/* Existing caret blink is also an effect: JS opts it in, never markup alone. */
-html:not(.motion-ready) .cursor,
-html:not(.motion-ready) .wireframe__caret { animation: none; }
+/* Terminal caret motion is opt-in, never present in markup alone. */
+html:not(.motion-ready) .cursor { animation: none; }
 html.motion-ready body[data-terminal-atmosphere="on"] .tty .cursor {
   animation: blink var(--blink) steps(1) infinite;
 }
 html.motion-ready body:not([data-terminal-atmosphere="on"]) .tty .cursor { animation: none; }
-html.motion-ready body[data-empty-caret="on"] .wireframe__caret {
-  animation: blink 1.1s steps(1) infinite;
-}
-html.motion-ready body:not([data-empty-caret="on"]) .wireframe__caret { animation: none; }
-
 @view-transition { navigation: auto; }
 
 html.motion-ready [data-view-transition="on"] .rack__body,

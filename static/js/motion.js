@@ -237,8 +237,6 @@
   // 04. Staggered unit arrival is CSS-only once motion-ready is set.
   // Observe each unit as well, so animations pause when they are off-screen.
   if (observer && flags("rackArrival")) document.querySelectorAll(".units > li").forEach((unit) => observer.observe(unit));
-  if (observer) document.querySelectorAll(".wireframe").forEach((box) => observer.observe(box));
-
   // 12. Breakout plug seats, then gives its destination one LED tick.
   if (canAnimate && flags("cableArrival")) {
     document.querySelectorAll(".breakout").forEach((cable) => {

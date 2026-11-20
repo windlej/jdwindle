@@ -36,8 +36,10 @@ person uses small serif captions. Neither voice explains the interface.
 
 Plastic depth comes from hairline borders and inset bevels, not drop shadows.
 The wall bloom appears on home only; cables are a committed deterministic SVG
-behind the rack and never cross the reading column. The rack photo remains a
-wireframe placeholder until Jeremiah supplies the real image.
+behind the rack and never cross the reading column. The home faceplate depicts
+the three Lenovo ThinkCentre M70q Proxmox nodes as compact mono line art labeled
+`pve1`, `pve2`, and `pve3`. A real rack photo may replace the drawing when one is
+available.
 
 ## Typography
 
@@ -95,8 +97,8 @@ within article prose or code blocks.
 - The CSS is external and fingerprinted. The one external JS file is same-origin.
 - CSP permits only same-origin scripts/styles and data-image textures; there are
   no third-party requests or inline style/script attributes.
-- At 390px, the cropped-name panel shares a row with the compact photo
-  placeholder, bringing all four destination units into the first screen.
+- At 390px, the cropped-name panel shares a row with the compact three-node
+  drawing, bringing all four destination units into the first screen.
 - 390px layout stacks the rack, keeps terminal bezels, scrolls the calendar
   inside its own container, and reduces the breakout cable to a short stub.
 - Print output is white with prose and bordered monospace code.

@@ -26,8 +26,8 @@ it without marketing.
 - Network engineer, CCNA, Spokane Falls CC AAS in IT (2022).
 - Four years at one MSP supporting 100+ orgs and 3,000+ endpoints, then
   healthcare IT at Tegria.
-- Home lab: three Lenovo ThinkCentre mini PCs, Proxmox VE, EVE-NG,
-  containerlab, Tailscale subnet routers.
+- Home lab: three Lenovo ThinkCentre M70q mini PCs running Proxmox VE (`pve1`,
+  `pve2`, `pve3`), EVE-NG, containerlab, and Tailscale subnet routers.
 - Published posts are build notes and incident writeups. Lab guides and
   projects are still drafts; do not claim they are finished.
 - No invented metrics, customers, certifications, or lab capabilities.
