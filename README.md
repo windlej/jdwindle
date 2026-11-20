@@ -32,7 +32,6 @@ layouts/_default/            article, taxonomy, and code-block renderers
 assets/css/                  light tokens, fonts, site styles, motion
 static/fonts/                self-hosted Latin WOFF2 subsets
 static/js/motion.js          progressive enhancement; no libraries or audio
-static/img/wall-cables.svg   seeded static cable paths
 static/_headers              CSP, HSTS, cache and browser-security headers
 mock/                        approved standalone HTML/CSS/JS mock
 ```
@@ -52,8 +51,8 @@ finished state. The sound switch changes its readout only; no audio ships.
 
 The content security policy permits same-origin scripts and styles only. There
 are no third-party requests, analytics, inline scripts, or inline style
-attributes. SVG icons and diagrams are authored inline; wall cables are a
-committed SVG produced by `mock/gen-cables.mjs`.
+attributes. SVG icons and diagrams are authored inline. The wall around the rack
+is intentionally kept clear; the orange breakout cable is part of the navigation.
 
 ## URLs
 

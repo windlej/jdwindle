@@ -71,20 +71,8 @@ button, select { font: inherit; color: inherit; }
   background-color: var(--wall);
 }
 
-/* Wall cables sit behind everything, outside the rack column. */
-.wall-cables {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  width: 100%;
-  height: 100%;
-  opacity: var(--wall-cable-opacity);
-  pointer-events: none;
-}
-
 /* Warm bloom: home only, behind the rack top, under the grain. */
 .bloom { position: relative; isolation: isolate; z-index: 1; }
-.wall-cables { z-index: 0; }
 [data-bloom] .bloom::before {
   content: "";
   position: absolute;
@@ -237,6 +225,7 @@ button, select { font: inherit; color: inherit; }
   color: var(--ink);
   text-decoration: none;
 }
+.engine__name:visited { color: var(--ink); }
 .engine__name .light { font-weight: 300; }
 .engine__name .bold { font-weight: 800; margin-left: -0.02em; }
 .engine__sub {
@@ -396,65 +385,6 @@ button, select { font: inherit; color: inherit; }
   width: 6px; height: 6px;
   background: var(--led-green);
   border: 1px solid rgba(20, 24, 27, 0.35);
-}
-
-/* 9. name treatment ------------------------------------------------- */
-.name-block {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 0;
-  align-items: stretch;
-  margin-bottom: 14px;
-  border: 1px solid var(--plate-edge);
-  background: var(--plate);
-  overflow: hidden;
-}
-
-.name-cropped {
-  position: relative;
-  min-height: 210px;
-  overflow: hidden;
-  background: var(--plate);
-  border-right: 1px solid var(--plate-edge);
-}
-.name-cropped__graphic { position: absolute; inset: 0; width: 100%; height: 100%; }
-.name-cropped__caption {
-  position: absolute;
-  left: 12px; top: 10px;
-  font-family: var(--serif-sc);
-  font-size: var(--size-human);
-  letter-spacing: 0.06em;
-  color: var(--ink-2);
-  z-index: 1;
-}
-
-.rack-art {
-  position: relative;
-  margin: 12px;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  border: 1px solid var(--sage);
-  background: var(--plate);
-  min-height: 186px;
-}
-.rack-art__drawing {
-  margin: 0 0 12px;
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: clamp(7px, 0.9vw, 12px);
-  line-height: 1.04;
-  white-space: pre;
-}
-.rack-art__caption {
-  position: absolute;
-  left: 10px; bottom: 8px;
-  font-family: var(--serif-sc);
-  font-size: var(--size-human);
-  color: var(--ink-2);
-  letter-spacing: 0.04em;
-  background: var(--plate);
-  padding: 0 3px;
 }
 
 /* 10. writing log --------------------------------------------------- */
@@ -805,7 +735,7 @@ button, select { font: inherit; color: inherit; }
 
 /* home: leaves unit 01, crosses the rail into the wall, down, back in at lab */
 .rack__body { position: relative; }
-.breakout--home { left: -64px; top: 470px; width: 120px; height: 1000px; }
+.breakout--home { left: -64px; top: 206px; width: 120px; height: 1000px; }
 
 /* post: short stub from the spine unit into the faceplate */
 .reading { position: relative; }
@@ -1111,8 +1041,6 @@ button, select { font: inherit; color: inherit; }
 @media (max-width: 860px) {
   .units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .log { grid-template-columns: 1fr; }
-  .name-block { grid-template-columns: 1fr; }
-  .name-cropped { border-right: 0; border-bottom: 1px solid var(--plate-edge); }
   .reading { grid-template-columns: 1fr; }
   .spine {
     position: static;
@@ -1143,14 +1071,6 @@ button, select { font: inherit; color: inherit; }
   .engine__meta--date { display: none; }
   .section { padding: 18px 12px 22px; }
   .units { grid-template-columns: 1fr; }
-  .name-block { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); }
-  .name-cropped {
-    min-height: 132px;
-    border-right: 1px solid var(--plate-edge);
-    border-bottom: 0;
-  }
-  .rack-art { min-height: 108px; margin: 8px; }
-  .rack-art__drawing { font-size: 6px; margin-bottom: 8px; }
   .slots { grid-template-columns: repeat(4, minmax(0, 1fr)); padding-inline: 12px; }
   .unit__label { font-size: 14px; }
   .doc__plate { padding: 20px 14px 26px; }
@@ -1167,7 +1087,7 @@ button, select { font: inherit; color: inherit; }
 /* 21. print: plain white, terminals as bordered mono ----------------- */
 @media print {
   .wall { background: #fff; padding: 0; }
-  .wall-cables, .bloom::before, .bloom::after, .breakout, .rails, .rail,
+  .bloom::before, .bloom::after, .breakout, .rails, .rail,
   .engine, .skip, .spine, .slots, .endcap, .docend, .cursor { display: none !important; }
   .rack { display: block; border: 0; background: #fff; }
   .rack__body { background: #fff; }
@@ -1184,7 +1104,7 @@ button, select { font: inherit; color: inherit; }
 
 /* 22. forced colors ------------------------------------------------- */
 @media (forced-colors: active) {
-  .wall-cables, .bloom::before, .bloom::after, .name-cropped::after,
+  .bloom::before, .bloom::after,
   .tty__screen::after, .code__screen::after { display: none; }
   .plate, .unit, .slot, .month, .cal, .tty, .code, .spine a { border: 1px solid CanvasText; }
   .tty__screen { background: Canvas; color: CanvasText; }

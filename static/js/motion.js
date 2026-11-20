@@ -5,7 +5,7 @@
   const root = document.documentElement;
   const body = document.body;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const flagAliases = { engineReadout: "engineReadoutEnabled", wallPulse: "wallPulseEnabled", ghostEnter: "ghostEnterEnabled" };
+  const flagAliases = { engineReadout: "engineReadoutEnabled", ghostEnter: "ghostEnterEnabled" };
   const flags = (name) => body.dataset[flagAliases[name] || name] === "on";
   let canAnimate = !reduced.matches;
   const typingTimeouts = new Set();
@@ -131,12 +131,10 @@
         if (!entry.isIntersecting) {
           el.dataset.motionPaused = "true";
           if (el.classList.contains("tty")) stopPacketLoop(el);
-          if (el.classList.contains("wall-pulse-layer")) stopWallPulse();
           return;
         }
         delete el.dataset.motionPaused;
         if (el.classList.contains("tty")) bootTerminal(el);
-        if (el.classList.contains("wall-pulse-layer")) startWallPulse();
         if (el.matches("[data-gauge-value]")) el.classList.add("is-visible");
       });
     }, { threshold: 0.12 })
@@ -329,47 +327,17 @@
     });
   }
 
-  // 16. Wall pulse is home-only, offscreen-paused, and omitted on phones.
-  const pulseLayer = document.querySelector(".wall-pulse-layer");
-  const pulse = pulseLayer?.querySelector("[data-wall-pulse]");
-  let wallTimer = 0;
-  function stopWallPulse() {
-    if (wallTimer) window.clearTimeout(wallTimer);
-    wallTimer = 0;
-    if (pulse) pulse.classList.remove("is-pulsing");
-  }
-  function startWallPulse() {
-    if (!canAnimate || !flags("wallPulse") || !pulse || innerWidth <= 700 || document.hidden || pulseLayer?.dataset.motionPaused === "true" || wallTimer) return;
-    wallTimer = window.setTimeout(() => {
-      wallTimer = 0;
-      if (document.hidden || pulseLayer?.dataset.motionPaused === "true") return;
-      pulse.classList.remove("is-pulsing");
-      // Restart the CSS transform animation without changing layout.
-      void pulse.getBoundingClientRect();
-      pulse.classList.add("is-pulsing");
-      pulse.addEventListener("animationend", () => pulse.classList.remove("is-pulsing"), { once: true });
-      startWallPulse();
-    }, 20000);
-  }
-  if (observer && pulseLayer) observer.observe(pulseLayer);
-
   // Pause every loop on tab hide. Resume visible live surfaces only.
   function visibility() {
     if (document.hidden) {
       root.dataset.documentHidden = "true";
       terminals.forEach(stopPacketLoop);
-      stopWallPulse();
     } else {
       delete root.dataset.documentHidden;
       startPacketLoopForVisible();
-      if (pulseLayer && pulseLayer.dataset.motionPaused !== "true") startWallPulse();
     }
   }
   document.addEventListener("visibilitychange", visibility);
-  window.addEventListener("resize", () => {
-    if (innerWidth <= 700) stopWallPulse();
-    else if (!document.hidden && pulseLayer?.dataset.motionPaused !== "true") startWallPulse();
-  }, { passive: true });
 
   // If the preference changes while the page is open, complete transient text
   // and stop every running loop. State controls (sound/readout) remain usable.
@@ -387,7 +355,6 @@
       terminal.querySelectorAll(".boot-char").forEach((char) => char.classList.add("is-typed"));
     });
     terminals.forEach(stopPacketLoop);
-    stopWallPulse();
     observer?.disconnect();
   });
 
@@ -402,10 +369,6 @@
           startPacketLoop(terminal);
         }
       });
-      if (pulseLayer) {
-        const r = pulseLayer.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < innerHeight) startWallPulse();
-      }
     });
   }
 })();

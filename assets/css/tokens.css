@@ -10,7 +10,6 @@
   /* ---- room ---------------------------------------------------- */
   --wall: #dfe2dc;
   --wall-grain: 0.03;               /* feTurbulence layer opacity */
-  --wall-cable-opacity: 0.55;       /* coordinate with the SVG's own alphas */
 
   /* ---- faceplate: beige-cream plastic -------------------------- */
   --plate: #fbf8e8;

@@ -35,11 +35,9 @@ person uses small serif captions. Neither voice explains the interface.
 | `--ph-bg` | `#effbe8` | pale-phosphor code terminal |
 
 Plastic depth comes from hairline borders and inset bevels, not drop shadows.
-The wall bloom appears on home only; cables are a committed deterministic SVG
-behind the rack and never cross the reading column. The home faceplate depicts
-the three Lenovo ThinkCentre M70q Proxmox nodes as compact mono line art labeled
-`pve1`, `pve2`, and `pve3`. A real rack photo may replace the drawing when one is
-available.
+The wall stays quiet around the rack; the home-only bloom adds a little warmth,
+while the orange breakout cable remains tied to navigation. The home page leads
+straight into the rack and its destinations, without a separate hero illustration.
 
 ## Typography
 
@@ -48,7 +46,7 @@ available.
 - Silkscreen, 8px for machine labels and 9px for inner-spine navigation; 16px
   for unit numbers, caps only.
 - Spectral SC, 12.5px: numbered captions and section subtitles.
-- Spectral 300/700/800: engine lockup and cropped `jd` letters only.
+- Spectral 300/700/800: engine lockup only.
 
 All five families are self-hosted Latin WOFF2 subsets. No hosted font requests.
 Body text stays on a flat faceplate at a 68ch maximum measure; no serif display
@@ -78,8 +76,8 @@ headlines.
 The script is vanilla JS, about 5.2 KB gzipped, and every effect has an
 independent body `data-*` flag. Effects are restrained: one short lights-on,
 terminal power-on and factual line reveal, 40ms rack stagger, drawer hover,
-handled selections, data-driven gauges, and bounded cable/packet loops.
-Routine view, cable, hover, and selection transitions are brief and eased;
+handled selections, data-driven gauges, and bounded schematic packet loops.
+Routine view, hover, and selection transitions are brief and eased;
 terminal power-on, line reveal, LEDs, and hardware cues keep their stepped
 character. The view transition has no animated fallback. There are no audio
 files.
