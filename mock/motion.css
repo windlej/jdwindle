@@ -17,7 +17,7 @@ html.motion-ready body:not([data-empty-caret="on"]) .wireframe__caret { animatio
 
 html.motion-ready [data-view-transition="on"] .rack__body,
 html.motion-ready [data-view-transition="on"] .doc__plate {
-  view-transition-name: jd-faceplate;
+  view-transition-name: jdw-faceplate;
 }
 
 @keyframes faceplate-out {
@@ -26,10 +26,10 @@ html.motion-ready [data-view-transition="on"] .doc__plate {
 @keyframes faceplate-in {
   from { transform: translateX(12px); opacity: 0; }
 }
-html.motion-ready::view-transition-old(jd-faceplate) {
+html.motion-ready::view-transition-old(jdw-faceplate) {
   animation: faceplate-out 240ms steps(5, end) both;
 }
-html.motion-ready::view-transition-new(jd-faceplate) {
+html.motion-ready::view-transition-new(jdw-faceplate) {
   animation: faceplate-in 240ms steps(5, end) both;
 }
 
@@ -354,21 +354,26 @@ html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
 .map__packet.route-c { animation: packet-c 900ms steps(6, end) both; }
 @keyframes packet-a {
   from { transform: translate(0, 0); }
-  25% { transform: translate(90px, 22px); }
-  55% { transform: translate(190px, 52px); }
-  100% { transform: translate(300px, 12px); }
+  20% { transform: translate(44px, 0); }
+  40% { transform: translate(44px, 48px); }
+  60% { transform: translate(180px, 48px); }
+  80% { transform: translate(180px, 0); }
+  100% { transform: translate(258px, 0); }
 }
 @keyframes packet-b {
-  from { transform: translate(0, 52px); }
-  30% { transform: translate(100px, 24px); }
-  65% { transform: translate(212px, 0); }
-  100% { transform: translate(300px, 40px); }
+  from { transform: translate(0, 48px); }
+  25% { transform: translate(60px, 48px); }
+  50% { transform: translate(180px, 48px); }
+  75% { transform: translate(180px, 0); }
+  100% { transform: translate(258px, 0); }
 }
 @keyframes packet-c {
-  from { transform: translate(0, 104px); }
-  25% { transform: translate(110px, 72px); }
-  65% { transform: translate(220px, 48px); }
-  100% { transform: translate(300px, 92px); }
+  from { transform: translate(0, 96px); }
+  20% { transform: translate(44px, 96px); }
+  40% { transform: translate(44px, 48px); }
+  60% { transform: translate(180px, 48px); }
+  80% { transform: translate(180px, 96px); }
+  100% { transform: translate(258px, 96px); }
 }
 
 /* 16 / single wall cable pulse. Static art remains if JS is disabled. */

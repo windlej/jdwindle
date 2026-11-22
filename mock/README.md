@@ -115,10 +115,10 @@ does not reuse the terminal styling; the border leak was caught and fixed.
 **Type.** IBM Plex Sans 17.5/1.65 for body. Silkscreen only at 8px and 16px,
 caps, for machine labels, rails, gauges, and title strips — never a sentence.
 Spectral SC 12.5px at 0.06em for captions and section subtitles. Spectral 800
-for the cropped letters, 300+800 for the `jd`/`windle` lockup. Plex Mono for
+for the cropped letters, 300+800 for the `jdw`/`indle` lockup. Plex Mono for
 terminals and inline code. Five families total, all self-hosted.
 
-**Name treatment.** Cropped `jd` at up to 280px, sitting on the bottom edge and
+**Name treatment.** Cropped `jdw` at up to 280px, sitting on the bottom edge and
 cut by the plate, with a halftone dot pattern clipped to the letterforms using
 `background-clip: text`. The photo placeholder is the wireframe box: sage border,
 two diagonal lines, eight 6px handles, a blinking caret, and `rack photo .

@@ -43,7 +43,7 @@
         <!-- the only global header -->
         <header class="engine" aria-label="jdwindle dot com">
           <div>
-            <a class="engine__name" href="#main"><span class="light">jd</span><span class="bold">windle</span></a>
+            <a class="engine__name" href="#main"><span class="light">jdw</span><span class="bold">indle</span></a>
             <p class="engine__sub">network engineer . three-node proxmox lab</p>
           </div>
           <div class="engine__right">
@@ -67,8 +67,8 @@
           <div class="section section--flush">
             <div class="name-block">
               <div class="name-cropped">
-                <p class="name-cropped__letters" data-text="jd">jd</p>
-                <p class="name-cropped__caption">[jd] . cropped, as asked</p>
+                <p class="name-cropped__letters" data-text="jdw">jdw</p>
+                <p class="name-cropped__caption">[jdw] . cropped, as asked</p>
               </div>
               <div class="wireframe" role="img" aria-label="placeholder for a photo of the real rack">
                 <span class="handle handle--nw"></span>
@@ -330,61 +330,58 @@
                   <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
                 </div>
                 <div class="tty__body">
-                  <p class="tty__line" data-boot-line><span class="tty__prompt"><b>jd@pve1</b>:~$</span> pvecm status --brief</p>
+                  <p class="tty__line" data-boot-line><span class="tty__prompt"><b>jdw@pve1</b>:~$</span> pvecm status --brief</p>
                   <p class="tty__line tty__dim" data-boot-line>name: lab . nodes: 3 . quorate: yes</p>
                   <p class="tty__line tty__dim" data-boot-line>ha: none . ceph: none . shared: none</p>
                   <p class="tty__line tty__dim">as of 2026-11-17 . values typed by hand</p>
 
-                  <p class="tty__line tty__prompt tty__sp"><b>jd@pve1</b>:~$ nodes --state</p>
+                  <p class="tty__line tty__prompt tty__sp"><b>jdw@pve1</b>:~$ nodes --state</p>
                   <p class="tty__row tty__row--sel"><span>pve1</span><span>unknown</span></p>
                   <p class="tty__row"><span>pve2</span><span>unknown</span></p>
                   <p class="tty__row"><span>pve3</span><span>unknown</span></p>
 
                   <div class="map" aria-label="lab map">
-                    <svg class="map__svg" viewBox="0 0 420 168" role="img" aria-labelledby="map-title map-desc">
+                    <svg class="map__svg" viewBox="0 0 420 168" role="img" aria-labelledby="map-title map-desc" dominant-baseline="central">
                       <title id="map-title">lab map: three nodes into a bridge</title>
                       <desc id="map-desc">pve1, pve2, pve3 each connect to vmbr1. state values are pending.</desc>
 
                       <!-- nodes -->
                       <!-- dots are neutral until you supply states -->
                       <g>
-                        <circle cx="26" cy="30" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
-                        <text x="42" y="34" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve1</text>
-                        <text x="42" y="47" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                        <circle cx="18" cy="36" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="34" y="36" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve1</text>
+                        <text x="34" y="49" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
                       </g>
                       <g>
-                        <circle cx="26" cy="82" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
-                        <text x="42" y="86" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve2</text>
-                        <text x="42" y="99" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                        <circle cx="18" cy="84" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="34" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve2</text>
+                        <text x="34" y="97" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
                       </g>
                       <g>
-                        <circle cx="26" cy="134" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
-                        <text x="42" y="138" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve3</text>
-                        <text x="42" y="151" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
+                        <circle cx="18" cy="132" r="8" fill="#14181b" stroke="#ffffff" stroke-width="1.5"/>
+                        <text x="34" y="132" font-family="IBM Plex Mono, monospace" font-size="11" fill="#ffffff">pve3</text>
+                        <text x="34" y="145" font-family="IBM Plex Mono, monospace" font-size="9" fill="#bfe9ff">[state]</text>
                       </g>
 
                       <!-- wires into the bridge -->
-                      <path d="M34 30 H120 V82" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
-                      <path d="M34 82 H120" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
-                      <path d="M34 134 H120 V82" fill="none" stroke="#bfe9ff" stroke-width="1.2" stroke-dasharray="3 3"/>
+                      <path d="M64 36 H108 M64 84 H108 M64 132 H108" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
+                      <path d="M108 36 V132 M108 84 H124" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
 
                       <!-- bridge -->
-                      <rect x="120" y="62" width="76" height="40" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                      <text x="158" y="79" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ffffff">vmbr1</text>
-                      <text x="158" y="93" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#bfe9ff">10.10.n.0/24</text>
+                      <rect x="124" y="64" width="84" height="40" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+                      <text x="166" y="77" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#ffffff">vmbr1</text>
+                      <text x="166" y="91" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="8" fill="#bfe9ff">10.10.n.0/24</text>
 
                       <!-- out -->
-                      <path d="M196 82 H244" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
-                      <path d="M244 82 V42 H286" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
-                      <path d="M244 82 V122 H286" fill="none" stroke="#bfe9ff" stroke-width="1.2" stroke-dasharray="3 3"/>
+                      <path d="M208 84 H244 M244 36 V132 M244 36 H260 M244 132 H260" fill="none" stroke="#bfe9ff" stroke-width="1.2"/>
 
-                      <rect x="286" y="30" width="96" height="24" fill="none" stroke="#ffffff" stroke-width="1.2"/>
-                      <text x="334" y="46" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">edge</text>
+                      <rect x="260" y="24" width="124" height="24" fill="none" stroke="#ffffff" stroke-width="1.2"/>
+                      <text x="322" y="36" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">edge</text>
 
-                      <rect x="286" y="110" width="96" height="24" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
-                      <text x="334" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">tailnet</text>
+                      <rect x="260" y="120" width="124" height="24" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-dasharray="2 2"/>
+                      <text x="322" y="132" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#ffffff">tailnet</text>
 
-                      <circle class="map__packet" data-packet r="3" cx="34" cy="30" fill="#d8f23a" stroke="#14181b" stroke-width="1" aria-hidden="true"/>
+                      <circle class="map__packet" data-packet r="3" cx="64" cy="36" fill="#d8f23a" stroke="#14181b" stroke-width="1" aria-hidden="true"/>
                     </svg>
 
                     <div class="map__key">
@@ -396,7 +393,7 @@
                     </div>
                   </div>
 
-                  <p class="tty__line tty__prompt"><b>jd@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
+                  <p class="tty__line tty__prompt"><b>jdw@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
                 </div>
                 <button class="ghost-enter" type="button" data-ghost-enter hidden>enter</button>
               </div>

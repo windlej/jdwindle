@@ -638,7 +638,7 @@ button, select { font: inherit; color: inherit; }
   padding: 10px 0 4px;
 }
 .map__svg { width: 100%; height: auto; }
-.map__wire { fill: none; stroke: var(--tty-dim); stroke-width: 1.2; }
+.map__wire { fill: none; stroke: var(--tty-dim); stroke-width: 1.2; stroke-linecap: butt; stroke-linejoin: miter; }
 .map__box { fill: transparent; stroke: var(--tty-text); stroke-width: 1.2; }
 .map__box--dashed { stroke-dasharray: 2 2; }
 .map__bright, .map__dim { font-family: var(--mono); }

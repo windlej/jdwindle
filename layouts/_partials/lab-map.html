@@ -1,27 +1,29 @@
 {{- $lab := site.Data.lab -}}
 <div class="map" aria-label="Proxmox lab map">
-  <svg class="map__svg" viewBox="0 0 420 168" role="img" aria-labelledby="lab-map-title lab-map-desc">
+  <svg class="map__svg" viewBox="0 0 420 168" role="img" aria-labelledby="lab-map-title lab-map-desc" dominant-baseline="central">
     <title id="lab-map-title">pve1, pve2, pve3 and vmbr1</title>
     <desc id="lab-map-desc">Three Proxmox nodes connect through vmbr1. Node states are read from data/lab.yaml.</desc>
+    {{- /* Shared centerlines: 36 / 84 / 132. Left bus at x=108, clear of the labels and the bridge stroke. */ -}}
     {{- range $i, $node := $lab.nodes -}}
-      {{- $y := add 30 (mul $i 52) -}}
+      {{- $y := add 36 (mul $i 48) -}}
       {{- $stateClass := printf "node-dot--%s" (urlize $node.status) -}}
       <g>
-        <circle class="node-dot {{ $stateClass }}" cx="26" cy="{{ $y }}" r="8"></circle>
-        <text class="map__bright" x="42" y="{{ add $y 4 }}">{{ $node.name }}</text>
-        <text class="map__dim" x="42" y="{{ add $y 17 }}">{{ $node.status }}</text>
+        <circle class="node-dot {{ $stateClass }}" cx="18" cy="{{ $y }}" r="8"></circle>
+        <text class="map__bright" x="34" y="{{ $y }}">{{ $node.name }}</text>
+        <text class="map__dim" x="34" y="{{ add $y 13 }}">{{ $node.status }}</text>
       </g>
-      <path class="map__wire" d="M34 {{ $y }} H120 V82"></path>
+      <path class="map__wire" d="M64 {{ $y }} H108"></path>
     {{- end -}}
-    <rect class="map__box" x="120" y="62" width="76" height="40"></rect>
-    <text class="map__bright" x="158" y="79" text-anchor="middle">vmbr1</text>
-    <text class="map__dim" x="158" y="93" text-anchor="middle">10.10.n.0/24</text>
-    <path class="map__wire" d="M196 82 H244 M244 82 V42 H286 M244 82 V122 H286" fill="none"></path>
-    <rect class="map__box" x="286" y="30" width="96" height="24"></rect>
-    <text class="map__bright" x="334" y="46" text-anchor="middle">nat / edge</text>
-    <rect class="map__box map__box--dashed" x="286" y="110" width="96" height="24"></rect>
-    <text class="map__bright" x="334" y="126" text-anchor="middle">tailscale</text>
-    <circle class="map__packet" data-packet r="3" cx="34" cy="30" aria-hidden="true"></circle>
+    <path class="map__wire" d="M108 36 V132 M108 84 H124"></path>
+    <rect class="map__box" x="124" y="64" width="84" height="40"></rect>
+    <text class="map__bright" x="166" y="77" text-anchor="middle">vmbr1</text>
+    <text class="map__dim" x="166" y="91" text-anchor="middle">10.10.n.0/24</text>
+    <path class="map__wire" d="M208 84 H244 M244 36 V132 M244 36 H260 M244 132 H260" fill="none"></path>
+    <rect class="map__box" x="260" y="24" width="124" height="24"></rect>
+    <text class="map__bright" x="322" y="36" text-anchor="middle">nat / edge</text>
+    <rect class="map__box map__box--dashed" x="260" y="120" width="124" height="24"></rect>
+    <text class="map__bright" x="322" y="132" text-anchor="middle">tailscale</text>
+    <circle class="map__packet" data-packet r="3" cx="64" cy="36" aria-hidden="true"></circle>
   </svg>
   <div class="map__key">
     <p class="map__key-title">key :</p>
