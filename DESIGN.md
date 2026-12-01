@@ -54,11 +54,12 @@ headlines.
 
 ## Composition
 
-- Engine strip is the only global header. It shows the site lockup, live date,
-  sound state, and the hover/focus readout. The sound control is silent state,
-  not an audio player.
-- Home units are real navigation links in a real `<nav>`: Writing, Lab, About,
-  Contact. Each has a two-digit number, pixel icon, and one short caption.
+- Engine strip is the only global header: the site lockup and one plain line.
+  No date, sound switch, or readout.
+- Home opens with the person: name, a short first-person intro, and resume and
+  contact links. Then the units, three selected case studies, and the log.
+- Home units are real navigation links in a real `<nav>`: Work, Writing, Lab,
+  About, Contact. Each has a two-digit number, pixel icon, and one short caption.
 - Inner pages have a keyboard-accessible spine with the current unit marked.
 - Writing groups posts by month with native `<details>`, `::.YYYY.MM.DD` entries,
   a build-time calendar table, and a labeled jump select. A visible link list

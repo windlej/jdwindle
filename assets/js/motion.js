@@ -52,47 +52,6 @@
     if (!visited.includes(pageKey)) writeVisited([...visited, pageKey]);
   }
 
-  // The brief's sound switch is a state readout only. No audio ships.
-  if (flags("sound")) {
-    document.querySelectorAll("[data-sound-toggle]").forEach((button) => {
-      button.addEventListener("click", () => {
-        const on = button.getAttribute("aria-pressed") !== "true";
-        button.setAttribute("aria-pressed", String(on));
-        button.setAttribute("aria-label", `sound ${on ? "on" : "off"}; toggle sound state`);
-        const state = button.querySelector("[data-sound-state]");
-        if (state) state.textContent = on ? "on" : "off";
-        body.dataset.soundState = on ? "on" : "off";
-      });
-    });
-  }
-
-  // Date is machine output, filled once. Hover/focus writes into the same strip.
-  if (flags("engineReadout")) {
-    const date = document.querySelector(".engine__meta--date");
-    if (date) {
-      const now = new Date();
-      date.textContent = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join(".");
-    }
-    const output = document.querySelector(".engine__readout[data-engine-readout]");
-    const links = document.querySelectorAll(".unit, .spine a, .cal a");
-    const labelFor = (link) => {
-      const matchingEntry = [...document.querySelectorAll(".entry")].find((entry) => entry.getAttribute("href") === link.getAttribute("href"));
-      const title = link.querySelector(".unit__label")?.textContent ||
-        matchingEntry?.querySelector(".entry__title")?.textContent ||
-        link.querySelector(".entry__title")?.textContent ||
-        link.getAttribute("aria-label") || link.textContent;
-      return title.trim().replace(/\s+/g, " ").toLowerCase();
-    };
-    const show = (link) => { if (output) output.textContent = labelFor(link); };
-    links.forEach((link) => {
-      link.addEventListener("pointerenter", () => show(link));
-      link.addEventListener("focus", () => show(link));
-      const clear = () => { if (output) output.textContent = ""; };
-      link.addEventListener("pointerleave", clear);
-      link.addEventListener("blur", clear);
-    });
-  }
-
   // Any key or pointer action skips the short lights-on prelude / ghost key.
   function dismissTransient() {
     const overlay = document.querySelector(".lights-overlay");

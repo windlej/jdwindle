@@ -1,0 +1,20 @@
+{{ define "main" }}
+<main id="main" class="doc" tabindex="-1">
+  <article class="plate doc__plate" aria-labelledby="post-title" data-page-key="{{ .RelPermalink }}">
+    <p class="doc__kicker">case study <span class="slash"> . </span> {{ .Params.employer }} <span class="slash"> . </span> {{ .Params.period }}</p>
+    <h1 id="post-title">{{ .Title }}</h1>
+    <div class="doc__rule" aria-hidden="true"></div>
+    <dl class="facts">
+      {{ with .Params.role }}<div><dt>role</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.environment }}<div><dt>environment</dt><dd>{{ . }}</dd></div>{{ end }}
+      {{ with .Params.stack }}<div><dt>stack</dt><dd>{{ delimit . ", " }}</dd></div>{{ end }}
+      {{ with .Params.result }}<div><dt>result</dt><dd>{{ . }}</dd></div>{{ end }}
+    </dl>
+    <div class="prose">{{ .Content }}</div>
+    <nav class="docend" aria-label="more work">
+      {{ with .NextInSection }}<a href="{{ .RelPermalink }}"><span aria-hidden="true">→</span> {{ .Title }}</a>{{ end }}
+      <a href="{{ "/work/" | relURL }}"><span aria-hidden="true">←</span> all work</a>
+    </nav>
+  </article>
+</main>
+{{ end }}

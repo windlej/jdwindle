@@ -1,8 +1,9 @@
 # jdwindle.com
 
 Jeremiah Windle's personal site. Hugo renders a light-only rack interface with
-four destinations: Writing, Lab, About, and Contact. The home page is the rack;
-inner pages use its narrow spine. The approved static mock remains in `mock/`.
+five destinations: Work, Writing, Lab, About, and Contact. The home page opens
+with a short intro, the destination units, selected case studies, and the
+writing log; inner pages use the rack's narrow spine. The approved static mock remains in `mock/`.
 
 ## Build
 
@@ -21,11 +22,13 @@ Cloudflare Pages builds with `hugo --gc --minify`, publishes `public/`, and pins
 
 ```
 content/                     writing, lab, about, contact, certification data
-data/nav.yaml                four rack destinations and their captions/icons
+data/nav.yaml                five rack destinations and their captions/icons
 data/lab.yaml                hand-maintained node and cluster state
 data/certs.yaml              certification status and planned dates
 layouts/baseof.html          one engine strip, rack/spine shell, no footer
-layouts/home.html            rack, writing index, and lab terminal
+layouts/home.html            intro, units, selected work, writing index
+layouts/work/                case study list and single layout
+content/work/                case studies (weight sets order; Tegria ones stay draft until cleared)
 layouts/_partials/           engine, nav, calendar, lab map, terminals, icons
 layouts/blog/                build-time month groups and calendar
 layouts/_default/            article, taxonomy, and code-block renderers
@@ -47,7 +50,7 @@ are available.
 Motion is vanilla JS and CSS, under 12 KB gzipped for the script. Every effect
 has a body `data-*` flag and can be disabled by setting it to `off`. Reduced
 motion disables the effects; with JavaScript disabled the HTML remains in its
-finished state. The sound switch changes its readout only; no audio ships.
+finished state.
 
 The content security policy permits same-origin scripts and styles only. There
 are no third-party requests, analytics, inline scripts, or inline style
@@ -58,7 +61,7 @@ is intentionally kept clear; the orange breakout cable is part of the navigation
 
 Published post URLs, taxonomies, RSS, sitemap, contact, and downloadable resume
 remain available. `/resume/` redirects to `/about/`; `/projects/` redirects to
-`/lab/`; `/lab-guides/` redirects to `/blog/`. Draft project and guide files
+`/work/`; `/lab-guides/` redirects to `/blog/`. Draft project and guide files
 remain in the repository but are not published as empty sections.
 
 Before deployment, verify a clean production build, the four aliases, the 404,

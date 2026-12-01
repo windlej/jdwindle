@@ -2,10 +2,9 @@
   <ul class="units">
     {{- range site.Data.nav -}}
       {{- $section := strings.Trim .url "/" -}}
-      {{- $homeHighlight := and $.IsHome (eq .label "writing") -}}
-      {{- $current := eq $.Section $section -}}
+            {{- $current := eq $.Section $section -}}
       <li>
-        <a class="unit{{ if $homeHighlight }} unit--active{{ end }}" href="{{ .url | relURL }}"{{ if $current }} aria-current="page"{{ end }}>
+        <a class="unit" href="{{ .url | relURL }}"{{ if $current }} aria-current="page"{{ end }}>
           {{ partial "unit-icon.html" .icon }}
           <span class="unit__text">
             <span class="unit__no">unit {{ .number }}</span>

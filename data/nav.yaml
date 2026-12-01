@@ -1,20 +1,25 @@
 - number: "01"
+  label: work
+  url: /work/
+  icon: binder
+  caption: case studies from production
+- number: "02"
   label: writing
   url: /blog/
   icon: rj45
-  caption: the log, dated
-- number: "02"
+  caption: build notes and incidents
+- number: "03"
   label: lab
   url: /lab/
   icon: sfp
-  caption: pve1 pve2 pve3
-- number: "03"
+  caption: three-node proxmox cluster
+- number: "04"
   label: about
   url: /about/
   icon: drive
-  caption: who keeps the nodes
-- number: "04"
+  caption: experience and resume
+- number: "05"
   label: contact
   url: /contact/
   icon: patch
-  caption: three addresses
+  caption: email, github, linkedin

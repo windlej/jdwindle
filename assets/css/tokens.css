@@ -80,14 +80,12 @@
   /* ---- type ---------------------------------------------------- */
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --pixel: "Silkscreen", "IBM Plex Mono", monospace;
   --serif: "Spectral", Georgia, serif;
-  --serif-sc: "Spectral SC", "Spectral", Georgia, serif;
 
   --size-body: 17.5px;
-  --size-machine: 8px;              /* Silkscreen small: labels, rails */
-  --size-machine-lg: 16px;          /* Silkscreen large: names, titles */
-  --size-human: 12.5px;             /* Spectral SC captions */
+  --size-machine: 11.5px;           /* small uppercase labels */
+  --size-machine-lg: 16px;          /* section and unit titles */
+  --size-human: 13.5px;             /* captions and kickers */
   --size-tty: 13px;
 
   /* ---- structure ----------------------------------------------- */

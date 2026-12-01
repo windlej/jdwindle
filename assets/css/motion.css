@@ -328,51 +328,8 @@ html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving :is(
   to { transform: translateX(0); }
 }
 
-/* 13 / engine readout and switch are state, not a tooltip. */
-.engine__readout {
-  max-width: 24ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  color: var(--ink-2);
-}
+/* 13 / engine strip on inner pages */
 .engine--post { max-width: var(--rack-max); margin: 0 auto 12px; border: 1px solid var(--plate-edge); }
-.engine__sound {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: var(--ink-2);
-  font: inherit;
-  letter-spacing: inherit;
-  text-transform: uppercase;
-  cursor: pointer;
-  min-height: 28px;
-  padding: 3px 2px;
-}
-.engine__sound .off { color: var(--maroon); }
-.sound-switch {
-  width: 20px;
-  height: 10px;
-  display: inline-flex;
-  align-items: center;
-  padding: 1px;
-  border: 1px solid var(--slate);
-  background: var(--slot);
-}
-.sound-switch i {
-  display: block;
-  width: 6px;
-  height: 6px;
-  background: var(--slate);
-}
-html.motion-ready body[data-sound="on"] .sound-switch i { transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1); }
-.engine__sound[aria-pressed="true"] .sound-switch i {
-  transform: translateX(10px);
-  background: var(--orange);
-}
 
 /* 14 / data-derived gauges: JS adds only the data-value class. */
 .gauge__fill { transform-origin: left center; transform: scaleX(1); }
@@ -443,8 +400,6 @@ html[data-document-hidden="true"] *::after,
 }
 
 @media (max-width: 700px) {
-  .engine__readout { display: none; }
-  .breakout--home { left: -22px; width: 42px; height: 120px; top: 188px; }
   .breakout--post { left: 0; top: 64px; width: 16px; height: 22px; }
 }
 

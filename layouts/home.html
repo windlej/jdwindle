@@ -1,36 +1,31 @@
 {{ define "main" }}
 <main id="main" class="home" tabindex="-1">
-  <svg class="breakout breakout--home" viewBox="0 0 120 1000" aria-hidden="true" focusable="false">
-    <path data-breakout-path pathLength="1" d="M112 22 C 86 30, 12 44, 10 128 L 10 870 C 12 944, 74 960, 112 968"></path>
-    <rect class="plug" x="106" y="14" width="10" height="16" rx="1"></rect>
-    <rect class="jack" x="104" y="960" width="14" height="16" rx="1"></rect>
-    <rect class="plug" x="108" y="962" width="6" height="12" rx="1"></rect>
-  </svg>
+  <section class="section intro" aria-labelledby="intro-title">
+    <h1 class="intro__title" id="intro-title">Jeremiah Windle</h1>
+    <div class="prose intro__body">{{ .Content }}</div>
+    <p class="intro__links">
+      <a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a>
+      <span aria-hidden="true"> . </span><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+      <span aria-hidden="true"> . </span><a href="{{ site.Params.github }}" rel="me noopener">github</a>
+      <span aria-hidden="true"> . </span><a href="{{ site.Params.linkedin }}" rel="me noopener">linkedin</a>
+    </p>
+  </section>
 
-  <section class="section" aria-labelledby="rack-title">
+  <section class="section section--flush" aria-label="site sections">
+    {{ partial "nav-units.html" . }}
+  </section>
+
+  {{ with where (where site.RegularPages "Section" "work") "Draft" false }}
+  <section class="section" aria-labelledby="work-title">
     <div class="section__head">
       <span class="section__num">01</span>
-      <h1 class="section__title" id="rack-title">rack</h1>
-      <span class="section__caption">four units, top to bottom</span>
+      <h2 class="section__title" id="work-title">selected work</h2>
     </div>
-    {{ partial "nav-units.html" . }}
-    <div class="slots" aria-hidden="true">
-      <span class="slot"></span><span class="slot"></span><span class="slot"></span>
-      <span class="slot"></span><span class="slot"></span><span class="slot"></span>
-      <span class="slots__label">unit 05 . spare</span>
-    </div>
+    {{ partial "case-list.html" (first 3 .ByWeight) }}
+    <p class="caption-below"><a href="{{ "/work/" | relURL }}">all case studies and work in progress</a></p>
   </section>
+  {{ end }}
 
   {{ partial "writing-index.html" (dict "number" "02") }}
-
-  <section class="section" aria-labelledby="lab-title">
-    <div class="section__head">
-      <span class="section__num">03</span>
-      <h2 class="section__title" id="lab-title">lab</h2>
-      <span class="section__caption">three nodes, by hand</span>
-    </div>
-    {{ partial "lab-terminal.html" (dict "id" "home-lab" "home" true) }}
-    <p class="section__caption caption-below"><a href="{{ "/lab/" | relURL }}">lab details</a> . statuses are read from data/lab.yaml</p>
-  </section>
 </main>
 {{ end }}

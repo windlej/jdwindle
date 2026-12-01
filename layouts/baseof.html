@@ -4,12 +4,8 @@
 {{- $motionPage := "page" -}}
 {{- if .IsHome -}}{{- $motionPage = "home" -}}{{- else if eq .Section "blog" -}}{{- $motionPage = "post" -}}{{- end -}}
 <body data-motion-page="{{ $motionPage }}"{{ if .IsHome }} data-bloom="home"{{ end }}
-  data-lights="on" data-terminal-boot="on" data-ghost-enter-enabled="on"
-  data-rack-arrival="on" data-view-transition="on" data-terminal-atmosphere="on"
-  data-leds="on" data-hover-physicality="on" data-selection-handles="on"
-  data-icon-frames="on" data-patch-draw="on" data-cable-arrival="on"
-  data-engine-readout-enabled="on" data-gauges="on" data-packets="on"
-  data-residue="on" data-sound="on">
+  data-view-transition="on" data-leds="on" data-hover-physicality="on"
+  data-patch-draw="on" data-cable-arrival="on">
   {{ partial "skip-link.html" . }}
   <div class="wall">
     {{ if .IsHome }}
@@ -19,10 +15,6 @@
           <div class="rack__body">
             {{ partial "engine.html" . }}
             {{ block "main" . }}{{ end }}
-            <div class="endcap" aria-hidden="true">
-              <span>jdw-rack . 19 in</span>
-              <span>four units . one cluster</span>
-            </div>
           </div>
           {{ partial "rails.html" }}
         </div>
