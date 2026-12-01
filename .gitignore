@@ -4,6 +4,7 @@ resources/
 .DS_Store
 node_modules/
 .impeccable/
+.unslop-anything/
 *.log
 .env
 hugo_stats.json
