@@ -115,25 +115,25 @@ html.motion-ready body[data-terminal-boot="on"] .tty.is-booting .tty__screen::be
 
 /* 03 / ghost enter — non-modal; JS exposes then dismisses on input. */
 .ghost-enter[hidden] { display: none; }
+/* Sits in the last prompt line, after the cursor. Negative block margins keep
+   the 24px target inside the line box, so showing it never shifts the layout. */
 .ghost-enter.is-visible {
-  display: block;
-  position: absolute;
-  right: 22px;
-  bottom: 22px;
-  z-index: 4;
-  padding: 6px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.55);
+  display: inline-block;
+  vertical-align: middle;
+  min-height: 24px;
+  margin: -3px 0 -3px 12px;
+  padding: 3px 8px;
+  border: 1px solid var(--tty-text);
   border-radius: 2px;
-  color: rgba(255, 255, 255, 0.72);
+  color: var(--tty-text);
   background: transparent;
-  font-family: var(--pixel);
-  font-size: 8px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0.72;
+  font-family: var(--mono);
+  font-size: inherit;
+  line-height: 16px;
 }
-.ghost-enter.is-visible:hover,
-.ghost-enter.is-visible:focus-visible { opacity: 1; }
+.ghost-enter.is-visible:hover { background: rgba(255, 255, 255, 0.12); }
+/* The site's orange ring is ~1.5:1 on cobalt; use the terminal's cursor color. */
+.ghost-enter.is-visible:focus-visible { outline-color: var(--acid); }
 
 /* 04 / rack arrival: eased slide, then LEDs. */
 html.motion-ready body[data-rack-arrival="on"] .units > li {
@@ -417,6 +417,7 @@ html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
 /* 17 / visited residue, faint and stepped; storage is optional. */
 .unit[data-visited="true"],
 .spine a[data-visited="true"] {
+  /* unslop-anything-ignore glow-shadow: 2px hard offset visited mark, not a glow */
   box-shadow: 2px 2px 0 rgba(127, 42, 42, 0.12), inset 0 1px 0 var(--plate-hi), inset 0 -2px 0 var(--plate-lo);
 }
 .entry[data-visited="true"] .entry__prefix { text-shadow: 2px 0 rgba(127, 42, 42, 0.12); }

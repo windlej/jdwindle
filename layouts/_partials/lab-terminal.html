@@ -17,8 +17,7 @@
       {{- end }}
 
       {{ partial "lab-map.html" . }}
-      <p class="tty__line tty__prompt"><b>jdw@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
+      <p class="tty__line tty__prompt"><b>jdw@pve1</b>:~$ <span class="cursor" aria-hidden="true"></span>{{ if .home }}<button class="ghost-enter" type="button" data-ghost-enter hidden>enter</button>{{ end }}</p>
     </div>
-    {{ if .home }}<button class="ghost-enter" type="button" data-ghost-enter hidden>enter</button>{{ end }}
   </div>
 </div>

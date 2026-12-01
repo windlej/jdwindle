@@ -53,7 +53,7 @@ button, select { font: inherit; color: inherit; }
   background: var(--plate);
   border: 1px solid var(--ink);
   font-family: var(--pixel);
-  font-size: var(--size-machine);
+  font-size: var(--size-machine-lg);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink);
@@ -234,6 +234,7 @@ button, select { font: inherit; color: inherit; }
   font-size: var(--size-human);
   letter-spacing: 0.06em;
   color: var(--ink-2);
+  text-wrap: balance;
 }
 
 .engine__right {
@@ -258,6 +259,7 @@ button, select { font: inherit; color: inherit; }
 /* 6. sections: number + caption ------------------------------------- */
 .section--flush { padding-bottom: 0; }
 .caption-below { display: block; margin-top: 10px; text-align: left; }
+.caption-below a { display: inline-block; padding-block: 3px; }
 .tty__sp { margin-top: 8px; }
 .section {
   position: relative;
@@ -1065,9 +1067,10 @@ button, select { font: inherit; color: inherit; }
   .rail__u { font-size: 7px; }
   .engine { padding: 9px 10px 8px; align-items: flex-start; }
   .engine__name { font-size: 24px; }
-  .engine__sub { display: none; }
   .engine__right { gap: 8px; padding-bottom: 1px; }
-  .engine__meta { gap: 7px; font-size: 7px; white-space: nowrap; }
+  .engine__meta { gap: 7px; white-space: nowrap; }
+  /* iOS zooms into any field under 16px on focus. */
+  .jump select { font-size: var(--size-machine-lg); }
   .engine__meta--date { display: none; }
   .section { padding: 18px 12px 22px; }
   .units { grid-template-columns: 1fr; }

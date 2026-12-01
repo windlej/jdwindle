@@ -36,6 +36,6 @@
       </div>
     {{ end }}
   </div>
-  <script src="{{ "js/motion.js" | relURL }}" defer></script>
+  {{ with resources.Get "js/motion.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 </body>
 </html>

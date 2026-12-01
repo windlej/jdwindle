@@ -1,53 +1,74 @@
-# PRODUCT
+# Product
 
-## What this is
+<!-- impeccable:product-schema 1 -->
 
-The personal site of Jeremiah Windle: a network engineer and lab builder in
-Spokane, Washington. It is a Hugo static site on Cloudflare Pages.
+## Platform
 
-The site has two jobs:
+web
 
-1. Show a hiring manager or peer that Jeremiah does real network work: routing,
-   switching, firewalls, identity, automation, and a lab he built and broke
-   himself.
-2. Be a useful notebook for people solving the same problems: a three-node
-   Proxmox cluster, EVE-NG, Tailscale subnet routers, Netmiko, Ansible, and
-   the failures that came with them.
+## Users
 
-## Audience and scene
+Network leads, sysadmins, peers, and recruiters use the site to understand
+Jeremiah's experience and inspect real network and lab work. Practitioners also
+use the writing as a reference for problems involving networking, automation,
+and home-lab infrastructure.
 
-A network lead, sysadmin, or recruiter opens the site at night, on a laptop, in
-a dim room. They give it a few seconds before deciding whether to read. They
-want to know: who is this, what have they actually built, and can they explain
-it without marketing.
+## Product Purpose
 
-## Truth
+The site is Jeremiah Windle's professional portfolio and technical notebook.
+It helps hiring evaluators assess his hands-on experience and gives other
+practitioners dated build notes and incident writeups they can learn from.
+Success means visitors can quickly identify his background and lab, reach the
+writing, and find his resume or contact information; individual posts should
+remain useful for careful reading and copying code.
 
-- Network engineer, CCNA, Spokane Falls CC AAS in IT (2022).
-- Four years at one MSP supporting 100+ orgs and 3,000+ endpoints, then
-  healthcare IT at Tegria.
-- Home lab: three Lenovo ThinkCentre M70q mini PCs running Proxmox VE (`pve1`,
-  `pve2`, `pve3`), EVE-NG, containerlab, and Tailscale subnet routers.
-- Published posts are build notes and incident writeups. Lab guides and
-  projects are still drafts; do not claim they are finished.
-- No invented metrics, customers, certifications, or lab capabilities.
+## Positioning
 
-## Success
+The site documents work Jeremiah has actually done, including the failures and
+troubleshooting behind it. Its value comes from first-hand network operations
+and lab notes rather than unsupported expertise claims or generic advice.
 
-Within the first viewport: the visitor knows this is a network engineer with a
-real lab, sees a way into the writing, and can find the resume or contact in
-one click. On a post: the page is comfortable to read for ten minutes, code
-is copyable, and the dark environment never gets in the way.
+## Operating Context
 
-## Constraints
+Visitors may arrive while evaluating Jeremiah for a role or while looking for
+practical notes about network and lab problems. The site is built with Hugo
+and deployed to Cloudflare Pages. Published writing is organized by date.
+Lab status is maintained by hand in `data/lab.yaml`.
 
-- Hugo 0.147.7 extended; Cloudflare Pages build `hugo --gc --minify`.
-- Progressive-enhancement JavaScript is allowed from the same origin
-  (`script-src 'self'`); no inline scripts or styles.
-- No third-party requests, analytics, trackers, or hosted font CSS.
-- Self-hosted WOFF2 subsets only.
-- Must keep the existing URLs listed in `README.md`.
-- Must remain fast, keyboard accessible, and readable at 390px.
-- Do not turn the site into a generic dark blog, a neon cyberpunk landing
-  page, or vaporwave nostalgia. The personality comes from real racks, real
-  cables, and real lab work.
+## Capabilities and Constraints
+
+- Hugo 0.147.7 extended; production builds use `hugo --gc --minify` on
+  Cloudflare Pages.
+- The site includes Writing, Lab, About, and Contact destinations. Existing
+  published URLs, feeds, sitemap, contact route, and downloadable resume must
+  remain available; aliases and redirects are documented in `README.md`.
+- JavaScript is progressive enhancement and same-origin only. No inline
+  scripts or styles, third-party requests, analytics, trackers, or hosted font
+  CSS. Fonts are self-hosted WOFF2 subsets.
+- The site must remain fast, keyboard accessible, and readable at 390px.
+- Lab state is hand-maintained. Unknown values remain unknown; do not invent
+  node roles, capabilities, or metrics.
+- Lab guides and project material that is still in draft must not be presented
+  as completed work.
+
+## Brand Commitments
+
+Use a factual, first-person voice that explains work without marketing claims.
+The site is identified as jdwindle / Jeremiah Windle.
+
+## Evidence on Hand
+
+- Work history and education are documented in `content/about/_index.md`.
+- Published network and lab writing is in `content/blog/`.
+- Lab status is held in `data/lab.yaml`; certification information is held in
+  `data/certs.yaml`.
+- A downloadable resume is available at `static/downloads/resume.pdf`.
+- Do not invent customers, certifications, performance metrics, or lab
+  capabilities. Draft content is not evidence of completed projects.
+
+## Product Principles
+
+- Ground claims in documented work and verifiable project facts.
+- Distinguish completed work, drafts, and unknown lab state.
+- Make technical notes useful to readers solving related problems.
+- Keep professional evaluation and practical reference use equally well served.
