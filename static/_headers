@@ -31,3 +31,8 @@
 
 /downloads/*
   Cache-Control: public, max-age=86400
+
+/downloads/create-netlab-vm.sh
+  Cache-Control: public, max-age=86400
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="create-netlab-vm.sh"

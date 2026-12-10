@@ -850,6 +850,37 @@ button, select { font: inherit; color: inherit; }
   border-left: 2px solid var(--sage);
   color: var(--ink-2);
 }
+.prose .sheet {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 0.35em 0 0.15em;
+}
+.prose .sheet:focus-visible {
+  outline: var(--focus) solid var(--focus-orange);
+  outline-offset: 2px;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 7px 14px 7px 0;
+  border-bottom: 1px solid var(--plate-edge);
+}
+.prose th {
+  font-family: var(--sans);
+  font-size: var(--size-machine);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.prose tr:last-child td { border-bottom: 0; }
 
 /* 18. pale phosphor code terminal ----------------------------------- */
 .code {
@@ -1122,6 +1153,8 @@ button, select { font: inherit; color: inherit; }
   .plate, .doc__plate { border: 0; box-shadow: none; padding: 0; }
   .doc h1, .prose p, .prose h2, .prose h3 { color: #000; }
   .prose { max-width: none; }
+  .prose .sheet { overflow: visible; }
+  .prose th, .prose td { color: #000; border-bottom-color: #000; }
   .code { background: #fff; border: 1px solid #000; padding: 6px; }
   .code__screen { background: #fff; color: #000; }
   .code__bar { display: none; }
