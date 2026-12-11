@@ -6,14 +6,6 @@
     <div class="prose">{{ .Content }}</div>
   </section>
 
-  {{ with where (where site.RegularPages "Section" "work") "Draft" false }}
-  <section class="block" aria-labelledby="work-title">
-    <h2 class="block__title" id="work-title">Selected work</h2>
-    {{ partial "case-list.html" (first 3 .ByWeight) }}
-    <p class="more"><a href="{{ "/work/" | relURL }}">All case studies and work in progress</a> »</p>
-  </section>
-  {{ end }}
-
   {{ with $posts }}
   <section class="block" aria-labelledby="writing-title">
     <h2 class="block__title" id="writing-title">Recent writing</h2>

@@ -198,11 +198,7 @@ a:hover { text-decoration-thickness: 2px; }
 p.lede { max-width: var(--measure); }
 .more { margin-top: 14px; font-size: var(--fs-small); color: var(--ink-3); }
 
-/* 6. case studies + dated lists ------------------------------------- */
-.case { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.case:last-child { border-bottom: 0; }
-.case__title { margin: 3px 0 4px; font-size: var(--fs-h3); font-weight: 600; line-height: var(--lh-tight); }
-.case__summary { max-width: var(--measure); font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); }
+/* 6. dated lists ---------------------------------------------------- */
 
 .entries li {
   display: grid;
@@ -215,11 +211,6 @@ p.lede { max-width: var(--measure); }
   line-height: 1.4;
 }
 .entries li:last-child { border-bottom: 0; }
-
-.wip li { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-.wip li:last-child { border-bottom: 0; }
-.wip__title { font-weight: 600; line-height: 1.4; }
-.wip__note { margin-top: 4px; font-size: var(--fs-small); line-height: 1.55; color: var(--ink-2); }
 
 /* 7. writing archive ------------------------------------------------ */
 .archive { margin-top: 26px; border-top: 1px solid var(--sage); }
