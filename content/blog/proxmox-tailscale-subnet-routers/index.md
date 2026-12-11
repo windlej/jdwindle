@@ -10,15 +10,15 @@ My last Proxmox post ended with an unproven NAT, because no VM existed yet to pr
 
 ## The goal
 
-From outside the house I want the Proxmox web UI on each node and the lab VM subnets behind them. Not the home LAN, I don't need it on the tunnel at all. The trick that makes that work: Proxmox answers :8006 on every address the node has, including the vmbr1 lab address, so putting the 10.10.N.0/24 subnets on the tailnet covers the UIs and every future VM without ever sharing the home LAN.
+From outside the house I want the Proxmox web UI on each node and the lab VM subnets behind them. Not the home LAN, I don't need it on the tunnel at all. What makes that work is Proxmox answers :8006 on every address the node has, including the vmbr1 lab address, so putting the 10.10.N.0/24 subnets on the tailnet covers the UIs and every future VM without ever sharing the home LAN.
 
-I'm learning this stuff, not teaching it, so treat everything here as my build notes rather than advice.
+I'm learning this stuff as I go, so treat everything here as my build notes.
 
 ## Why Tailscale and not Headscale
 
 Headscale got the honest first look, self-hosting the control plane is the same instinct that makes me want to run my own DNS. But Headscale needs a server remote clients can reach, and with no port forwarding the only ways in are a VPS or a tunnel of its own, which is cost and another box to patch, for a three-node lab with no uptime commitment. Tailscale's free tier covers this easily, and I already run their client on every device I own, so the extra trust in the coordination server is marginal for me.
 
-## One router per node, not one router for the lab
+## One router per node
 
 One unprivileged Debian 13 LXC per node, attached to vmbr1 only, advertising just its own 10.10.N.0/24. Three small routers beat one big one here: no cross-node routing to debug, losing a node only takes its own subnet off the tunnel, Tailscale stays off the hypervisors entirely (leaving me free to reboot and reconfigure those whenever), and each LXC's outbound traffic is the first real test of that node's vmbr1 NAT.
 
@@ -28,7 +28,7 @@ Before installing anything I read the Tailworm report from October 2026. Short v
 
 ## pve1, by hand
 
-I looked at the community-scripts Tailscale add-on first. It only installs into an *existing* LXC from the host shell, it doesn't create the container, enable forwarding, or advertise routes. Any of that you're doing yourself. Since I was doing it myself anyway, pve1 got built by hand, and pve2 and pve3 got a script (end of the post).
+I looked at the community-scripts Tailscale add-on first. It only installs into an EXISTING LXC from the host shell, it doesn't create the container, enable forwarding, or advertise routes. Any of that you're doing yourself. Since I was doing it myself anyway, pve1 got built by hand, and pve2 and pve3 got a script (end of the post).
 
 First, templates, so the create command can't fail on a name I guessed:
 
@@ -38,7 +38,7 @@ pveam available --section system | grep debian
 pveam list local
 ```
 
-Then the container. CTID 101 on pve1, 102 and 103 on the other nodes. The net0 line is the whole network story: eth0 on vmbr1, an IP inside the lab subnet, gateway pointing at the host's vmbr1 address:
+Then the container. CTID 101 on pve1, 102 and 103 on the other nodes. The net0 line is all the networking: eth0 on vmbr1, an IP inside the lab subnet, gateway pointing at the host's vmbr1 address:
 
 ```bash
 pct create 101 local:vztmpl/debian-13-standard_13.6-1_amd64.tar.zst \
@@ -67,7 +67,7 @@ pct exec 101 -- ping -c 3 1.1.1.1
 pct exec 101 -- getent ahostsv4 pkgs.tailscale.com
 ```
 
-Ping answers through the masquerade rule, getent comes back with IPv4 addresses, the NAT config is real with a guest on it. The "unproven" line in the previous post is now closed.
+Ping answers through the masquerade rule, getent comes back with IPv4 addresses, the NAT config works with a guest on it, so the "unproven" line in the previous post is closed.
 
 ## Tailscale itself
 
@@ -119,7 +119,7 @@ Then again from a phone hotspot, because "works from the couch" and "works from 
 
 ## The other two nodes
 
-After pve1 the pattern was written once and reused. I wrapped the same steps in a script that takes the node number, checks it's actually running on that node, downloads the template if needed, builds the LXC, installs Tailscale, and stops at the login URL for me to authenticate:
+After pve1 the pattern was written once and reused. I wrapped the same steps in a script that takes the node number, checks it's running on that node, downloads the template if needed, builds the LXC, installs Tailscale, and stops at the login URL for me to authenticate:
 
 ```bash
 bash /root/build-ts-lxc.sh 2
@@ -129,17 +129,6 @@ Then the console clicks again per node, approve the route, disable key expiry.
 
 ## Result
 
-All three nodes answer over the tunnel, ping and the :8006 UI, including from the phone hotspot. Zero ports forwarded on the router. And the side effect mattered as much as the goal: those three LXCs were the first guests ever on vmbr1, so their outbound traffic is what proved the NAT on every node, which retroactively makes the bridge post's config trustworthy rather than hopeful.
+All three nodes answer over the tunnel, ping and the :8006 UI, including from the phone hotspot. Zero ports forwarded on the router. The side effect mattered just as much, those three LXCs were the first guests ever on vmbr1, so their outbound traffic is what proved the NAT on every node.
 
-Next up I'm building routing and overlay labs on top of this, vmbr2 labs where I have to be the network's brain, reachable from anywhere because this post exists.
-
-
-## Recap
-
-- **Problem:** Reach the Proxmox UI and lab subnets remotely with zero inbound ports forwarded.
-- **Design:** One unprivileged Debian 13 LXC per node on vmbr1, each a Tailscale subnet router advertising only its own `10.10.N.0/24`.
-- **Build:** Created LXCs, enabled IPv4 forwarding, installed Tailscale, approved routes, disabled key expiry.
-- **Tradeoffs:** Trusts Tailscale's control plane; lab is IPv4-only; needs admin-console clicks per node.
-- **Results:** All three nodes answer over the tunnel, including from a phone hotspot; NAT proven.
-- **Reproduce:** Proxmox cluster + Tailscale account; script for pve2/pve3.
-- **Takeaway:** Zero forwarded ports, and the LXCs doubled as the first NAT proof.
+Next up I'm building routing and overlay labs on top of this, vmbr2 labs where I have to be the network's brain.

@@ -14,8 +14,6 @@ Three identical Lenovo ThinkCentre mini PCs, each with an i7-12700T (12 cores, 2
 
 Software side it's Proxmox VE 9.2.24 on kernel 7.0.14-26-pve, with VT-x on and nested virtualization enabled on all three nodes, because a lab cluster that can't run labs inside itself felt half-finished. That assumption might age badly, we'll see.
 
-That's the whole build.
-
 ## The order that mattered
 
 Update first, rename hostnames second, cluster third. Before anything else I got all three nodes updated, and mine needed a repo fix along the way (that fix is its own post, it was fiddlier than it had any right to be). Renaming came next, before any node knew about the cluster.
@@ -59,7 +57,7 @@ timedatectl | grep -E 'synchronized|Time zone'
 ping -c 2 192.168.4.35
 ```
 
-Four lines that confirm the boring things: the FQDN resolves the way you think it does, the nodes directory lists exactly one hostname, the clock is actually synchronized (corosync cares about clocks), and the node you're about to join answers when you ping it. Skip them and you MIGHT meet those problems later, in a stranger order.
+Four lines that confirm the boring things: the FQDN resolves the way you think it does, the nodes directory lists exactly one hostname, the clock is synchronized (corosync cares about clocks), and the node you're about to join answers when you ping it. Skip them and you MIGHT meet those problems later, in a stranger order.
 
 ## Joining
 
@@ -95,14 +93,3 @@ I left the roles UNASSIGNED on purpose. Each node just runs whatever I happen to
 The RAM upgrade, whenever budget allows, and whether one 1GbE link stays comfortable as the lab grows, that's a topic for a future post. Same for whether HA ever earns its way back in.
 
 For now it's three little boxes and a quorum, and Quorate Yes is a nice thing to see after all that.
-
-
-## Recap
-
-- **Problem:** Stand up a 3-node Proxmox VE cluster on identical mini PCs without breaking management networking.
-- **Design:** Update first, rename hostnames second, cluster third; no HA, Ceph, or shared storage yet.
-- **Build:** Renamed nodes cleanly, joined them with `pvecm`, verified 3 nodes quorate.
-- **Tradeoffs:** Single 1GbE NIC and 16 GB RAM per node; cluster name is hard to change later.
-- **Results:** Three-node quorum, management reachable, nested virt enabled.
-- **Reproduce:** Three mini PCs, Proxmox VE 9.2; build notes.
-- **Takeaway:** The order of operations mattered more than the commands.
