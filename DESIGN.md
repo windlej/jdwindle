@@ -2,102 +2,114 @@
 
 ## Direction
 
-A bright institutional room holds one 19-inch rack. The page is its own
-hardware: an engine strip, four destination units, dated log, terminals, rails,
-and cables. It borrows the density and small-screen craft of early experimental
-websites without recreating their illustrations or layouts.
+A clean early-2000s personal tech site: one fixed-width cream page on a quiet
+gray desktop, a masthead over a tabbed nav bar, a main column with a sidebar of
+title-barred widgets, and a small footer. The flair comes from period structure
+(tabs, widgets, a blog calendar, 80x15 badges, underlined blue links that turn
+maroon when visited, pixel icons, a blue terminal), not from novelty fonts or
+decoration. Every route uses the same shell, so the site reads as one thing.
 
-The home page is the rack. Inner pages keep the engine strip and reduce the rack
-to a narrow vertical spine. Writing stays on a calm faceplate; terminals are for
-live lab output, errors, and code. The machine uses short pixel-cap labels. The
-person uses small serif captions. Neither voice explains the interface.
+## Shell
 
-## Color and materials
+- **Masthead:** `jdwindle.com` wordmark in Plex Mono 600 and a one-line mono
+  tagline. The slate tab bar below it carries ruler ticks along its bottom edge.
+- **Tabs:** Home, Work, Writing, Lab, About, Contact (`data/nav.yaml`), each
+  with a 16px pixel icon. The current tab is cream, merges into the page, and
+  has a 3px orange cap. Icons hide below 600px so all six tabs fit at 390px.
+- **Body:** a `main` column plus a 264px `aside` (`block "side"` in
+  `baseof.html`). The sidebar stacks under the content below 880px.
+- **Footer:** copyright, location, last-updated date, an RSS badge, and a
+  back-to-top badge.
 
-| Token | Value | Use |
-|---|---|---|
-| `--wall` | `#dfe2dc` | institutional room, with static 3% grain |
-| `--plate` | `#fbf8e8` | faceplates and reading surfaces |
-| `--plate-edge` | `#b8b49f` | hairline plastic edge |
-| `--slot` | `#ece8d4` | empty recessed units |
-| `--slate` | `#2f3c40` | engine strip and structural bars |
-| `--sage` | `#868f8a` | rules, tracks, hatches; never text |
-| `--rail` | `#c4c8c1` | brushed aluminum rails |
-| `--ink` | `#14181b` | primary type |
-| `--ink-2` | `#4a5258` | secondary type |
-| `--ink-3` | `#565e63` | tertiary type; clears AA on wall and plate |
-| `--orange` | `#ff5a1f` | patch cable and active hardware |
-| `--focus-orange` | `#d9410c` | accessible focus ring |
-| `--cobalt` | `#1f3bff` | links and blue terminal |
-| `--acid` | `#d8f23a` | inverse selection and cursor, with ink text |
-| `--maroon` | `#7f2a2a` | dated prefixes and unit numbers |
-| `--tty-bg` | `#1f3bff` | blue live terminal |
-| `--ph-bg` | `#effbe8` | pale-phosphor code terminal |
+Sidebar contents by page:
 
-Plastic depth comes from hairline borders and inset bevels, not drop shadows.
-The wall stays quiet around the rack; the home-only bloom adds a little warmth,
-while the orange breakout cable remains tied to navigation. The home page leads
-straight into the rack and its destinations, without a separate hero illustration.
+| Page | Widgets |
+|---|---|
+| Home | Elsewhere, Calendar, Lab status |
+| Writing archive | Calendar, Jump to a post |
+| Post | On this page (Hugo TOC), Recent writing |
+| Case study | Case studies (current bolded), Elsewhere |
+| About | Elsewhere, Certifications (completed only) |
+| Contact | Recent writing, Lab status |
+| Everything else | Elsewhere, Recent writing |
 
 ## Typography
 
-- IBM Plex Sans, 17.5px / 1.65: prose and titles.
-- IBM Plex Mono: terminal output, code, and inline code.
-- Silkscreen, 8px for machine labels and 9px for inner-spine navigation; 16px
-  for unit numbers, caps only.
-- Spectral SC, 12.5px: numbered captions and section subtitles.
-- Spectral 300/700/800: engine lockup only.
+Two families, both self-hosted Latin WOFF2 subsets:
 
-All five families are self-hosted Latin WOFF2 subsets. No hosted font requests.
-Body text stays on a flat faceplate at a 68ch maximum measure; no serif display
-headlines.
+- **IBM Plex Sans** for reading: prose, headings, nav, lists.
+- **IBM Plex Mono** for the machine voice: wordmark, dates, kickers, counts,
+  uppercase labels (widget titles, table heads, fact names), and code.
 
-## Composition
+One scale, defined in `tokens.css`; no other font sizes in the CSS:
 
-- Engine strip is the only global header: the site lockup and one plain line.
-  No date, sound switch, or readout.
-- Home opens with the person: name, a short first-person intro, and resume and
-  contact links. Then the units, three selected case studies, and the log.
-- Home units are real navigation links in a real `<nav>`: Work, Writing, Lab,
-  About, Contact. Each has a two-digit number, pixel icon, and one short caption.
-- Inner pages have a keyboard-accessible spine with the current unit marked.
-- Writing groups posts by month with native `<details>`, `::.YYYY.MM.DD` entries,
-  a build-time calendar table, and a labeled jump select. A visible link list
-  remains available without JavaScript.
-- Lab status is rendered only from `data/lab.yaml`. Current node states remain
-  `unknown`; no roles or gauges are invented.
-- Prose is stationary on the reading surface. Code is inside pale-phosphor
-  terminal bezels. Lab state, the schematic, and 404 copy use the blue terminal.
-- No footer, breadcrumb, tag cloud, reading-time line, author box, share row, or
-  dark-mode toggle.
+| Token | Size | Use |
+|---|---|---|
+| `--fs-label` | 12px | mono caps labels, calendar, footer |
+| `--fs-meta` | 13.5px | mono dates, kickers, code |
+| `--fs-small` | 15px | lists, summaries, tables, tabs, sidebar |
+| `--fs-body` | 17px | prose |
+| `--fs-h3` | 18px | case titles, month names, prose h3 |
+| `--fs-h2` | 22px | section headings, prose h2 |
+| `--fs-h1` | 32px | page and article titles (27px on phones) |
+| `--fs-mark` | 26px | wordmark |
+
+Writing conventions:
+
+- Headings use sentence case. Proper names keep their case.
+- Dates are ISO (`2026-12-09`) in mono. Month headings read `December 2026`.
+- The separator is a middle dot with spaces: ` · `.
+- "More" links end with ` »`. Back links start with `« `.
+- Prose stays at a 68ch measure.
+
+## Color
+
+| Token | Value | Use |
+|---|---|---|
+| `--wall` | `#dfe2dc` | desktop around the page, with static 3% grain |
+| `--plate` | `#fbf8e8` | the page and widget bodies |
+| `--slot` | `#ece8d4` | recessed fields: facts, inline code, footer |
+| `--tab` | `#d9d5c1` | inactive tabs |
+| `--slate` | `#2f3c40` | tab bar, widget title bars |
+| `--ink` / `--ink-2` / `--ink-3` | `#14181b` / `#4a5258` / `#565e63` | text, all AA on plate |
+| `--cobalt` | `#1f3bff` | links |
+| `--maroon` | `#7f2a2a` | visited links |
+| `--orange` | `#ff5a1f` | current-tab cap only; never text |
+| `--acid` | `#d8f23a` | calendar hits, selection, terminal cursor |
+
+Depth comes from 1px bevels and hairlines. The only offset shadow is the hard
+2px one on sidebar widgets.
+
+## Components
+
+- **Case list:** mono employer · period, a bold linked title, and a summary,
+  separated by rules. No cards.
+- **Dated lists:** an 11ch mono date column plus a title, with dotted rules.
+- **Writing archive:** native `<details>` per month with a beveled +/− box. The
+  two newest months start open.
+- **Calendar:** a real captioned table of the build month. Days with a post are
+  acid links. There is no "today" mark, because a static build would go stale.
+- **Code:** a pale-phosphor screen inside a thin bezel with a language bar.
+- **Lab and 404:** the blue terminal. Lab state comes only from
+  `data/lab.yaml`, and unknown values stay unknown.
 
 ## Motion
 
 `static/js/motion.js` and `assets/css/motion.css` are progressive enhancement.
-The script is vanilla JS, about 5.2 KB gzipped, and every effect has an
-independent body `data-*` flag. Effects are restrained: one short lights-on,
-terminal power-on and factual line reveal, 40ms rack stagger, drawer hover,
-handled selections, data-driven gauges, and bounded schematic packet loops.
-Routine view, hover, and selection transitions are brief and eased;
-terminal power-on, line reveal, LEDs, and hardware cues keep their stepped
-character. The view transition has no animated fallback. There are no audio
-files.
-
-All loops pause when the page is hidden or their element is offscreen. Reduced
-motion disables every animation while retaining control state changes. With
-JavaScript disabled, content remains in its finished state. Nothing animates
-within article prose or code blocks.
+Live effects are the cross-document view transition on `.page__body` (the
+masthead and tabs hold still) and the writing jump select. Terminal boot,
+packets, and atmosphere remain available behind body `data-*` flags and are
+off. Reduced motion disables all animation. With JavaScript disabled,
+everything renders in its finished state.
 
 ## Accessibility and security
 
-- Light color scheme only; tested foreground/background pairs meet WCAG AA.
-- 2px orange focus ring with 2px offset; actual links, buttons, native details,
-  labeled select, captioned calendar table, and named SVGs.
-- The CSS is external and fingerprinted. The one external JS file is same-origin.
-- CSP permits only same-origin scripts/styles and data-image textures; there are
-  no third-party requests or inline style/script attributes.
-- At 390px, the cropped-name panel shares a row with the compact three-node
-  drawing, bringing all four destination units into the first screen.
-- 390px layout stacks the rack, keeps terminal bezels, scrolls the calendar
-  inside its own container, and reduces the breakout cable to a short stub.
-- Print output is white with prose and bordered monospace code.
+- Light color scheme only. Tested pairs meet WCAG AA.
+- 2px orange focus ring (acid on the slate tab bar), a skip link, a real
+  `<nav>` with `aria-current`, labeled sidebar sections, and a captioned
+  calendar table.
+- CSS is external and fingerprinted. The one JS file is same-origin. The CSP
+  allows no inline scripts or styles and no third-party requests.
+- At 390px the six tabs fit on one row, the sidebar stacks below the content,
+  and dated lists stack the date above the title.
+- Print output is plain white, with no tabs, sidebar, or footer.

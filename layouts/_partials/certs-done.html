@@ -1,0 +1,6 @@
+<ul class="links">
+  {{- range . }}
+    <li>{{ .name }} <span class="meta">{{ .date }}</span></li>
+  {{- end }}
+</ul>
+<p class="box__note"><a href="{{ "/cert-roadmap/" | relURL }}">Roadmap and what's next</a> »</p>

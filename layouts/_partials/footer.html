@@ -1,0 +1,7 @@
+<footer class="footer">
+  <p>© {{ now.Year }} Jeremiah Windle · Spokane, WA · Last updated <time datetime="{{ site.Lastmod.Format "2006-01-02" }}">{{ site.Lastmod.Format "2006-01-02" }}</time></p>
+  <p class="footer__badges">
+    {{ with site.Home.OutputFormats.Get "rss" }}<a class="badge badge--rss" href="{{ .RelPermalink }}"><span class="badge__l">RSS</span><span class="badge__r">feed</span></a>{{ end }}
+    <a class="badge" href="#top"><span class="badge__l">↑</span><span class="badge__r">top</span></a>
+  </p>
+</footer>

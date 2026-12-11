@@ -1,23 +1,12 @@
 {{ define "main" }}
 {{- $heading := .Title -}}
 {{- if eq .Kind "term" -}}{{- with .Data.Term -}}{{- $heading = . -}}{{- end -}}{{- end -}}
-<main id="main" class="doc" tabindex="-1">
-  <section class="plate doc__plate" aria-labelledby="list-title">
-    <div class="section__head">
-      <span class="section__num">01</span>
-      <h1 class="section__title" id="list-title">{{ $heading }}</h1>
-    </div>
-    {{ if .Pages }}
-      <ul class="term-list">
-        {{ range .Pages.ByDate.Reverse }}
-          <li><a class="entry" href="{{ .RelPermalink }}"><span class="entry__dash" aria-hidden="true">- </span>{{ .Title }}</a></li>
-        {{ end }}
-      </ul>
-    {{ else }}
-      <div class="tty tty--empty" data-terminal-id="empty-index">
-        <div class="tty__screen"><div class="tty__title"><span>tty1 / index</span></div><div class="tty__body"><p class="tty__line">no entries in this index</p></div></div>
-      </div>
-    {{ end }}
-  </section>
+<main id="main" class="main main--article" tabindex="-1">
+  <h1 class="page-title">{{ $heading }}</h1>
+  {{ with .Pages }}
+    {{ partial "post-list.html" .ByDate.Reverse }}
+  {{ else }}
+    <p>Nothing here yet.</p>
+  {{ end }}
 </main>
 {{ end }}

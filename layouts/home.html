@@ -1,31 +1,32 @@
 {{ define "main" }}
-<main id="main" class="home" tabindex="-1">
-  <section class="section intro" aria-labelledby="intro-title">
-    <h1 class="intro__title" id="intro-title">Jeremiah Windle</h1>
-    <div class="prose intro__body">{{ .Content }}</div>
-    <p class="intro__links">
-      <a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a>
-      <span aria-hidden="true"> . </span><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
-      <span aria-hidden="true"> . </span><a href="{{ site.Params.github }}" rel="me noopener">github</a>
-      <span aria-hidden="true"> . </span><a href="{{ site.Params.linkedin }}" rel="me noopener">linkedin</a>
-    </p>
-  </section>
-
-  <section class="section section--flush" aria-label="site sections">
-    {{ partial "nav-units.html" . }}
+{{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+<main id="main" class="main" tabindex="-1">
+  <section class="intro" aria-labelledby="intro-title">
+    <h1 id="intro-title">Jeremiah Windle</h1>
+    <div class="prose">{{ .Content }}</div>
   </section>
 
   {{ with where (where site.RegularPages "Section" "work") "Draft" false }}
-  <section class="section" aria-labelledby="work-title">
-    <div class="section__head">
-      <span class="section__num">01</span>
-      <h2 class="section__title" id="work-title">selected work</h2>
-    </div>
+  <section class="block" aria-labelledby="work-title">
+    <h2 class="block__title" id="work-title">Selected work</h2>
     {{ partial "case-list.html" (first 3 .ByWeight) }}
-    <p class="caption-below"><a href="{{ "/work/" | relURL }}">all case studies and work in progress</a></p>
+    <p class="more"><a href="{{ "/work/" | relURL }}">All case studies and work in progress</a> »</p>
   </section>
   {{ end }}
 
-  {{ partial "writing-index.html" (dict "number" "02") }}
+  {{ with $posts }}
+  <section class="block" aria-labelledby="writing-title">
+    <h2 class="block__title" id="writing-title">Recent writing</h2>
+    {{ partial "post-list.html" (first 6 .) }}
+    <p class="more"><a href="{{ "/blog/" | relURL }}">Writing archive ({{ len $posts }} posts)</a> »</p>
+  </section>
+  {{ end }}
 </main>
+{{ end }}
+
+{{ define "side" }}
+{{- $posts := (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+  {{ partial "box.html" (dict "title" "Elsewhere" "content" (partial "elsewhere.html" .)) }}
+  {{ partial "box.html" (dict "title" "Calendar" "content" (partial "calendar.html" $posts)) }}
+  {{ partial "box.html" (dict "title" "Lab status" "content" (partial "lab-status.html" .)) }}
 {{ end }}

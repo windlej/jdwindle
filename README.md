@@ -1,9 +1,10 @@
 # jdwindle.com
 
-Jeremiah Windle's personal site. Hugo renders a light-only rack interface with
-five destinations: Work, Writing, Lab, About, and Contact. The home page opens
-with a short intro, the destination units, selected case studies, and the
-writing log; inner pages use the rack's narrow spine. The approved static mock remains in `mock/`.
+Jeremiah Windle's personal site. Hugo renders one light-only page shell on
+every route: a masthead over a tabbed nav bar (Home, Work, Writing, Lab, About,
+Contact), a main column with a sidebar of widgets, and a small footer. See
+`DESIGN.md` for the type scale and conventions. The original rack mock remains
+in `mock/` for reference only.
 
 ## Build
 
@@ -22,14 +23,14 @@ Cloudflare Pages builds with `hugo --gc --minify`, publishes `public/`, and pins
 
 ```
 content/                     writing, lab, about, contact, certification data
-data/nav.yaml                five rack destinations and their captions/icons
+data/nav.yaml                masthead tabs and their pixel icons
 data/lab.yaml                hand-maintained node and cluster state
 data/certs.yaml              certification status and planned dates
-layouts/baseof.html          one engine strip, rack/spine shell, no footer
-layouts/home.html            intro, units, selected work, writing index
+layouts/baseof.html          masthead, main + sidebar grid (block "side"), footer
+layouts/home.html            intro, selected work, recent writing
 layouts/work/                case study list and single layout
 content/work/                case studies (weight sets order; Tegria ones stay draft until cleared)
-layouts/_partials/           engine, nav, calendar, lab map, terminals, icons
+layouts/_partials/           masthead, footer, sidebar boxes, calendar, lab, icons
 layouts/blog/                build-time month groups and calendar
 layouts/_default/            article, taxonomy, and code-block renderers
 assets/css/                  light tokens, fonts, site styles, motion
@@ -54,8 +55,7 @@ finished state.
 
 The content security policy permits same-origin scripts and styles only. There
 are no third-party requests, analytics, inline scripts, or inline style
-attributes. SVG icons and diagrams are authored inline. The wall around the rack
-is intentionally kept clear; the orange breakout cable is part of the navigation.
+attributes. SVG icons and diagrams are authored inline.
 
 ## URLs
 

@@ -1,0 +1,16 @@
+<div class="jump">
+  <div class="jump__controls" hidden>
+    <label class="vh" for="jump">Jump to a post</label>
+    <select id="jump" name="jump">
+      <option value="">Pick a post…</option>
+      {{ range . }}
+        <option value="{{ .RelPermalink }}">{{ .Date.Format "2006-01-02" }} · {{ .Title }}</option>
+      {{ end }}
+    </select>
+  </div>
+  <ul class="jump__list links" aria-label="All writing">
+    {{ range . }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</div>

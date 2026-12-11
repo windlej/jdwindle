@@ -7,7 +7,7 @@ aliases:
 
 I'm Jeremiah. I work on networks and the systems around them in Spokane, Washington. I spent four years at one MSP, from helpdesk to L2 escalations, and I'm now on contract in healthcare IT. I'm working toward a network engineering role. The [case studies](/work/) have the longer versions of the work below.
 
-## Tegria . Senior Desktop Analyst (contract) . Apr 2026–present
+## Tegria · Senior Desktop Analyst (contract) · Apr 2026–present
 
 Healthcare IT, HIPAA-regulated. The title is desktop support. Alongside it I do project work with the networking and server teams:
 
@@ -22,11 +22,11 @@ Healthcare IT, HIPAA-regulated. The title is desktop support. Alongside it I do 
 
 Day to day: endpoints, Intune, Microsoft 365, SharePoint migrations, Teams Phone, and ServiceNow.
 
-## CleverPath IT (formerly Philantech3) . Feb 2022–Apr 2026
+## CleverPath IT (formerly Philantech3) · Feb 2022–Apr 2026
 
 CleverPath acquired Philantech3 in June 2025. One continuous tenure, three roles.
 
-### L2 Helpdesk Technician . Aug 2023–Apr 2026
+### L2 Helpdesk Technician · Aug 2023–Apr 2026
 
 Escalations only, on a team of six. 40+ organizations and 1,500+ endpoints before the acquisition, 100+ organizations and 3,000+ endpoints after.
 
@@ -39,16 +39,16 @@ Escalations only, on a team of six. 40+ organizations and 1,500+ endpoints befor
 - Built a third-party patching process in ImmyBot and ran vulnerability remediation with ConnectSecure and Windows Autopatch.
 - Trained new technicians on escalation, troubleshooting, and documentation standards.
 
-### Setup Specialist . Nov 2022–Jul 2023
+### Setup Specialist · Nov 2022–Jul 2023
 
 - [Automated device staging](/work/device-staging/) with ImmyBot and PowerShell: about an hour per computer became 25 computers in under 30 minutes.
 - Set up the network side of onboarding (routing rules, firewall policy, third-party IP devices) while the MSP grew from 0 to 40 clients in under five months.
 
-### Helpdesk Technician . Feb 2022–Nov 2022
+### Helpdesk Technician · Feb 2022–Nov 2022
 
 Frontline support by phone, email, and on site. Meraki and UniFi monitoring, Microsoft 365 and Azure AD accounts, Hyper-V-hosted domain controllers.
 
-## PISCES . SOC Analyst (college co-op) . Jan–Mar 2022
+## PISCES · SOC Analyst (college co-op) · Jan–Mar 2022
 
 Monitored live Washington city government networks in Kibana and escalated previously unknown vulnerabilities to senior analysts.
 
@@ -65,4 +65,4 @@ A three-node Proxmox VE cluster on Lenovo ThinkCentres, mostly running EVE-NG fo
 
 AAS in Information Technology, Spokane Falls Community College, 2022.
 
-CCNA (200-301) . CompTIA Security+ . CompTIA A+ . MS-900 . SC-900. What's next is on the [cert roadmap](/cert-roadmap/).
+CCNA (200-301) · CompTIA Security+ · CompTIA A+ · MS-900 · SC-900. What's next is on the [cert roadmap](/cert-roadmap/).

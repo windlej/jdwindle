@@ -1,12 +1,18 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <article class="plate doc__plate" aria-labelledby="about-title" data-page-key="/about/">
-    <div class="section__head">
-      <span class="section__num">04</span>
-      <h1 class="section__title" id="about-title">about</h1>
-    </div>
+<main id="main" class="main main--article" tabindex="-1">
+  <article aria-labelledby="about-title" data-page-key="/about/">
+    <h1 class="page-title" id="about-title">{{ .Title }}</h1>
     <div class="prose">{{ .Content }}</div>
-    <p class="about-download"><a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a> . <a href="{{ "cert-roadmap/" | relURL }}">cert roadmap</a></p>
+    <p class="more"><a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a> · <a href="{{ "cert-roadmap/" | relURL }}">Certification roadmap</a></p>
   </article>
 </main>
+{{ end }}
+
+{{ define "side" }}
+{{ partial "box.html" (dict "title" "Elsewhere" "content" (partial "elsewhere.html" .)) }}
+{{- $done := where site.Data.certs "status" "completed" -}}
+{{ with $done }}
+  {{ $c := partial "certs-done.html" . }}
+  {{ partial "box.html" (dict "title" "Certifications" "content" $c) }}
+{{ end }}
 {{ end }}

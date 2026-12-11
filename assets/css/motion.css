@@ -9,68 +9,17 @@ html.motion-ready body[data-terminal-atmosphere="on"] .tty .cursor {
 html.motion-ready body:not([data-terminal-atmosphere="on"]) .tty .cursor { animation: none; }
 @view-transition { navigation: auto; }
 
-html.motion-ready [data-view-transition="on"] .rack__body,
-html.motion-ready [data-view-transition="on"] .doc__plate {
-  view-transition-name: jdw-faceplate;
+/* 01 / page body cross-fades between routes; masthead and tabs stay put. */
+html.motion-ready [data-view-transition="on"] .page__body {
+  view-transition-name: jdw-page;
 }
-/* The rail and its patch cable are stable across sub-pages. Naming them lets
-   the browser morph the old/new snapshots instead of hard-cutting them. */
-html.motion-ready [data-view-transition="on"] .spine {
-  view-transition-name: jdw-spine;
+@keyframes page-out { to { transform: translateX(-8px); opacity: 0; } }
+@keyframes page-in { from { transform: translateX(8px); opacity: 0; } }
+html.motion-ready::view-transition-old(jdw-page) {
+  animation: page-out 170ms cubic-bezier(0.4, 0, 1, 1) both;
 }
-html.motion-ready [data-view-transition="on"] .breakout {
-  view-transition-name: jdw-breakout;
-}
-
-@keyframes faceplate-out {
-  to { transform: translateX(-10px); opacity: 0; }
-}
-@keyframes faceplate-in {
-  from { transform: translateX(10px); opacity: 0; }
-}
-html.motion-ready::view-transition-old(jdw-faceplate) {
-  animation: faceplate-out 190ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-html.motion-ready::view-transition-new(jdw-faceplate) {
-  animation: faceplate-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Rail and cable keep the same restrained, stepped character. */
-@keyframes rail-out {
-  to { opacity: 0; transform: translateX(-4px); }
-}
-@keyframes rail-in {
-  from { opacity: 0; transform: translateX(4px); }
-}
-html.motion-ready::view-transition-old(jdw-spine),
-html.motion-ready::view-transition-old(jdw-breakout) {
-  animation: rail-out 190ms cubic-bezier(0.4, 0, 1, 1) both;
-}
-html.motion-ready::view-transition-new(jdw-spine),
-html.motion-ready::view-transition-new(jdw-breakout) {
-  animation: rail-in 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* 01 / lights on — JS creates this wall-only scrim once per session. */
-.lights-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  background: #14181b;
-  opacity: 0;
-}
-html.motion-ready body[data-lights="on"].lights-running .lights-overlay {
-  animation: lights-on 600ms steps(1, end) both;
-}
-@keyframes lights-on {
-  0% { opacity: 0.025; }
-  14% { opacity: 0.005; }
-  28% { opacity: 0.022; }
-  42% { opacity: 0.004; }
-  56% { opacity: 0.016; }
-  70% { opacity: 0.002; }
-  100% { opacity: 0; }
+html.motion-ready::view-transition-new(jdw-page) {
+  animation: page-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* 02 / terminal power-on and line reveal. Never targets prose or code. */
@@ -135,23 +84,6 @@ html.motion-ready body[data-terminal-boot="on"] .tty.is-booting .tty__screen::be
 /* The site's orange ring is ~1.5:1 on cobalt; use the terminal's cursor color. */
 .ghost-enter.is-visible:focus-visible { outline-color: var(--acid); }
 
-/* 04 / rack arrival: eased slide, then LEDs. */
-html.motion-ready body[data-rack-arrival="on"] .units > li {
-  animation: unit-arrive 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(1) { animation-delay: 0ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(2) { animation-delay: 40ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(3) { animation-delay: 80ms; }
-html.motion-ready body[data-rack-arrival="on"] .units > li:nth-child(4) { animation-delay: 120ms; }
-@keyframes unit-arrive {
-  from { transform: translateY(-7px); opacity: 0.25; }
-  to { transform: translateY(0); opacity: 1; }
-}
-html.motion-ready body[data-rack-arrival="on"] .units > li .unit__led {
-  opacity: 0.3;
-}
-html.motion-ready body[data-rack-arrival="on"].is-leds-ready .units > li .unit__led { opacity: 1; }
-
 /* 06 / terminal atmosphere only. No cream or reading surface is targeted. */
 html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen {
   animation: tty-breath 6.3s steps(5, end) infinite;
@@ -168,177 +100,6 @@ html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen :is(.tty__lin
 }
 html.motion-ready body[data-terminal-atmosphere="on"] .tty__screen svg text {
   text-shadow: 0 0 4px rgba(255, 255, 255, 0.3);
-}
-
-/* 07 / LEDs breathe off-rhythm; one amber on purpose. */
-html.motion-ready body[data-leds="on"] .unit__led,
-html.motion-ready body[data-leds="on"] .led {
-  animation: led-breathe 4.7s steps(5, end) infinite;
-}
-html.motion-ready body[data-leds="on"] .units > li:nth-child(1) .unit__led { animation-duration: 4.1s; animation-delay: -1.3s; }
-html.motion-ready body[data-leds="on"] .units > li:nth-child(2) .unit__led { animation-duration: 5.4s; animation-delay: -3.2s; }
-html.motion-ready body[data-leds="on"] .units > li:nth-child(3) .unit__led { animation-duration: 4.8s; animation-delay: -0.8s; }
-html.motion-ready body[data-leds="on"] .units > li:nth-child(4) .unit__led { animation-duration: 5.8s; animation-delay: -2.1s; }
-html.motion-ready body[data-leds="on"] .units > li:nth-child(2) .unit__led { background: var(--led-amber); animation-duration: 5.6s; animation-delay: -4.1s; }
-@keyframes led-breathe {
-  0%, 100% { opacity: 1; }
-  48% { opacity: 0.78; }
-  51% { opacity: 0.94; }
-  54% { opacity: 0.72; }
-  57% { opacity: 1; }
-}
-html.motion-ready body[data-leds="on"] .unit.is-activity .unit__led,
-html.motion-ready body[data-leds="on"] .unit.is-target-flicker .unit__led {
-  animation: led-activity 420ms steps(4, end) 1;
-}
-html.motion-ready body[data-leds="on"] .unit.is-activity.activity-fast .unit__led { animation-duration: 360ms; }
-html.motion-ready body[data-leds="on"] .unit.is-activity.activity-slow .unit__led { animation-duration: 480ms; }
-@keyframes led-activity {
-  0%, 100% { opacity: 1; }
-  25% { opacity: 0.3; }
-  50% { opacity: 0.95; }
-  75% { opacity: 0.48; }
-}
-/* The spine slot has no .unit__led, so flicker its focus ring instead. */
-html.motion-ready body[data-leds="on"] .spine a.is-target-flicker {
-  animation: spine-flicker 420ms steps(4, end) 1;
-}
-@keyframes spine-flicker {
-  0%, 100% { outline-color: var(--focus-orange); }
-  25% { outline-color: rgba(217, 65, 12, 0.25); }
-  50% { outline-color: var(--focus-orange); }
-  75% { outline-color: rgba(217, 65, 12, 0.45); }
-}
-
-/* 08 / drawer physicality */
-html.motion-ready body[data-hover-physicality="on"] .unit {
-  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-html.motion-ready body[data-hover-physicality="on"] .unit:hover,
-html.motion-ready body[data-hover-physicality="on"] .unit:focus-visible {
-  transform: translateX(6px);
-}
-html.motion-ready body[data-hover-physicality="on"] .unit:active {
-  transform: translateX(6px) translateY(1px);
-  box-shadow: inset 1px 2px 2px rgba(20, 24, 27, 0.2), inset 0 -1px 0 var(--plate-lo);
-}
-html.motion-ready body[data-hover-physicality="on"] .unit:active .unit__icon {
-  transform: translateY(1px);
-}
-html.motion-ready body[data-hover-physicality="on"] .spine a {
-  transition: transform 100ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-html.motion-ready body[data-hover-physicality="on"] .spine a:hover,
-html.motion-ready body[data-hover-physicality="on"] .spine a:focus-visible {
-  transform: translateX(4px);
-}
-html.motion-ready body[data-hover-physicality="on"] .spine a:active {
-  transform: translateX(4px) translateY(1px);
-  box-shadow: inset 1px 2px 2px rgba(20, 24, 27, 0.2);
-}
-
-/* 09 / eight selection handles, in three hard opacity frames. */
-.unit::before, .unit::after, .spine a::before, .spine a::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  z-index: 3;
-  pointer-events: none;
-  opacity: 0;
-  background-image: linear-gradient(var(--ink), var(--ink));
-  background-size: 6px 6px;
-  background-repeat: no-repeat;
-}
-.unit::before, .spine a::before {
-  background-position: 0 0, 100% 0, 100% 100%, 0 100%;
-  background-image:
-    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)),
-    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink));
-}
-.unit::after, .spine a::after {
-  background-position: 50% 0, 100% 50%, 50% 100%, 0 50%;
-  background-image:
-    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink)),
-    linear-gradient(var(--ink), var(--ink)), linear-gradient(var(--ink), var(--ink));
-}
-html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::before,
-html.motion-ready body[data-selection-handles="on"] :is(.unit:hover, .unit:focus-visible, .spine a:hover, .spine a:focus-visible)::after {
-  opacity: 1;
-  animation: handles-in 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.unit--empty::before, .unit--empty::after { opacity: 1; }
-@keyframes handles-in {
-  0% { opacity: 0; }
-  34% { opacity: 0.45; }
-  68% { opacity: 0.75; }
-  100% { opacity: 1; }
-}
-
-/* 10 / pixel LED frame over the existing icon; no tweening. */
-.unit__icon { position: relative; }
-.unit__icon::after {
-  content: "";
-  position: absolute;
-  right: 2px;
-  bottom: 3px;
-  width: 4px;
-  height: 4px;
-  background: var(--orange);
-  opacity: 0;
-}
-html.motion-ready body[data-icon-frames="on"] .unit:hover .unit__icon::after,
-html.motion-ready body[data-icon-frames="on"] .unit:focus-visible .unit__icon::after {
-  animation: pixel-frames 420ms steps(4, end) infinite;
-}
-@keyframes pixel-frames {
-  0%, 49% { opacity: 1; }
-  50%, 74% { opacity: 0; }
-  75%, 100% { opacity: 0.65; }
-}
-
-/* 11 / cable draws only after a nav click. */
-html.motion-ready body[data-patch-draw="on"].motion-cable-drawing [data-breakout-path] {
-  stroke-dasharray: 1;
-  animation: cable-draw 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes cable-draw {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-/* 11b / re-plug: a short dash sweep once the new cable is actually on screen. */
-html.motion-ready body[data-patch-draw="on"] .breakout.is-replugging [data-breakout-path] {
-  stroke-dasharray: 1;
-  animation: cable-replug 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-@keyframes cable-replug {
-  from { stroke-dashoffset: 1; }
-  to { stroke-dashoffset: 0; }
-}
-
-/* 12 / plug seats into port, then target LED flickers once. */
-html.motion-ready body[data-cable-arrival="on"] .breakout.is-arriving .plug:last-of-type {
-  animation: plug-seat 160ms steps(4, end) both;
-}
-/* The post cable's plug is not :last-of-type (the jack follows it). */
-html.motion-ready body[data-cable-arrival="on"] .breakout--post.is-arriving :is(.plug, .jack) {
-  animation: plug-seat 160ms steps(4, end) both;
-}
-@keyframes plug-seat {
-  from { transform: translateX(-6px); }
-  to { transform: translateX(0); }
-}
-
-/* 13 / engine strip on inner pages */
-.engine--post { max-width: var(--rack-max); margin: 0 auto 12px; border: 1px solid var(--plate-edge); }
-
-/* 14 / data-derived gauges: JS adds only the data-value class. */
-.gauge__fill { transform-origin: left center; transform: scaleX(1); }
-html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
-  animation: gauge-fill 520ms steps(8, end) forwards;
-}
-@keyframes gauge-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(var(--gauge-end, 1)); }
 }
 
 /* 15 / map packet: route class + transform keyframes; JS schedules 3–7s. */
@@ -371,23 +132,6 @@ html.motion-ready body[data-gauges="on"] .gauge.is-visible .gauge__fill {
   100% { transform: translate(258px, 96px); }
 }
 
-/* 17 / visited residue, faint and stepped; storage is optional. */
-.unit[data-visited="true"],
-.spine a[data-visited="true"] {
-  /* unslop-anything-ignore glow-shadow: 2px hard offset visited mark, not a glow */
-  box-shadow: 2px 2px 0 rgba(127, 42, 42, 0.12), inset 0 1px 0 var(--plate-hi), inset 0 -2px 0 var(--plate-lo);
-}
-.entry[data-visited="true"] .entry__prefix { text-shadow: 2px 0 rgba(127, 42, 42, 0.12); }
-html.motion-ready body[data-residue="on"] :is(.unit[data-visited="true"], .spine a[data-visited="true"], .entry[data-visited="true"]) {
-  animation: residue-mark 180ms steps(3, end) both;
-}
-@keyframes residue-mark {
-  0% { transform: translate(0, 0); opacity: 0.7; }
-  34% { transform: translate(1px, 1px); opacity: 0.85; }
-  68% { transform: translate(2px, 2px); opacity: 0.95; }
-  100% { transform: translate(2px, 2px); opacity: 1; }
-}
-
 /* pause every loop while the document is hidden or the observed object is away */
 html[data-document-hidden="true"] *,
 html[data-document-hidden="true"] *::before,
@@ -399,10 +143,6 @@ html[data-document-hidden="true"] *::after,
   animation-play-state: paused !important;
 }
 
-@media (max-width: 700px) {
-  .breakout--post { left: 0; top: 64px; width: 16px; height: 22px; }
-}
-
 /* Reduced motion means no ambient or entrance animation at all. */
 @media (prefers-reduced-motion: reduce) {
   html.motion-ready *, html.motion-ready *::before, html.motion-ready *::after {
@@ -410,17 +150,13 @@ html[data-document-hidden="true"] *::after,
     transition: none !important;
     scroll-behavior: auto !important;
   }
-  /* Named view transitions are opt-in for motion too; drop them entirely. */
-  html.motion-ready [data-view-transition="on"] :is(.rack__body, .doc__plate, .spine, .breakout) {
-    view-transition-name: none;
-  }
+  html.motion-ready [data-view-transition="on"] .page__body { view-transition-name: none; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
-  .lights-overlay, .ghost-enter { display: none !important; }
+  .ghost-enter { display: none !important; }
   .map__packet { display: none; }
 }
 
 @media print {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .lights-overlay, .ghost-enter { display: none !important; }
-  .map__packet { display: none !important; }
+  .ghost-enter, .map__packet { display: none !important; }
 }

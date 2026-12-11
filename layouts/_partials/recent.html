@@ -1,0 +1,7 @@
+{{- $posts := first .n (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+<ul class="links">
+  {{- range $posts }}
+    <li>{{ if eq .RelPermalink $.page.RelPermalink }}<strong>{{ .Title }}</strong>{{ else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}</li>
+  {{- end }}
+</ul>
+<p class="box__note"><a href="{{ "/blog/" | relURL }}">Writing archive</a> »</p>

@@ -1,18 +1,13 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <section class="plate doc__plate" aria-labelledby="lab-title">
-    <div class="section__head">
-      <span class="section__num">03</span>
-      <h1 class="section__title" id="lab-title">lab</h1>
-    </div>
-    {{ partial "lab-terminal.html" (dict "id" "lab-page") }}
-    <div class="prose lab-notes">
-      <p>The node states and the as-of date come from <code>data/lab.yaml</code>. A value of <code>unknown</code> means I have not supplied a state.</p>
-      <p>The cluster has no HA, Ceph, or shared storage. Each node has one 1 GbE link.</p>
-      {{ with site.GetPage "/blog/proxmox-3-node-cluster" }}
-        <p><a href="{{ .RelPermalink }}">building the three-node cluster</a></p>
-      {{ end }}
-    </div>
-  </section>
+<main id="main" class="main main--article" tabindex="-1">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ partial "lab-terminal.html" (dict "id" "lab-page") }}
+  <div class="prose lab-notes">
+    <p>The node states and the as-of date come from <code>data/lab.yaml</code>. A value of <code>unknown</code> means I have not supplied a state.</p>
+    <p>The cluster has no HA, Ceph, or shared storage. Each node has one 1 GbE link.</p>
+    {{ with site.GetPage "/blog/proxmox-3-node-cluster" }}
+      <p><a href="{{ .RelPermalink }}">Building the three-node cluster</a></p>
+    {{ end }}
+  </div>
 </main>
 {{ end }}

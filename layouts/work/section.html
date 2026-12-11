@@ -1,23 +1,22 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <section class="plate doc__plate" aria-labelledby="work-page-title">
-    <div class="section__head">
-      <span class="section__num">01</span>
-      <h1 class="section__title" id="work-page-title">work</h1>
-    </div>
-    <div class="prose">{{ .Content }}</div>
-    {{ with .Pages.ByWeight }}
-      <h2 class="subhead">case studies</h2>
+<main id="main" class="main main--article" tabindex="-1">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="prose lede">{{ .Content }}</div>
+  {{ with .Pages.ByWeight }}
+    <section class="block" aria-labelledby="cases-title">
+      <h2 class="block__title" id="cases-title">Case studies</h2>
       {{ partial "case-list.html" . }}
-    {{ end }}
-    {{ with .Params.in_progress }}
-      <h2 class="subhead">in progress</h2>
+    </section>
+  {{ end }}
+  {{ with .Params.in_progress }}
+    <section class="block" aria-labelledby="wip-title">
+      <h2 class="block__title" id="wip-title">In progress</h2>
       <ul class="wip">
         {{ range . }}
-          <li><span class="wip__title">{{ .title }}</span> <span class="wip__note">{{ .note }}</span></li>
+          <li><p class="wip__title">{{ .title }}</p><p class="wip__note">{{ .note }}</p></li>
         {{ end }}
       </ul>
-    {{ end }}
-  </section>
+    </section>
+  {{ end }}
 </main>
 {{ end }}
