@@ -1,5 +1,5 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
+<main id="main" class="main main--article" tabindex="-1">
   <section class="tty tty--error" aria-labelledby="error-title" data-terminal-id="error">
     <div class="tty__screen">
       <div class="tty__title"><span>tty1 / route</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
@@ -9,8 +9,8 @@
         <p class="error-copy">nothing is mounted at this address.</p>
         <p class="tty__line tty__prompt"><b>jdw@route</b>:~$ <span class="cursor" aria-hidden="true"></span></p>
         <nav class="error-links" aria-label="recovery">
-          <a href="{{ "/" | relURL }}">return to rack</a>
-          <a href="{{ "/blog/" | relURL }}">read the log</a>
+          <a href="{{ "/" | relURL }}">Back to home</a>
+          <a href="{{ "/blog/" | relURL }}">Read the writing</a>
         </nav>
       </div>
     </div>

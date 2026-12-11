@@ -1,0 +1,2 @@
+{{ partial "box.html" (dict "title" "Elsewhere" "content" (partial "elsewhere.html" .)) }}
+{{ partial "box.html" (dict "title" "Recent writing" "content" (partial "recent.html" (dict "page" . "n" 5))) }}

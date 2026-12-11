@@ -3,30 +3,21 @@
 <head>{{ partial "head.html" . }}</head>
 {{- $motionPage := "page" -}}
 {{- if .IsHome -}}{{- $motionPage = "home" -}}{{- else if eq .Section "blog" -}}{{- $motionPage = "post" -}}{{- end -}}
-<body data-motion-page="{{ $motionPage }}"{{ if .IsHome }} data-bloom="home"{{ end }}
-  data-view-transition="on" data-leds="on" data-hover-physicality="on"
-  data-patch-draw="on" data-cable-arrival="on">
+<body data-motion-page="{{ $motionPage }}" data-view-transition="on">
   {{ partial "skip-link.html" . }}
   <div class="wall">
-    {{ if .IsHome }}
-      <div class="rig bloom">
-        <div class="rack">
-          {{ partial "rails.html" }}
-          <div class="rack__body">
-            {{ partial "engine.html" . }}
-            {{ block "main" . }}{{ end }}
-          </div>
-          {{ partial "rails.html" }}
+    <div class="page">
+      {{ partial "masthead.html" . }}
+      <div class="page__body">
+        <div class="layout">
+          {{ block "main" . }}{{ end }}
+          <aside class="side" aria-label="Sidebar">
+            {{ block "side" . }}{{ partial "side-default.html" . }}{{ end }}
+          </aside>
         </div>
       </div>
-    {{ else }}
-      {{ partial "engine.html" . }}
-      <div class="reading">
-        {{ partial "spine.html" . }}
-        {{ partial "breakout.html" (dict "page" . "kind" "post") }}
-        {{ block "main" . }}{{ end }}
-      </div>
-    {{ end }}
+      {{ partial "footer.html" . }}
+    </div>
   </div>
   {{ with resources.Get "js/motion.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>{{ end }}
 </body>

@@ -1,17 +1,17 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <section class="plate doc__plate" aria-labelledby="contact-title">
-    <div class="section__head">
-      <span class="section__num">05</span>
-      <h1 class="section__title" id="contact-title">contact</h1>
-    </div>
-    <div class="prose contact-list">
-      <ul>
-        <li><a href="mailto:{{ site.Params.email }}">email . {{ site.Params.email }}</a></li>
-        <li><a href="{{ site.Params.github }}" rel="me noopener">github . github.com/windlej</a></li>
-        <li><a href="{{ site.Params.linkedin }}" rel="me noopener">linkedin . linkedin.com/in/jeremiah-windle</a></li>
-      </ul>
-    </div>
-  </section>
+<main id="main" class="main main--article" tabindex="-1">
+  <h1 class="page-title">{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose lede">{{ . }}</div>{{ end }}
+  <dl class="facts facts--contact">
+    <div><dt>Email</dt><dd><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></dd></div>
+    <div><dt>GitHub</dt><dd><a href="{{ site.Params.github }}" rel="me noopener">github.com/windlej</a></dd></div>
+    <div><dt>LinkedIn</dt><dd><a href="{{ site.Params.linkedin }}" rel="me noopener">linkedin.com/in/jeremiah-windle</a></dd></div>
+    <div><dt>Resume</dt><dd><a href="{{ "downloads/resume.pdf" | relURL }}">resume.pdf</a></dd></div>
+  </dl>
 </main>
+{{ end }}
+
+{{ define "side" }}
+{{ partial "box.html" (dict "title" "Recent writing" "content" (partial "recent.html" (dict "page" . "n" 5))) }}
+{{ partial "box.html" (dict "title" "Lab status" "content" (partial "lab-status.html" .)) }}
 {{ end }}

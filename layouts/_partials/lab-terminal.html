@@ -7,9 +7,9 @@
     </div>
     <div class="tty__body">
       <p class="tty__line" data-boot-line><span class="tty__prompt"><b>jdw@pve1</b>:~$</span> pvecm status</p>
-      <p class="tty__line tty__dim" data-boot-line>name: lab . nodes: {{ len $lab.nodes }} . quorate: {{ if $lab.quorate }}yes{{ else }}no{{ end }}</p>
-      <p class="tty__line tty__dim" data-boot-line>ha: {{ if $lab.ha }}yes{{ else }}none{{ end }} . ceph: {{ if $lab.ceph }}yes{{ else }}none{{ end }} . shared: {{ if $lab.shared_storage }}yes{{ else }}none{{ end }}</p>
-      <p class="tty__line tty__dim">as of {{ $lab.as_of }} . values from data/lab.yaml</p>
+      <p class="tty__line tty__dim" data-boot-line>name: lab · nodes: {{ len $lab.nodes }} · quorate: {{ if $lab.quorate }}yes{{ else }}no{{ end }}</p>
+      <p class="tty__line tty__dim" data-boot-line>ha: {{ if $lab.ha }}yes{{ else }}none{{ end }} · ceph: {{ if $lab.ceph }}yes{{ else }}none{{ end }} · shared: {{ if $lab.shared_storage }}yes{{ else }}none{{ end }}</p>
+      <p class="tty__line tty__dim">as of {{ $lab.as_of }} · values from data/lab.yaml</p>
 
       <p class="tty__line tty__prompt tty__sp"><b>jdw@pve1</b>:~$ nodes --state</p>
       {{- range $i, $node := $lab.nodes }}

@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------
-   Fonts — three families, Latin subsets, self-hosted, committed.
+   Fonts — two families, Latin subsets, self-hosted, committed.
    Files fetched once by fonts/fetch.mjs; nothing external at runtime.
    ------------------------------------------------------------------ */
 
@@ -28,27 +28,6 @@
   font-family: "IBM Plex Mono";
   src: url("../fonts/plexmono6.woff2") format("woff2");
   font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Spectral";
-  src: url("../fonts/spectral-300.woff2") format("woff2");
-  font-weight: 300;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Spectral";
-  src: url("../fonts/spectral-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Spectral";
-  src: url("../fonts/spectral-800.woff2") format("woff2");
-  font-weight: 800;
   font-style: normal;
   font-display: swap;
 }

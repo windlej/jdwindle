@@ -1,25 +1,25 @@
-- number: "01"
-  label: work
+# Tabs in the masthead, left to right. `section` marks the current tab.
+- label: Home
+  url: /
+  section: home
+  icon: home
+- label: Work
   url: /work/
+  section: work
   icon: binder
-  caption: case studies from production
-- number: "02"
-  label: writing
+- label: Writing
   url: /blog/
+  section: blog
   icon: rj45
-  caption: build notes and incidents
-- number: "03"
-  label: lab
+- label: Lab
   url: /lab/
+  section: lab
   icon: sfp
-  caption: three-node proxmox cluster
-- number: "04"
-  label: about
+- label: About
   url: /about/
+  section: about
   icon: drive
-  caption: experience and resume
-- number: "05"
-  label: contact
+- label: Contact
   url: /contact/
+  section: contact
   icon: patch
-  caption: email, github, linkedin

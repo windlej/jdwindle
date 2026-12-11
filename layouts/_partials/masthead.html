@@ -1,0 +1,21 @@
+{{- $section := .Section -}}
+{{- if .IsHome -}}{{- $section = "home" -}}{{- end -}}
+{{- if eq $section "cert-roadmap" -}}{{- $section = "about" -}}{{- end -}}
+<header class="masthead" id="top">
+  <div class="masthead__brand">
+    <a class="wordmark" href="{{ "/" | relURL }}">jdwindle<span class="wordmark__tld">.com</span></a>
+    <p class="masthead__sub">Networks and infrastructure · Spokane, WA</p>
+  </div>
+  <nav class="tabs" aria-label="Site">
+    <ul>
+      {{- range site.Data.nav }}
+        <li>
+          <a class="tab" href="{{ .url | relURL }}"{{ if eq .section $section }} aria-current="page"{{ end }}>
+            {{- partial "pixel-icon.html" .icon -}}
+            <span>{{ .label }}</span>
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+  </nav>
+</header>

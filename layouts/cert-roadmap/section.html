@@ -1,19 +1,16 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <section class="plate doc__plate" aria-labelledby="certs-title">
-    <div class="section__head">
-      <span class="section__num">04</span>
-      <h1 class="section__title" id="certs-title">cert roadmap</h1>
-    </div>
-    <ul class="cert-log">
-      {{ range site.Data.certs }}
-        <li class="cert-row">
-          <span class="cert-state">{{ replace .status "-" " " }}</span>
-          <span class="cert-name">{{ .name }}</span>
-          <span class="cert-date">{{ .date }}</span>
-        </li>
-      {{ end }}
-    </ul>
-  </section>
+<main id="main" class="main main--article" tabindex="-1">
+  <h1 class="page-title">{{ .Title }}</h1>
+  <div class="sheet" tabindex="0" aria-label="Certifications">
+    <table class="grid">
+      <thead><tr><th scope="col">Status</th><th scope="col">Certification</th><th scope="col">Date</th></tr></thead>
+      <tbody>
+        {{ range site.Data.certs }}
+          <tr class="cert--{{ .status }}"><td class="meta">{{ replace .status "-" " " }}</td><td>{{ .name }}</td><td class="meta">{{ .date }}</td></tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+  <p class="more"><a href="{{ "/about/" | relURL }}">« Back to About</a></p>
 </main>
 {{ end }}

@@ -1,52 +1,41 @@
 /* ------------------------------------------------------------------
    jdwindle.com — tokens
-   Light only. One place for every material value in the mock.
-   Naming: --[material]-[role]. No spacing scale, no color functions.
+   Light only. Two type families, one size scale, one page shell.
    ------------------------------------------------------------------ */
 
 :root {
   color-scheme: light;
 
-  /* ---- room ---------------------------------------------------- */
-  --wall: #dfe2dc;
-  --wall-grain: 0.03;               /* feTurbulence layer opacity */
-
-  /* ---- faceplate: beige-cream plastic -------------------------- */
-  --plate: #fbf8e8;
-  --plate-edge: #b8b49f;
-  --plate-hi: #ffffff;              /* 1px top highlight */
-  --plate-lo: #e6e1cc;              /* bottom shade */
-  --plate-radius: 2px;
-
-  /* ---- empty slot: recessed bevel ------------------------------ */
-  --slot: #ece8d4;
+  /* ---- surfaces ------------------------------------------------ */
+  --wall: #dfe2dc;                  /* desktop around the page */
+  --plate: #fbf8e8;                 /* the page and reading surface */
+  --plate-edge: #b8b49f;            /* hairline plastic edge */
+  --plate-hi: #ffffff;              /* 1px bevel highlight */
+  --plate-lo: #e6e1cc;              /* bevel shade */
+  --slot: #ece8d4;                  /* recessed fields, inline code, facts */
   --slot-edge: #c9c4ae;
-  --slot-hi: #ffffff;
+  --tab: #d9d5c1;                   /* inactive nav tab */
 
-  /* ---- metal --------------------------------------------------- */
-  --slate: #2f3c40;
+  --slate: #2f3c40;                 /* nav bar, widget title bars */
   --slate-hi: #47575c;
-  --sage: #868f8a;                  /* rules, tracks, hatch. Never text. */
-  --sage-soft: rgba(134, 143, 138, 0.5);
-  --rail: #c4c8c1;
-  --rail-line: #aeb3ac;
-  --rail-hole: #b3b8b1;
+  --sage: #868f8a;                  /* rules. Never text. */
+  --rule: #d6d1bb;                  /* soft dividers inside the page */
 
   /* ---- ink ----------------------------------------------------- */
   --ink: #14181b;
   --ink-2: #4a5258;
-  --ink-3: #565e63;                 /* tertiary: 6.2 on plate, 5.05 on wall */
+  --ink-3: #565e63;                 /* 6.2 on plate, 5.05 on wall */
+  --on-slate: #fbf8e8;
+  --on-slate-dim: #c9d1cf;
 
   /* ---- accents, one job each ----------------------------------- */
-  --orange: #ff5a1f;                /* cables, patch art. Never text. */
-  --focus-orange: #d9410c;          /* focus ring only: 4.18 on plate, 3.41 on wall */
-  --cobalt: #1f3bff;                /* links, blue terminal */
-  --acid: #d8f23a;                  /* highlight bars, cursor, ok marks */
-  --maroon: #7f2a2a;                /* entry prefixes, tiny labels */
-  --led-green: #3ddc84;
-  --led-amber: #ffb020;
+  --cobalt: #1f3bff;                /* links */
+  --maroon: #7f2a2a;                /* visited links, dates */
+  --orange: #ff5a1f;                /* active tab cap. Never text. */
+  --focus-orange: #d9410c;          /* focus ring only */
+  --acid: #d8f23a;                  /* highlight, cursor, calendar hits */
 
-  /* ---- blue terminal ------------------------------------------- */
+  /* ---- blue terminal (lab, 404) -------------------------------- */
   --tty-bg: #1f3bff;
   --tty-text: #ffffff;
   --tty-dim: #bfe9ff;
@@ -59,8 +48,6 @@
   --ph-text: #0d4a2a;
   --ph-prompt: #c2410c;
   --ph-cursor: #d8f23a;
-  --ph-select-bg: #d8f23a;
-  --ph-select-text: #14181b;
   --ph-red: #c0392b;
   --ph-green: #1a7f37;
   --ph-brown: #8a6100;
@@ -72,26 +59,32 @@
   --bezel: #d8d4c4;
   --bezel-hi: #ebe7d8;
   --bezel-lo: #b9b4a3;
-  --bezel-width: 14px;
-  --bezel-radius: 4px;
-  --screen-radius: 10px;
-  --scanline: rgba(20, 24, 27, 0.05);
 
-  /* ---- type ---------------------------------------------------- */
+  /* ---- type: two families -------------------------------------- */
   --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --serif: "Spectral", Georgia, serif;
 
-  --size-body: 17.5px;
-  --size-machine: 11.5px;           /* small uppercase labels */
-  --size-machine-lg: 16px;          /* section and unit titles */
-  --size-human: 13.5px;             /* captions and kickers */
-  --size-tty: 13px;
+  /* one scale; nothing outside it */
+  --fs-label: 12px;                 /* mono caps labels, widget titles */
+  --fs-meta: 13.5px;                /* mono dates, kickers, code */
+  --fs-small: 15px;                 /* lists, summaries, tables, nav */
+  --fs-body: 17px;                  /* prose */
+  --fs-h3: 18px;
+  --fs-h2: 22px;
+  --fs-h1: 32px;
+  --fs-mark: 26px;                  /* wordmark */
+
+  --lh-body: 1.65;
+  --lh-tight: 1.25;
+  --track-label: 0.08em;
 
   /* ---- structure ----------------------------------------------- */
-  --rack-max: 1040px;
-  --rail-width: 46px;
-  --frame-line: 1px;
+  --page-max: 1040px;
+  --side-w: 264px;
+  --gutter: 32px;
+  --pad: 28px;
+  --measure: 68ch;
+  --radius: 2px;
   --focus: 2px;
   --focus-offset: 2px;
 

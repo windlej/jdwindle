@@ -1,16 +1,24 @@
 {{ define "main" }}
-<main id="main" class="doc" tabindex="-1">
-  <article class="plate doc__plate" aria-labelledby="post-title" data-page-key="{{ .RelPermalink }}">
-    <p class="doc__kicker">::.{{ .Date.Format "2006.01.02" }} <span class="slash"> . </span> writing</p>
-    <h1 id="post-title">{{ .Title }}</h1>
-    <div class="doc__rule" aria-hidden="true"></div>
+<main id="main" class="main main--article" tabindex="-1">
+  <article aria-labelledby="post-title" data-page-key="{{ .RelPermalink }}">
+    <header class="article-head">
+      <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time> · <a href="{{ "/blog/" | relURL }}">Writing</a></p>
+      <h1 id="post-title">{{ .Title }}</h1>
+    </header>
     <div class="prose">{{ .Content }}</div>
-    {{ with .NextInSection }}
-      <nav class="docend" aria-label="nearby writing">
-        <a href="{{ .RelPermalink }}"><span aria-hidden="true">→</span> next . {{ .Title }}</a>
-        {{ with $.PrevInSection }}<a href="{{ .RelPermalink }}"><span aria-hidden="true">←</span> previous . {{ .Title }}</a>{{ end }}
+    {{ if or .NextInSection .PrevInSection }}
+      <nav class="docend" aria-label="Nearby writing">
+        {{ with .PrevInSection }}<a class="docend__prev" href="{{ .RelPermalink }}"><span class="meta">« Older</span>{{ .Title }}</a>{{ end }}
+        {{ with .NextInSection }}<a class="docend__next" href="{{ .RelPermalink }}"><span class="meta">Newer »</span>{{ .Title }}</a>{{ end }}
       </nav>
     {{ end }}
   </article>
 </main>
+{{ end }}
+
+{{ define "side" }}
+{{ if and (eq .Section "blog") (strings.Contains .TableOfContents "<li>") }}
+  {{ partial "box.html" (dict "title" "On this page" "content" .TableOfContents) }}
+{{ end }}
+{{ partial "box.html" (dict "title" "Recent writing" "content" (partial "recent.html" (dict "page" . "n" 5))) }}
 {{ end }}

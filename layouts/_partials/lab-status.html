@@ -1,0 +1,7 @@
+{{- $lab := site.Data.lab -}}
+<ul class="status">
+  {{- range $lab.nodes }}
+    <li><span class="status__dot status__dot--{{ urlize .status }}" aria-hidden="true"></span><span class="status__name">{{ .name }}</span><span class="status__state">{{ .status }}</span></li>
+  {{- end }}
+</ul>
+<p class="box__note">As of {{ $lab.as_of }}. <a href="{{ "/lab/" | relURL }}">Lab details</a></p>
