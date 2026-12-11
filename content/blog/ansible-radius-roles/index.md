@@ -2,21 +2,19 @@
 title: "Read-Only Switch Roles With RADIUS and Ansible"
 date: 2026-08-20
 draft: true
-description: "Replacing shared local passwords with RADIUS/NPS and pushing configs with Ansible."
+description: "Swapping a shared local switch password for read-only and admin roles over RADIUS/NPS, and pushing the config with Ansible. Still in progress."
 tags: ["networking", "ansible", "radius", "nps"]
 ---
 
-For most of my helpdesk time, networking meant checking a link light.
+For most of my helpdesk time, networking meant checking a link light. This project puts me on the other side of that, deciding who gets to log into the switch and how the config gets there.
 
-This project put me on the other side. You decide who logs into the switch and how the config reaches it.
+Right now every switch in the environment shares one local admin account and password, and that account has full privilege. Anyone with it can SSH in and change anything, nothing gets logged per person, and every change is one switch at a time over CLI. I'm still in the middle of fixing that, so this post covers the design and what I've proven in a lab, not a finished rollout.
 
-Before the fix, every switch in the environment shared one local admin account and password. That account gave full privilege. You could SSH and change anything. You logged no per-person action. You touched one switch at a time over CLI.
+## Auth first
 
-## Auth, then distribution
+The first piece is a read-only role on the switches, with AAA pointed at RADIUS backed by Microsoft NPS and Active Directory. Support staff who only need to look at things get the read-only role, engineers keep the privileged role, and both authenticate against AD so the shared local account stops being the way in.
 
-You fix auth first. I built a read-only role on the switches and pointed AAA to RADIUS backed by Microsoft NPS and Active Directory. Support staff who need read access get the read-only role. Engineers keep the privileged role. Both roles authenticate to AD. You remove the shared local as primary.
-
-The switch config stays small:
+The switch side stays small:
 
 ```ios
 aaa new-model
@@ -29,9 +27,11 @@ aaa authorization exec default group radius local
 username fallback privilege 15 secret <local>
 ```
 
-You map AD groups to roles in NPS. You keep `local` as fallback if RADIUS goes down. That fallback gives you a safety net.
+AD groups map to roles in NPS. `local` stays as the fallback so if RADIUS goes down you can still get into the switch (because getting locked out of your own switch by your auth project is a bad day).
 
-You fix distribution next. You stop SSHing switch by switch. You push standard configs with Ansible. You keep an inventory and a template in the playbook. You run one push to both sites and you diff before you commit:
+## Then distribution
+
+The second piece is getting out of SSHing switch by switch. Standard config gets pushed with Ansible from an inventory and a template, one playbook for both sites, and I run it with `--check --diff` before anything gets applied:
 
 ```yaml
 # inventory - all sites, same roles
@@ -41,25 +41,12 @@ site-a-sw02 ansible_host=10.x.x.12
 site-b-sw01 ansible_host=10.y.y.11
 ```
 
-## Current state
+## Where it's at
 
-I reproduced the role model end to end in a lab: AD group -> NPS policy -> RADIUS -> read-only exec on Cisco IOS. A user in the read-only group lands with no write capability. Ansible templates push the same baseline and one playbook covers both sites.
+I've reproduced the role model end to end in a lab: AD group -> NPS policy -> RADIUS -> read-only exec on Cisco IOS. A user in the read-only group lands with no write access, and the Ansible templates push the same baseline to every lab switch from one playbook. The production side is still in progress.
 
-## Move to network engineering
+RADIUS does become a dependency, which is what the local fallback is for. And Ansible only converges when you run it, it won't catch someone making a CLI change on Tuesday (I wrote more about that in the [Ansible post](/blog/ansible-network-iac/)).
 
-You see production change control here. Networks need correct AAA and repeatable config. You use device-level AAA for per-person accountability and you use Ansible for repeatability. Those two practices carry you from desktop support into network engineering. You lead with this work and you place desktop duties last.
-
-Shared locals do not scale. Manual CLI does not scale. You replace the first with RADIUS and the second with Ansible, and you can run a small network without living in its CLI.
+This is the kind of work I want more of, per-person accountability on the devices and config that's the same every time it gets pushed. Shared passwords and manual CLI both stop working the moment there's more than a couple switches and more than one person touching them.
 
 *Stack: Ansible, RADIUS, NPS, switch AAA/RBAC. Reproduced in a lab with sample data.*
-
-
-## Recap
-
-- **Problem:** Every switch shared one local admin password with full privilege; no per-user accountability; manual per-device CLI.
-- **Design:** RADIUS/NPS backed by AD for read-only vs. privileged roles, with a local fallback; Ansible inventory + templates to push the baseline.
-- **Build:** Configured IOS AAA, mapped AD groups to NPS policies, pushed the same config to both sites with `--check --diff` before applying.
-- **Tradeoffs:** RADIUS becomes a dependency (mitigated by local fallback); Ansible converges on demand, it does not react to drift.
-- **Results:** Lab-verified read-only role with no write capability; repeatable, diffable pushes; one playbook covers both sites.
-- **Reproduce:** Lab with sample AD/RADIUS data; sanitized hostnames and IPs.
-- **Takeaway:** Per-user AAA plus Ansible repeatability is the bridge from helpdesk to network engineering.

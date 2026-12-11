@@ -3,6 +3,10 @@ languageCode = "en-us"
 title = "jdwindle"
 locale = "en-us"
 
+# Taxonomy front matter is kept for future use, but no template links to
+# tag/topic listing pages, so don't publish them (or list them in sitemap.xml).
+disableKinds = ["taxonomy", "term"]
+
 [taxonomies]
   topic = "topics"
   tool = "tools"

@@ -2,11 +2,11 @@
 title: "First Useful Netmiko Script: VLAN Audit"
 date: 2026-10-08
 draft: false
-description: "A 40-line Python script that saved me an hour of show vlan brief copy-paste."
+description: "A small Netmiko loop so I could stop SSHing into each switch to copy-paste show vlan brief."
 tags: ["automation", "python", "netmiko"]
 ---
 
-I got tired of SSHing into two switches to compare `show vlan brief`. You can pull both at once with a small Netmiko loop:
+I got tired of SSHing into two switches to compare `show vlan brief`, so I pulled both at once with a small Netmiko loop:
 
 ```python
 from netmiko import ConnectHandler
@@ -24,19 +24,8 @@ for d in devices:
 
 ## Notes
 
-- `send_command` blocks. You wait for each device in turn. That works for two switches and it drags for fifty.
-- Do not hardcode passwords. Use `getpass` or env vars.
-- Pipe the outputs through `difflib` and you get an audit you can save and share.
+- `send_command` blocks, so you wait for each device in turn. That's fine for two switches and it drags for fifty.
+- Don't hardcode passwords, use `getpass` or env vars (same as you would in any bash or PowerShell script).
+- Pipe the outputs through `difflib` and you've got an audit you can save and share.
 
-Repo: the cleaned script is still on the bench with the net-scripts project; I will publish it when that bay is ready.
-
-
-## Recap
-
-- **Problem:** Comparing `show vlan brief` across switches by hand is slow and the output is hard to save or diff.
-- **Design:** A short Netmiko loop pulls the command from each device; credentials from env vars; output saved and diffed with `difflib`.
-- **Build:** Under 20 lines of Python; optional TextFSM parsing for structured rows.
-- **Tradeoffs:** `send_command` is sequential and slow at scale; Netmiko enforces nothing.
-- **Results:** ~1 hour of manual auditing reduced to a few minutes; output is git-diffable.
-- **Reproduce:** Lab switches with sample VLANs; secrets via environment variables.
-- **Takeaway:** Netmiko is the right tool for "what is the network right now?"
+The cleaned up script is going in the net-scripts repo, I'll post it once that's ready.

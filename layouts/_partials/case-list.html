@@ -1,9 +1,0 @@
-<ul class="cases">
-  {{ range . }}
-    <li class="case">
-      <p class="meta">{{ .Params.employer }} · {{ .Params.period }}</p>
-      <h3 class="case__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p class="case__summary">{{ .Params.summary }}</p>
-    </li>
-  {{ end }}
-</ul>

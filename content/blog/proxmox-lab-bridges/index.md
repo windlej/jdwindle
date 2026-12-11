@@ -6,7 +6,7 @@ description: "vmbr0 stays untouched. vmbr1 NATs lab VMs out through the home LAN
 tags: ["proxmox", "homelab", "networking"]
 ---
 
-My 3-node Proxmox cluster is up (that's the build post, the order mattered there more than the commands). Now that I can actually put VMs on it, the question was where their traffic goes, and the answer has to fit inside a real constraint: each node has one 1GbE NIC, so the cluster, the management traffic, and every VM packet all share one physical port. I wanted lab networking I could make mistakes in 'cause I will, on purpose some days, without touching the bridge everything already depends on. Two new bridges did that for me: one with a way out, one with no way out at all.
+My 3-node Proxmox cluster is up (that's the build post, the order mattered there more than the commands). Now that I can put VMs on it, the question was where their traffic goes, and the answer has to fit inside a real constraint: each node has one 1GbE NIC, so the cluster, the management traffic, and every VM packet all share one physical port. I wanted lab networking I could make mistakes in 'cause I will, on purpose some days, without touching the bridge everything already depends on. Two new bridges did that for me: one with a way out, one with no way out at all.
 
 ## vmbr0 stays alone
 
@@ -20,7 +20,7 @@ That's the whole plan. The rest is typing it the same way on all three nodes.
 
 My home LAN is 192.168.4.0/22, so the lab subnets are 10.10.N.0/24, where N is the node number: 10.10.1.0/24 on pve1, 10.10.2.0/24 on pve2, 10.10.3.0/24 on pve3. Overlap between the home range and the lab range would have been the kind of bug that eats an afternoon, so picking a totally separate space was the cheap insurance here.
 
-The nice side effect of N being the node number: the same config applies on all three nodes in one command, changing only N, and you always know which subnet you're looking at because the second octet is the node. Remember the node number.
+The nice side effect of N being the node number: the same config applies on all three nodes in one command, changing only N, and you always know which subnet you're looking at because the third octet is the node.
 
 ## The config
 
@@ -102,16 +102,3 @@ NAT out through vmbr0 hasn't been tested with a real VM. The bridges exist and t
 Planned test, once a VM is on vmbr1 with IP 10.10.N.x/24, gateway 10.10.N.1, and a DNS server: from the VM, `ping -c 2 1.1.1.1` and then `curl -I https://example.com`, and on the host, `iptables -t nat -L POSTROUTING -v -n` to watch the packet counters climb (or refuse to, which is also an answer).
 
 If that works, the next fun part is building labs on vmbr2 where I have to be the network's brain, i.e. a router VM inside the lab itself.
-
-
-
-
-## Recap
-
-- **Problem:** Need lab VM networking I can break without touching the production `vmbr0` bridge.
-- **Design:** `vmbr1` NATs lab VMs out through the home LAN; `vmbr2` is isolated with no IP and no ports.
-- **Build:** Created both bridges with the same config on all three nodes; NAT rule on vmbr1; verified with `NO-CARRIER` understood as expected.
-- **Tradeoffs:** Single NIC carries everything; vmbr2 stays unproven until a VM lands on it.
-- **Results:** Config in place on every node; NAT proven later by the subnet-router LXCs.
-- **Reproduce:** Proxmox node; bridge config only.
-- **Takeaway:** Put experiments on bridges built for breaking.

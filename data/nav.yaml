@@ -3,10 +3,6 @@
   url: /
   section: home
   icon: home
-- label: Work
-  url: /work/
-  section: work
-  icon: binder
 - label: Writing
   url: /blog/
   section: blog
